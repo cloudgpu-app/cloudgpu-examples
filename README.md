@@ -38,6 +38,12 @@ The [published scripts and acceptance evidence](https://github.com/cloudgpu-app/
 
 These are historical internal tests, not price quotes, production success rates or arbitrary model guarantees. Video succeeded in 1 of 12 evolving development attempts (all attempts $0.8775); LoRA succeeded in 1 of 4 (all attempts $0.0339). The LoRA example is not image/diffusion LoRA. Read current evidence before execution.
 
+## How much GPU time does a five-second Wan 2.2 clip take?
+
+On December 1, 2026, a single RTX 4090 ran Wan 2.2 TI2V-5B at 1280×704, 24 fps and 20 steps. Downloading and verifying the weights took 17 min 38 sec. The first render took 3 min 35 sec, a warm render 3 min 28 sec and a retake 3 min 24 sec. The successful session cost **$0.195 for 30 billed minutes**, including download and all three clips. Total spend across all test rentals, including setup attempts, was **$0.6733**.
+
+[Read the workflow and measurements](https://cloudgpu.app/guides/how-to-run-wan-2-2-video-generation-on-a-cloud-gpu?utm_source=github&utm_medium=referral&utm_campaign=wan_benchmark&utm_content=examples_readme) · [Inspect the timing and charge data (JSON)](https://cloudgpu.app/resources/wan-2-2-five-second-clip-2026-12-01.json) · [Check current GPUs for the ComfyUI template](https://cloudgpu.app/deploy?template=comfyui&utm_source=github&utm_medium=referral&utm_campaign=wan_benchmark&utm_content=examples_deploy)
+
 ## Billing and result persistence
 
 Billing depends on the selected source. Minute-billed sources round partial minutes up. Whole-hour sources have a one-hour minimum and charge every started hour in full, including an early stop. Read the binding billing quote, minimum charge, start condition, expiry and hard spend/time limits before approving allocation. Do not infer billing from the GPU model.
