@@ -41,3 +41,9 @@ The vLLM template starts an OpenAI-compatible server on the published port. Same
 - Billing depends on the chosen source: minute-billed sources round partial minutes up; whole-hour sources have a one-hour minimum and charge every started hour in full, even after an early stop. Read and approve the binding billing quote before starting. Do not assume unused preauthorization is refundable on a whole-hour source.
 
 Longer write-up: https://cloudgpu.app/blog/ollama-cloud-gpu-public-api-2026
+
+## Related CloudGPU pages
+
+- [Ollama GPU template](https://cloudgpu.app/templates/ollama?utm_source=github&utm_medium=github&utm_campaign=v4)
+- [vLLM GPU template](https://cloudgpu.app/templates/vllm?utm_source=github&utm_medium=github&utm_campaign=v4)
+- [Rent dedicated GPUs](https://cloudgpu.app/rent-gpu?utm_source=github&utm_medium=github&utm_campaign=v4) · [Current pricing](https://cloudgpu.app/pricing?utm_source=github&utm_medium=github&utm_campaign=v4) · [Live availability (/deploy)](https://cloudgpu.app/deploy?utm_source=github&utm_medium=github&utm_campaign=v4)
