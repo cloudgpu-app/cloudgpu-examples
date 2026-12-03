@@ -36,3 +36,11 @@ models:
 ## Which model for coding
 
 `kimi-k2.7-code` is the coding-tuned model on the gateway and `deepseek-v4-pro` the larger general one; `deepseek-v4-flash` is several times cheaper and fine for autocomplete-style use. Try two on the same task before you decide; they are billed per token, so the comparison costs cents. Current prices per million tokens are on https://cloudgpu.app/api; off-peak DeepSeek pricing is passed through automatically.
+
+## CloudGPU Links
+
+- Model API & live catalog: [cloudgpu.app/api](https://cloudgpu.app/api?utm_source=github&utm_medium=github&utm_campaign=v4)
+- Connect Cursor / Cline / Continue via MCP: [cloudgpu.app/docs/mcp](https://cloudgpu.app/docs/mcp?utm_source=github&utm_medium=github&utm_campaign=v4)
+- Rent dedicated GPUs (per-minute billing, stops when destroyed): [cloudgpu.app/rent-gpu](https://cloudgpu.app/rent-gpu?utm_source=github&utm_medium=github&utm_campaign=v4) · [Pricing](https://cloudgpu.app/pricing?utm_source=github&utm_medium=github&utm_campaign=v4) · [Live availability](https://cloudgpu.app/deploy?utm_source=github&utm_medium=github&utm_campaign=v4)
+
+Maintained by the CloudGPU team.

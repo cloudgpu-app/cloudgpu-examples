@@ -67,5 +67,10 @@ curl https://cloudgpu.app/v1/models -H "Authorization: Bearer $CLOUDGPU_API_KEY"
 
 ## Links
 
+- CloudGPU Model API overview & current models: https://cloudgpu.app/api?utm_source=github&utm_medium=github&utm_campaign=v4
 - CloudGPU API docs: https://cloudgpu.app/api/docs
+- Current pricing (per-minute billing for GPUs, stops when destroyed): https://cloudgpu.app/pricing?utm_source=github&utm_medium=github&utm_campaign=v4
+- Rent a dedicated GPU: https://cloudgpu.app/rent-gpu?utm_source=github&utm_medium=github&utm_campaign=v4 · Live availability: https://cloudgpu.app/deploy?utm_source=github&utm_medium=github&utm_campaign=v4
+- CloudGPU MCP server setup: https://cloudgpu.app/docs/mcp?utm_source=github&utm_medium=github&utm_campaign=v4
 - AI SDK OpenAI Compatible provider docs: https://ai-sdk.dev/providers/openai-compatible-providers
+- Maintained by the CloudGPU team.
