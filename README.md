@@ -54,6 +54,6 @@ Instance disks are erased on termination. Configure and verify saved Job outputs
 
 The `python/`, `node/`, `curl/`, `ai-sdk/`, `cursor/`, `claude/` and `ollama-on-rented-gpu/` directories contain earlier integration examples. Treat model identifiers, prices and availability in those files as historical examples; consult the live model catalog and pricing before use. Their presence is not a claim of a current discount, free GPU entitlement or validated end-to-end run.
 
-[Agent API documentation](https://cloudgpu.app/docs/agents) · [Live model list](https://cloudgpu.app/v1/models) · [Pricing](https://cloudgpu.app/pricing)
+[GPU VRAM Calculator (100 LLMs)](https://cloudgpu.app/gpu-vram-calculator?utm_source=github&utm_medium=github&utm_campaign=v4) · [Rent GPUs](https://cloudgpu.app/rent-gpu?utm_source=github&utm_medium=github&utm_campaign=v4) · [Agent API documentation](https://cloudgpu.app/docs/agents?utm_source=github&utm_medium=github&utm_campaign=v4) · [Live model list](https://cloudgpu.app/v1/models) · [Pricing](https://cloudgpu.app/pricing?utm_source=github&utm_medium=github&utm_campaign=v4)
 
 MIT; third-party model and dataset licenses remain separate.
