@@ -16,6 +16,8 @@ This is read-only: no key, no GPU allocation, no charge. Read supported task typ
 
 [`agent-readiness/`](agent-readiness/) demonstrates CrewAI compute discovery and minute-source planning estimates using the actual tool interface. The smoke test invokes no LLM and creates no GPU. It preserves unknown reliability rates and fails closed on unavailable or changed contracts.
 
+[`vram-preflight-cli/`](vram-preflight-cli/) provides a zero-dependency Python CLI + unit tests to estimate open-weight LLM VRAM (weights + GQA/MLA KV cache + runtime overhead) before renting a GPU, paired with the interactive [CloudGPU GPU VRAM Calculator](https://cloudgpu.app/gpu-vram-calculator?utm_source=github&utm_medium=github&utm_campaign=v4) (100 models, no signup).
+
 ## Connect your agent
 
 [CloudGPU MCP](https://github.com/cloudgpu-app/cloudgpu-mcp) provides local stdio and remote Streamable HTTP. See the current [client setup instructions](https://cloudgpu.app/docs/mcp), including Codex, Claude and compatible remote clients.

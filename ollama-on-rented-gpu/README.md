@@ -44,6 +44,7 @@ Longer write-up: https://cloudgpu.app/blog/ollama-cloud-gpu-public-api-2026
 
 ## Related CloudGPU pages
 
+- [GPU VRAM Calculator (100 models, no signup)](https://cloudgpu.app/gpu-vram-calculator?utm_source=github&utm_medium=github&utm_campaign=v4) · [Qwen3 32B VRAM page](https://cloudgpu.app/vram/qwen3-32b?utm_source=github&utm_medium=github&utm_campaign=v4) · [DeepSeek R1 VRAM page](https://cloudgpu.app/vram/deepseek-r1?utm_source=github&utm_medium=github&utm_campaign=v4)
 - [Ollama GPU template](https://cloudgpu.app/templates/ollama?utm_source=github&utm_medium=github&utm_campaign=v4)
 - [vLLM GPU template](https://cloudgpu.app/templates/vllm?utm_source=github&utm_medium=github&utm_campaign=v4)
 - [Rent dedicated GPUs](https://cloudgpu.app/rent-gpu?utm_source=github&utm_medium=github&utm_campaign=v4) · [Current pricing](https://cloudgpu.app/pricing?utm_source=github&utm_medium=github&utm_campaign=v4) · [Live availability (/deploy)](https://cloudgpu.app/deploy?utm_source=github&utm_medium=github&utm_campaign=v4)
