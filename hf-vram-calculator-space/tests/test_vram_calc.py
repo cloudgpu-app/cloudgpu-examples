@@ -1,0 +1,30 @@
+import unittest
+
+from vram_calc import estimate_vram, load_models, per_token_kv_bytes
+
+
+class TestVramCalc(unittest.TestCase):
+    def setUp(self) -> None:
+        self.models = {m["slug"]: m for m in load_models()}
+
+    def test_qwen3_32b_int4_32k(self) -> None:
+        est = estimate_vram(self.models["qwen3-32b"], bits_per_param=4.0, context_length=32768, concurrency=1)
+        self.assertAlmostEqual(est.weights_gb, 16.4, places=2)
+        self.assertAlmostEqual(est.overhead_gb, 1.82, places=2)
+        self.assertGreater(est.kv_cache_gb, 7.0)
+        self.assertTrue(any(f["gpu"] == "RTX 5090" for f in est.fits))
+
+    def test_fp8_kv_halves_kv_cache(self) -> None:
+        m = self.models["llama-3-3-70b"]
+        fp16 = per_token_kv_bytes(m, fp8_kv=False)
+        fp8 = per_token_kv_bytes(m, fp8_kv=True)
+        self.assertEqual(fp16, fp8 * 2)
+
+    def test_mla_deepseek_r1_fits_8x_h100_at_int4(self) -> None:
+        est = estimate_vram(self.models["deepseek-r1"], bits_per_param=4.0, context_length=32768, concurrency=1)
+        self.assertAlmostEqual(est.weights_gb, 335.5, places=2)
+        self.assertTrue(any(f["gpu"] == "8x H100" for f in est.fits))
+
+
+if __name__ == "__main__":
+    unittest.main()
