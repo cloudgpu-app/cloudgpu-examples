@@ -54,7 +54,7 @@ Instance disks are erased on termination. Configure and verify saved Job outputs
 
 ## Existing API examples
 
-The `python/`, `node/`, `curl/`, `ai-sdk/`, `cursor/`, `claude/`, `cline/`, `roo-code/`, `continue/`, `aider/`, `dify/`, `n8n/`, `sillytavern/`, `open-webui/` and `ollama-on-rented-gpu/` directories contain integration examples. Treat model identifiers, prices and availability in those files as historical examples; consult the live model catalog and pricing before use. Their presence is not a claim of a current discount, free GPU entitlement or validated end-to-end run.
+The `python/`, `node/`, `curl/`, `ai-sdk/`, `cursor/`, `claude/`, `cline/`, `roo-code/`, `continue/`, `aider/`, `dify/`, `n8n/`, `langchain/`, `litellm/`, `sillytavern/`, `open-webui/` and `ollama-on-rented-gpu/` directories contain integration examples. Treat model identifiers, prices and availability in those files as historical examples; consult the live model catalog and pricing before use. Their presence is not a claim of a current discount, free GPU entitlement or validated end-to-end run.
 
 [GPU VRAM Calculator (100 LLMs)](https://cloudgpu.app/gpu-vram-calculator?utm_source=github&utm_medium=github&utm_campaign=v4) · [Rent GPUs](https://cloudgpu.app/rent-gpu?utm_source=github&utm_medium=github&utm_campaign=v4) · [Agent API documentation](https://cloudgpu.app/docs/agents?utm_source=github&utm_medium=github&utm_campaign=v4) · [Live model list](https://cloudgpu.app/v1/models) · [Pricing](https://cloudgpu.app/pricing?utm_source=github&utm_medium=github&utm_campaign=v4)
 
