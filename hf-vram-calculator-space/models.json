@@ -889,5 +889,126 @@
     "num_kv_heads": 4,
     "head_dim": 128,
     "default_context": 4096
+  },
+  {
+    "slug": "internlm2-5-20b",
+    "name": "InternLM2.5 20B Chat",
+    "hf_repo": "internlm/internlm2_5-20b-chat",
+    "params_b": 19.9,
+    "num_hidden_layers": 48,
+    "kv_type": "gqa",
+    "num_key_value_heads": 8,
+    "head_dim": 128,
+    "default_context": 32768
+  },
+  {
+    "slug": "smollm3-3b",
+    "name": "SmolLM3 3B",
+    "hf_repo": "HuggingFaceTB/SmolLM3-3B",
+    "params_b": 3.0,
+    "num_hidden_layers": 36,
+    "kv_type": "gqa",
+    "num_key_value_heads": 4,
+    "head_dim": 128,
+    "default_context": 32768
+  },
+  {
+    "slug": "mistral-large-123b",
+    "name": "Mistral Large 123B (2411)",
+    "hf_repo": "mistralai/Mistral-Large-Instruct-2411",
+    "params_b": 123.0,
+    "num_hidden_layers": 88,
+    "kv_type": "gqa",
+    "num_key_value_heads": 8,
+    "head_dim": 128,
+    "default_context": 32768
+  },
+  {
+    "slug": "magistral-small-24b",
+    "name": "Magistral Small 24B",
+    "hf_repo": "mistralai/Magistral-Small-2506",
+    "params_b": 24.0,
+    "num_hidden_layers": 40,
+    "kv_type": "gqa",
+    "num_key_value_heads": 8,
+    "head_dim": 128,
+    "default_context": 32768
+  },
+  {
+    "slug": "deepseek-coder-v2-lite",
+    "name": "DeepSeek Coder V2 Lite (16B MoE)",
+    "hf_repo": "deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct",
+    "params_b": 15.7,
+    "num_hidden_layers": 27,
+    "kv_type": "mla",
+    "kv_lora_rank": 512,
+    "qk_rope_head_dim": 64,
+    "default_context": 32768
+  },
+  {
+    "slug": "deepseek-v2-lite",
+    "name": "DeepSeek V2 Lite (16B MoE)",
+    "hf_repo": "deepseek-ai/DeepSeek-V2-Lite-Chat",
+    "params_b": 15.7,
+    "num_hidden_layers": 27,
+    "kv_type": "mla",
+    "kv_lora_rank": 512,
+    "qk_rope_head_dim": 64,
+    "default_context": 32768
+  },
+  {
+    "slug": "minicpm4-8b",
+    "name": "MiniCPM4 8B",
+    "hf_repo": "openbmb/MiniCPM4-8B",
+    "params_b": 8.0,
+    "num_hidden_layers": 32,
+    "kv_type": "gqa",
+    "num_key_value_heads": 2,
+    "head_dim": 128,
+    "default_context": 32768
+  },
+  {
+    "slug": "phi-3-5-moe",
+    "name": "Phi-3.5 MoE (42B)",
+    "hf_repo": "microsoft/Phi-3.5-MoE-instruct",
+    "params_b": 41.9,
+    "num_hidden_layers": 32,
+    "kv_type": "gqa",
+    "num_key_value_heads": 8,
+    "head_dim": 128,
+    "default_context": 32768
+  },
+  {
+    "slug": "qwen2-5-vl-7b",
+    "name": "Qwen2.5-VL 7B Instruct",
+    "hf_repo": "Qwen/Qwen2.5-VL-7B-Instruct",
+    "params_b": 8.3,
+    "num_hidden_layers": 28,
+    "kv_type": "gqa",
+    "num_key_value_heads": 4,
+    "head_dim": 128,
+    "default_context": 32768
+  },
+  {
+    "slug": "qwen2-5-vl-32b",
+    "name": "Qwen2.5-VL 32B Instruct",
+    "hf_repo": "Qwen/Qwen2.5-VL-32B-Instruct",
+    "params_b": 33.5,
+    "num_hidden_layers": 64,
+    "kv_type": "gqa",
+    "num_key_value_heads": 8,
+    "head_dim": 128,
+    "default_context": 32768
+  },
+  {
+    "slug": "qwen2-5-vl-72b",
+    "name": "Qwen2.5-VL 72B Instruct",
+    "hf_repo": "Qwen/Qwen2.5-VL-72B-Instruct",
+    "params_b": 73.4,
+    "num_hidden_layers": 80,
+    "kv_type": "gqa",
+    "num_key_value_heads": 8,
+    "head_dim": 128,
+    "default_context": 32768
   }
 ]
