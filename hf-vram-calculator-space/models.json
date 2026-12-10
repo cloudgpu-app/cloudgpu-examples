@@ -1010,5 +1010,93 @@
     "num_key_value_heads": 8,
     "head_dim": 128,
     "default_context": 32768
+  },
+  {
+    "slug": "gemma-2-2b",
+    "name": "Gemma 2 2B Instruct",
+    "hf_repo": "google/gemma-2-2b-it",
+    "params_b": 2.6,
+    "num_hidden_layers": 26,
+    "kv_type": "gqa",
+    "num_key_value_heads": 4,
+    "head_dim": 256,
+    "default_context": 8192
+  },
+  {
+    "slug": "gemma-3-1b",
+    "name": "Gemma 3 1B Instruct",
+    "hf_repo": "google/gemma-3-1b-it",
+    "params_b": 1.0,
+    "num_hidden_layers": 26,
+    "kv_type": "gqa",
+    "num_key_value_heads": 1,
+    "head_dim": 256,
+    "default_context": 32768
+  },
+  {
+    "slug": "internvl3-8b",
+    "name": "InternVL3 8B",
+    "hf_repo": "OpenGVLab/InternVL3-8B",
+    "params_b": 8.1,
+    "num_hidden_layers": 28,
+    "kv_type": "gqa",
+    "num_key_value_heads": 4,
+    "head_dim": 128,
+    "default_context": 32768
+  },
+  {
+    "slug": "internvl3-78b",
+    "name": "InternVL3 78B",
+    "hf_repo": "OpenGVLab/InternVL3-78B",
+    "params_b": 78.0,
+    "num_hidden_layers": 80,
+    "kv_type": "gqa",
+    "num_key_value_heads": 8,
+    "head_dim": 128,
+    "default_context": 32768
+  },
+  {
+    "slug": "llama-4-maverick",
+    "name": "Llama 4 Maverick (17Bx128E)",
+    "hf_repo": "meta-llama/Llama-4-Maverick-17B-128E-Instruct",
+    "params_b": 400.0,
+    "num_hidden_layers": 48,
+    "kv_type": "gqa",
+    "num_key_value_heads": 8,
+    "head_dim": 128,
+    "default_context": 32768
+  },
+  {
+    "slug": "llama-4-scout",
+    "name": "Llama 4 Scout (17Bx16E)",
+    "hf_repo": "meta-llama/Llama-4-Scout-17B-16E-Instruct",
+    "params_b": 109.0,
+    "num_hidden_layers": 48,
+    "kv_type": "gqa",
+    "num_key_value_heads": 8,
+    "head_dim": 128,
+    "default_context": 32768
+  },
+  {
+    "slug": "llava-1-6-34b",
+    "name": "LLaVA 1.6 34B",
+    "hf_repo": "llava-hf/llava-v1.6-34b-hf",
+    "params_b": 34.8,
+    "num_hidden_layers": 60,
+    "kv_type": "gqa",
+    "num_key_value_heads": 8,
+    "head_dim": 128,
+    "default_context": 4096
+  },
+  {
+    "slug": "pixtral-12b",
+    "name": "Pixtral 12B",
+    "hf_repo": "mistral-community/pixtral-12b",
+    "params_b": 12.4,
+    "num_hidden_layers": 40,
+    "kv_type": "gqa",
+    "num_key_value_heads": 8,
+    "head_dim": 128,
+    "default_context": 32768
   }
 ]
