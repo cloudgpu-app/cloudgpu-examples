@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import gradio as gr
 
-from vram_calc import PRECISION_BITS, UTM, estimate_vram, filter_models_by_vram, load_models
+from vram_calc import PRECISION_BITS, UTM, compare_precisions, estimate_vram, filter_models_by_vram, load_models
 
 MODELS = load_models()
 MODEL_MAP = {m["name"]: m for m in MODELS}
@@ -49,6 +49,10 @@ I18N = {
         "total_col": "Total",
         "page_col": "VRAM Page",
         "view_model": "Details",
+        "compare_title": "#### Precision Comparison (FP16 / FP8 / INT4)",
+        "prec_col": "Precision",
+        "rec_gpu_col": "Smallest Fitting GPU",
+        "none_fit_short": "Exceeds 8x B200",
     },
     "中文": {
         "header": (
@@ -85,6 +89,10 @@ I18N = {
         "total_col": "总显存",
         "page_col": "模型显存页",
         "view_model": "查看详情",
+        "compare_title": "#### 多精度显存对比（FP16 / FP8 / INT4）",
+        "prec_col": "权重精度",
+        "rec_gpu_col": "最小可装下显卡",
+        "none_fit_short": "超出 8× B200",
     },
     "日本語": {
         "header": (
@@ -121,6 +129,10 @@ I18N = {
         "total_col": "合計",
         "page_col": "詳細ページ",
         "view_model": "詳細",
+        "compare_title": "#### 量子化精度別の VRAM 比較（FP16 / FP8 / INT4）",
+        "prec_col": "精度",
+        "rec_gpu_col": "最小推奨 GPU",
+        "none_fit_short": "8× B200 超過",
     },
 }
 
@@ -181,6 +193,26 @@ def run_calculator(
                 f"| {item['gpu']} | {item['total_vram_gb']} GB | +{item['headroom_gb']:.2f} GB | [{t['view_gpu']}]({item['url']}) |"
             )
         gpu_md = "\n".join(rows)
+
+    cmp_rows = compare_precisions(
+        model=model,
+        context_length=int(context_length),
+        concurrency=int(concurrency),
+        fp8_kv=bool(fp8_kv),
+    )
+    cmp_lines = [
+        "",
+        t["compare_title"],
+        "",
+        f"| {t['prec_col']} | {t['weights_col']} | {t['kv_col']} | {t['total_col']} | {t['rec_gpu_col']} |",
+        "|---|---:|---:|---:|---|",
+    ]
+    for r in cmp_rows:
+        rec_gpu = r["recommended_gpu"] or t["none_fit_short"]
+        cmp_lines.append(
+            f"| {r['precision']} | {r['weights_gb']:.2f} GB | {r['kv_cache_gb']:.2f} GB | **{r['total_gb']:.2f} GB** | {rec_gpu} |"
+        )
+    gpu_md = gpu_md + "\n" + "\n".join(cmp_lines)
 
     return t["header"], summary, gpu_md
 
