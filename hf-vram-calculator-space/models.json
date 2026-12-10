@@ -350,5 +350,82 @@
     "kv_type": "gqa",
     "num_key_value_heads": 8,
     "head_dim": 128
+  },
+  {
+    "slug": "llama-3-1-70b",
+    "name": "Llama 3.1 70B",
+    "hf_repo": "NousResearch/Meta-Llama-3.1-70B-Instruct",
+    "params_b": 70.6,
+    "num_hidden_layers": 80,
+    "default_context": 32768,
+    "kv_type": "gqa",
+    "num_key_value_heads": 8,
+    "head_dim": 128
+  },
+  {
+    "slug": "gemma-3-12b",
+    "name": "Gemma 3 12B",
+    "hf_repo": "unsloth/gemma-3-12b-it",
+    "params_b": 12.2,
+    "num_hidden_layers": 48,
+    "default_context": 32768,
+    "kv_type": "gqa",
+    "num_key_value_heads": 8,
+    "head_dim": 256
+  },
+  {
+    "slug": "gemma-3-4b",
+    "name": "Gemma 3 4B",
+    "hf_repo": "unsloth/gemma-3-4b-it",
+    "params_b": 4.3,
+    "num_hidden_layers": 34,
+    "default_context": 32768,
+    "kv_type": "gqa",
+    "num_key_value_heads": 4,
+    "head_dim": 256
+  },
+  {
+    "slug": "gemma-2-27b",
+    "name": "Gemma 2 27B",
+    "hf_repo": "unsloth/gemma-2-27b-it",
+    "params_b": 27.2,
+    "num_hidden_layers": 46,
+    "default_context": 8192,
+    "kv_type": "gqa",
+    "num_key_value_heads": 16,
+    "head_dim": 128
+  },
+  {
+    "slug": "gemma-2-9b",
+    "name": "Gemma 2 9B",
+    "hf_repo": "unsloth/gemma-2-9b-it",
+    "params_b": 9.2,
+    "num_hidden_layers": 42,
+    "default_context": 8192,
+    "kv_type": "gqa",
+    "num_key_value_heads": 8,
+    "head_dim": 256
+  },
+  {
+    "slug": "glm-4-9b",
+    "name": "GLM-4 9B",
+    "hf_repo": "THUDM/glm-4-9b-chat",
+    "params_b": 9.4,
+    "num_hidden_layers": 40,
+    "default_context": 32768,
+    "kv_type": "gqa",
+    "num_key_value_heads": 2,
+    "head_dim": 128
+  },
+  {
+    "slug": "codellama-34b",
+    "name": "CodeLlama 34B",
+    "hf_repo": "codellama/CodeLlama-34b-Instruct-hf",
+    "params_b": 33.7,
+    "num_hidden_layers": 48,
+    "default_context": 16384,
+    "kv_type": "gqa",
+    "num_key_value_heads": 8,
+    "head_dim": 128
   }
 ]
