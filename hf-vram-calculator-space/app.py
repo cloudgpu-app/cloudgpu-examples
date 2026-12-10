@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import gradio as gr
 
-from vram_calc import PRECISION_BITS, UTM, estimate_vram, load_models
+from vram_calc import PRECISION_BITS, UTM, estimate_vram, filter_models_by_vram, load_models
 
 MODELS = load_models()
 MODEL_MAP = {m["name"]: m for m in MODELS}
@@ -41,6 +41,14 @@ I18N = {
         "rent_col": "Rent Page",
         "view_gpu": "View GPU",
         "note": "_Estimates based on official model config; real usage varies by inference engine and batch shape._",
+        "fit_title": "### Models fitting within {vram:g} GB VRAM ({count} / {total})",
+        "fit_none": "No catalog models fit within {vram:g} GB VRAM at this precision/context. Try 4-bit quantization, shorter context, or FP8 KV cache.",
+        "model_col": "Model",
+        "weights_col": "Weights",
+        "kv_col": "KV Cache",
+        "total_col": "Total",
+        "page_col": "VRAM Page",
+        "view_model": "Details",
     },
     "中文": {
         "header": (
@@ -69,6 +77,14 @@ I18N = {
         "rent_col": "租卡页",
         "view_gpu": "查看显卡",
         "note": "_以上为基于官方模型配置的估算值，实际占用会随推理框架与批次形态波动，建议预留余量。_",
+        "fit_title": "### {vram:g} GB 显存内可装下的模型（{count} / {total}）",
+        "fit_none": "当前精度与上下文下没有模型能装进 {vram:g} GB 显存，请尝试 4-bit 量化、缩短上下文或开启 FP8 KV Cache。",
+        "model_col": "模型",
+        "weights_col": "权重",
+        "kv_col": "KV Cache",
+        "total_col": "总显存",
+        "page_col": "模型显存页",
+        "view_model": "查看详情",
     },
     "日本語": {
         "header": (
@@ -97,6 +113,14 @@ I18N = {
         "rent_col": "詳細",
         "view_gpu": "GPU を見る",
         "note": "_公式モデル設定に基づく推定値です。実際の使用量は推論エンジンやバッチ構成により変動します。_",
+        "fit_title": "### {vram:g} GB VRAM に収まるモデル（{count} / {total}）",
+        "fit_none": "この精度・コンテキスト長では {vram:g} GB VRAM に収まるモデルがありません。4-bit 量子化・コンテキスト短縮・FP8 KV キャッシュをお試しください。",
+        "model_col": "モデル",
+        "weights_col": "重み",
+        "kv_col": "KV キャッシュ",
+        "total_col": "合計",
+        "page_col": "詳細ページ",
+        "view_model": "詳細",
     },
 }
 
@@ -161,6 +185,45 @@ def run_calculator(
     return t["header"], summary, gpu_md
 
 
+def run_fit_filter(
+    lang: str,
+    max_vram_gb: float,
+    precision_label: str,
+    context_length: int,
+    concurrency: int,
+    fp8_kv: bool,
+) -> tuple[str, str]:
+    t = I18N.get(lang, I18N["English"])
+    bits = PRECISION_BITS[precision_label]
+    fitting = filter_models_by_vram(
+        models=MODELS,
+        max_vram_gb=float(max_vram_gb),
+        bits_per_param=bits,
+        context_length=int(context_length),
+        concurrency=int(concurrency),
+        fp8_kv=bool(fp8_kv),
+    )
+    if not fitting:
+        return t["header"], t["fit_none"].format(vram=float(max_vram_gb))
+
+    lines = [
+        t["fit_title"].format(vram=float(max_vram_gb), count=len(fitting), total=len(MODELS)),
+        "",
+        f"| {t['model_col']} | {t['weights_col']} | {t['kv_col']} | {t['total_col']} | {t['headroom_col']} | {t['page_col']} |",
+        "|---|---:|---:|---:|---:|---|",
+    ]
+    for est in fitting:
+        headroom = float(max_vram_gb) - est.total_gb
+        url = f"{t['model_prefix']}/{est.slug}{UTM}"
+        lines.append(
+            f"| {est.model_name} | {est.weights_gb:.2f} GB | {est.kv_cache_gb:.2f} GB | "
+            f"**{est.total_gb:.2f} GB** | +{headroom:.2f} GB | [{t['view_model']}]({url}) |"
+        )
+    lines.append("")
+    lines.append(t["note"])
+    return t["header"], "\n".join(lines)
+
+
 with gr.Blocks(title="CloudGPU LLM VRAM Calculator") as demo:
     header_md = gr.Markdown(I18N["English"]["header"])
 
@@ -171,42 +234,87 @@ with gr.Blocks(title="CloudGPU LLM VRAM Calculator") as demo:
             label="Language / 语言 / 言語",
         )
 
-    with gr.Row():
-        model_dd = gr.Dropdown(choices=MODEL_NAMES, value="Qwen3-32B", label="Model / 模型 / モデル")
-        prec_dd = gr.Dropdown(
-            choices=list(PRECISION_BITS.keys()),
-            value="INT4 / AWQ / GPTQ / Q4 (4-bit)",
-            label="Weight Precision / 权重精度 / 重み精度",
-        )
+    with gr.Tabs():
+        with gr.Tab("Model Calculator / 单模型估算 / モデル試算"):
+            with gr.Row():
+                model_dd = gr.Dropdown(choices=MODEL_NAMES, value="Qwen3-32B", label="Model / 模型 / モデル")
+                prec_dd = gr.Dropdown(
+                    choices=list(PRECISION_BITS.keys()),
+                    value="INT4 / AWQ / GPTQ / Q4 (4-bit)",
+                    label="Weight Precision / 权重精度 / 重み精度",
+                )
 
-    with gr.Row():
-        ctx_slider = gr.Slider(
-            minimum=2048,
-            maximum=131072,
-            step=2048,
-            value=32768,
-            label="Context Length (tokens) / 上下文长度 / コンテキスト長",
-        )
-        conc_slider = gr.Slider(
-            minimum=1,
-            maximum=32,
-            step=1,
-            value=1,
-            label="Concurrent Sequences / 并发数 / 同時実行数",
-        )
-        fp8_chk = gr.Checkbox(value=False, label="FP8 KV Cache (halves KV memory)")
+            with gr.Row():
+                ctx_slider = gr.Slider(
+                    minimum=2048,
+                    maximum=131072,
+                    step=2048,
+                    value=32768,
+                    label="Context Length (tokens) / 上下文长度 / コンテキスト長",
+                )
+                conc_slider = gr.Slider(
+                    minimum=1,
+                    maximum=32,
+                    step=1,
+                    value=1,
+                    label="Concurrent Sequences / 并发数 / 同時実行数",
+                )
+                fp8_chk = gr.Checkbox(value=False, label="FP8 KV Cache (halves KV memory)")
 
-    calc_btn = gr.Button("Estimate VRAM / 计算显存 / VRAM を試算", variant="primary")
-    out_summary = gr.Markdown()
-    out_gpus = gr.Markdown()
+            calc_btn = gr.Button("Estimate VRAM / 计算显存 / VRAM を試算", variant="primary")
+            out_summary = gr.Markdown()
+            out_gpus = gr.Markdown()
 
-    inputs = [lang_radio, model_dd, prec_dd, ctx_slider, conc_slider, fp8_chk]
-    outputs = [header_md, out_summary, out_gpus]
-    calc_btn.click(run_calculator, inputs=inputs, outputs=outputs)
-    for comp in inputs:
-        comp.change(run_calculator, inputs=inputs, outputs=outputs)
+            inputs = [lang_radio, model_dd, prec_dd, ctx_slider, conc_slider, fp8_chk]
+            outputs = [header_md, out_summary, out_gpus]
+            calc_btn.click(run_calculator, inputs=inputs, outputs=outputs)
+            for comp in inputs:
+                comp.change(run_calculator, inputs=inputs, outputs=outputs)
 
-    demo.load(run_calculator, inputs=inputs, outputs=outputs)
+            demo.load(run_calculator, inputs=inputs, outputs=outputs)
+
+        with gr.Tab("What Fits My GPU? / 显存反向筛选 / GPU 容量から探す"):
+            with gr.Row():
+                vram_slider = gr.Slider(
+                    minimum=8,
+                    maximum=640,
+                    step=8,
+                    value=24,
+                    label="Available VRAM (GB) / 可用显存 / 利用可能 VRAM",
+                )
+                fit_prec_dd = gr.Dropdown(
+                    choices=list(PRECISION_BITS.keys()),
+                    value="INT4 / AWQ / GPTQ / Q4 (4-bit)",
+                    label="Weight Precision / 权重精度 / 重み精度",
+                )
+
+            with gr.Row():
+                fit_ctx_slider = gr.Slider(
+                    minimum=2048,
+                    maximum=131072,
+                    step=2048,
+                    value=8192,
+                    label="Context Length (tokens) / 上下文长度 / コンテキスト長",
+                )
+                fit_conc_slider = gr.Slider(
+                    minimum=1,
+                    maximum=32,
+                    step=1,
+                    value=1,
+                    label="Concurrent Sequences / 并发数 / 同時実行数",
+                )
+                fit_fp8_chk = gr.Checkbox(value=False, label="FP8 KV Cache (halves KV memory)")
+
+            fit_btn = gr.Button("Find Fitting Models / 筛选可运行模型 / 動作モデルを検索", variant="primary")
+            out_fit = gr.Markdown()
+
+            fit_inputs = [lang_radio, vram_slider, fit_prec_dd, fit_ctx_slider, fit_conc_slider, fit_fp8_chk]
+            fit_outputs = [header_md, out_fit]
+            fit_btn.click(run_fit_filter, inputs=fit_inputs, outputs=fit_outputs)
+            for comp in fit_inputs:
+                comp.change(run_fit_filter, inputs=fit_inputs, outputs=fit_outputs)
+
+            demo.load(run_fit_filter, inputs=fit_inputs, outputs=fit_outputs)
 
 if __name__ == "__main__":
     demo.launch()
