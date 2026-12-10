@@ -625,5 +625,71 @@
     "num_kv_heads": 4,
     "head_dim": 256,
     "default_context": 32768
+  },
+  {
+    "slug": "qwen2-5-14b",
+    "name": "Qwen 2.5 14B Instruct",
+    "hf_repo": "Qwen/Qwen2.5-14B-Instruct",
+    "params_b": 14.77,
+    "num_hidden_layers": 48,
+    "kv_type": "gqa",
+    "num_kv_heads": 8,
+    "head_dim": 128,
+    "default_context": 32768
+  },
+  {
+    "slug": "qwen2-5-1-5b",
+    "name": "Qwen 2.5 1.5B Instruct",
+    "hf_repo": "Qwen/Qwen2.5-1.5B-Instruct",
+    "params_b": 1.54,
+    "num_hidden_layers": 28,
+    "kv_type": "gqa",
+    "num_kv_heads": 2,
+    "head_dim": 128,
+    "default_context": 32768
+  },
+  {
+    "slug": "qwen2-5-0-5b",
+    "name": "Qwen 2.5 0.5B Instruct",
+    "hf_repo": "Qwen/Qwen2.5-0.5B-Instruct",
+    "params_b": 0.49,
+    "num_hidden_layers": 24,
+    "kv_type": "gqa",
+    "num_kv_heads": 2,
+    "head_dim": 64,
+    "default_context": 32768
+  },
+  {
+    "slug": "phi-4-reasoning",
+    "name": "Phi-4 Reasoning (14B)",
+    "hf_repo": "microsoft/Phi-4-reasoning",
+    "params_b": 14.66,
+    "num_hidden_layers": 40,
+    "kv_type": "gqa",
+    "num_kv_heads": 10,
+    "head_dim": 128,
+    "default_context": 32768
+  },
+  {
+    "slug": "phi-3-medium",
+    "name": "Phi-3 Medium 14B Instruct",
+    "hf_repo": "microsoft/Phi-3-medium-128k-instruct",
+    "params_b": 13.96,
+    "num_hidden_layers": 40,
+    "kv_type": "gqa",
+    "num_kv_heads": 10,
+    "head_dim": 128,
+    "default_context": 32768
+  },
+  {
+    "slug": "granite-3-3-2b",
+    "name": "Granite 3.3 2B Instruct",
+    "hf_repo": "ibm-granite/granite-3.3-2b-instruct",
+    "params_b": 2.53,
+    "num_hidden_layers": 40,
+    "kv_type": "gqa",
+    "num_kv_heads": 8,
+    "head_dim": 64,
+    "default_context": 32768
   }
 ]
