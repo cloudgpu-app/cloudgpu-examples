@@ -25,6 +25,16 @@ class TestVramCalc(unittest.TestCase):
         self.assertAlmostEqual(est.weights_gb, 335.5, places=2)
         self.assertTrue(any(f["gpu"] == "8x H100" for f in est.fits))
 
+    def test_all_catalog_models_estimate_cleanly(self) -> None:
+        models = load_models()
+        self.assertEqual(len(models), len(self.models))
+        self.assertGreaterEqual(len(models), 100)
+        for m in models:
+            est = estimate_vram(m, bits_per_param=4.0, context_length=8192, concurrency=1)
+            self.assertGreater(est.weights_gb, 0)
+            self.assertGreater(est.kv_cache_gb, 0)
+            self.assertGreater(est.total_gb, est.weights_gb)
+
 
 if __name__ == "__main__":
     unittest.main()

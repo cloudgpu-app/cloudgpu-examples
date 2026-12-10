@@ -45,6 +45,14 @@ pip install -r requirements.txt
 python app.py
 ```
 
+### CLI Usage (no Gradio required)
+
+```bash
+python vram_calc.py --list-models
+python vram_calc.py --model qwen3-32b --bits 4 --context 32768 --concurrency 1
+python vram_calc.py --model deepseek-r1 --bits 4 --context 32768 --fp8-kv --json
+```
+
 ## License
 
 MIT

@@ -107,3 +107,64 @@ def estimate_vram(
         total_gb=round(total_gb, 2),
         fits=fits,
     )
+
+
+def _build_arg_parser():
+    import argparse
+
+    parser = argparse.ArgumentParser(
+        description="Estimate LLM VRAM (weights + KV cache + overhead) for 100 models."
+    )
+    parser.add_argument("--list-models", action="store_true", help="List available model slugs and exit")
+    parser.add_argument("--model", type=str, help="Model slug (e.g. qwen3-32b, llama-3-3-70b, deepseek-r1)")
+    parser.add_argument("--bits", type=float, default=4.0, help="Bits per parameter (default: 4.0)")
+    parser.add_argument("--context", type=int, default=8192, help="Context length in tokens (default: 8192)")
+    parser.add_argument("--concurrency", type=int, default=1, help="Concurrent sequences (default: 1)")
+    parser.add_argument("--fp8-kv", action="store_true", help="Use FP8 KV cache instead of FP16")
+    parser.add_argument("--json", action="store_true", help="Output result as JSON")
+    return parser
+
+
+def main(argv: List[str] | None = None) -> int:
+    from dataclasses import asdict
+
+    parser = _build_arg_parser()
+    args = parser.parse_args(argv)
+    models = load_models()
+    by_slug = {str(m["slug"]): m for m in models}
+
+    if args.list_models:
+        for slug in sorted(by_slug):
+            print(slug)
+        return 0
+
+    if not args.model:
+        parser.error("--model is required unless --list-models is set")
+    if args.model not in by_slug:
+        parser.error(f"Unknown model slug '{args.model}'. Run with --list-models to see available slugs.")
+
+    est = estimate_vram(
+        by_slug[args.model],
+        bits_per_param=args.bits,
+        context_length=args.context,
+        concurrency=args.concurrency,
+        fp8_kv=args.fp8_kv,
+    )
+    if args.json:
+        print(json.dumps(asdict(est), indent=2))
+        return 0
+
+    print(f"Model: {est.model_name} ({est.slug})")
+    print(f"Weights: {est.weights_gb:.2f} GB | KV Cache: {est.kv_cache_gb:.2f} GB | Overhead: {est.overhead_gb:.2f} GB")
+    print(f"Total VRAM: {est.total_gb:.2f} GB")
+    if est.fits:
+        top = ", ".join(f"{f['gpu']} ({f['total_vram_gb']} GB)" for f in est.fits[:4])
+        print(f"Recommended GPUs: {top}")
+    else:
+        print("Recommended GPUs: exceeds 8x B200 (1536 GB)")
+    print(f"Details: https://cloudgpu.app/vram/{est.slug}{UTM}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

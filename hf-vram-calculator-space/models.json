@@ -512,9 +512,9 @@
     "params_b": 32.2,
     "num_hidden_layers": 64,
     "kv_type": "gqa",
-    "num_kv_heads": 8,
     "head_dim": 128,
-    "default_context": 4096
+    "default_context": 4096,
+    "num_key_value_heads": 8
   },
   {
     "slug": "olmo-2-13b",
@@ -523,9 +523,9 @@
     "params_b": 13.7,
     "num_hidden_layers": 40,
     "kv_type": "gqa",
-    "num_kv_heads": 40,
     "head_dim": 128,
-    "default_context": 4096
+    "default_context": 4096,
+    "num_key_value_heads": 40
   },
   {
     "slug": "phi-3-5-mini",
@@ -534,9 +534,9 @@
     "params_b": 3.8,
     "num_hidden_layers": 32,
     "kv_type": "gqa",
-    "num_kv_heads": 32,
     "head_dim": 96,
-    "default_context": 32768
+    "default_context": 32768,
+    "num_key_value_heads": 32
   },
   {
     "slug": "granite-3-3-8b",
@@ -545,9 +545,9 @@
     "params_b": 8.2,
     "num_hidden_layers": 40,
     "kv_type": "gqa",
-    "num_kv_heads": 8,
     "head_dim": 128,
-    "default_context": 32768
+    "default_context": 32768,
+    "num_key_value_heads": 8
   },
   {
     "slug": "falcon3-10b",
@@ -556,9 +556,9 @@
     "params_b": 10.3,
     "num_hidden_layers": 40,
     "kv_type": "gqa",
-    "num_kv_heads": 4,
     "head_dim": 256,
-    "default_context": 32768
+    "default_context": 32768,
+    "num_key_value_heads": 4
   },
   {
     "slug": "llama-3-1-405b",
@@ -567,9 +567,9 @@
     "params_b": 405.0,
     "num_hidden_layers": 126,
     "kv_type": "gqa",
-    "num_kv_heads": 8,
     "head_dim": 128,
-    "default_context": 32768
+    "default_context": 32768,
+    "num_key_value_heads": 8
   },
   {
     "slug": "llama-3-2-3b",
@@ -578,9 +578,9 @@
     "params_b": 3.21,
     "num_hidden_layers": 28,
     "kv_type": "gqa",
-    "num_kv_heads": 8,
     "head_dim": 128,
-    "default_context": 32768
+    "default_context": 32768,
+    "num_key_value_heads": 8
   },
   {
     "slug": "llama-3-2-1b",
@@ -589,9 +589,9 @@
     "params_b": 1.24,
     "num_hidden_layers": 16,
     "kv_type": "gqa",
-    "num_kv_heads": 8,
     "head_dim": 64,
-    "default_context": 32768
+    "default_context": 32768,
+    "num_key_value_heads": 8
   },
   {
     "slug": "nemotron-70b",
@@ -600,9 +600,9 @@
     "params_b": 70.6,
     "num_hidden_layers": 80,
     "kv_type": "gqa",
-    "num_kv_heads": 8,
     "head_dim": 128,
-    "default_context": 32768
+    "default_context": 32768,
+    "num_key_value_heads": 8
   },
   {
     "slug": "olmo-2-7b",
@@ -611,9 +611,9 @@
     "params_b": 7.3,
     "num_hidden_layers": 32,
     "kv_type": "gqa",
-    "num_kv_heads": 32,
     "head_dim": 128,
-    "default_context": 4096
+    "default_context": 4096,
+    "num_key_value_heads": 32
   },
   {
     "slug": "falcon3-7b",
@@ -622,9 +622,9 @@
     "params_b": 7.46,
     "num_hidden_layers": 28,
     "kv_type": "gqa",
-    "num_kv_heads": 4,
     "head_dim": 256,
-    "default_context": 32768
+    "default_context": 32768,
+    "num_key_value_heads": 4
   },
   {
     "slug": "qwen2-5-14b",
@@ -633,9 +633,9 @@
     "params_b": 14.77,
     "num_hidden_layers": 48,
     "kv_type": "gqa",
-    "num_kv_heads": 8,
     "head_dim": 128,
-    "default_context": 32768
+    "default_context": 32768,
+    "num_key_value_heads": 8
   },
   {
     "slug": "qwen2-5-1-5b",
@@ -644,9 +644,9 @@
     "params_b": 1.54,
     "num_hidden_layers": 28,
     "kv_type": "gqa",
-    "num_kv_heads": 2,
     "head_dim": 128,
-    "default_context": 32768
+    "default_context": 32768,
+    "num_key_value_heads": 2
   },
   {
     "slug": "qwen2-5-0-5b",
@@ -655,9 +655,9 @@
     "params_b": 0.49,
     "num_hidden_layers": 24,
     "kv_type": "gqa",
-    "num_kv_heads": 2,
     "head_dim": 64,
-    "default_context": 32768
+    "default_context": 32768,
+    "num_key_value_heads": 2
   },
   {
     "slug": "phi-4-reasoning",
@@ -666,9 +666,9 @@
     "params_b": 14.66,
     "num_hidden_layers": 40,
     "kv_type": "gqa",
-    "num_kv_heads": 10,
     "head_dim": 128,
-    "default_context": 32768
+    "default_context": 32768,
+    "num_key_value_heads": 10
   },
   {
     "slug": "phi-3-medium",
@@ -677,9 +677,9 @@
     "params_b": 13.96,
     "num_hidden_layers": 40,
     "kv_type": "gqa",
-    "num_kv_heads": 10,
     "head_dim": 128,
-    "default_context": 32768
+    "default_context": 32768,
+    "num_key_value_heads": 10
   },
   {
     "slug": "granite-3-3-2b",
@@ -688,9 +688,9 @@
     "params_b": 2.53,
     "num_hidden_layers": 40,
     "kv_type": "gqa",
-    "num_kv_heads": 8,
     "head_dim": 64,
-    "default_context": 32768
+    "default_context": 32768,
+    "num_key_value_heads": 8
   },
   {
     "slug": "qwq-32b",
@@ -699,9 +699,9 @@
     "params_b": 32.8,
     "num_hidden_layers": 64,
     "kv_type": "gqa",
-    "num_kv_heads": 8,
     "head_dim": 128,
-    "default_context": 32768
+    "default_context": 32768,
+    "num_key_value_heads": 8
   },
   {
     "slug": "qwen3-4b",
@@ -710,9 +710,9 @@
     "params_b": 4.0,
     "num_hidden_layers": 36,
     "kv_type": "gqa",
-    "num_kv_heads": 8,
     "head_dim": 128,
-    "default_context": 32768
+    "default_context": 32768,
+    "num_key_value_heads": 8
   },
   {
     "slug": "qwen3-1-7b",
@@ -721,9 +721,9 @@
     "params_b": 1.7,
     "num_hidden_layers": 28,
     "kv_type": "gqa",
-    "num_kv_heads": 8,
     "head_dim": 128,
-    "default_context": 32768
+    "default_context": 32768,
+    "num_key_value_heads": 8
   },
   {
     "slug": "qwen3-0-6b",
@@ -732,9 +732,9 @@
     "params_b": 0.6,
     "num_hidden_layers": 28,
     "kv_type": "gqa",
-    "num_kv_heads": 8,
     "head_dim": 128,
-    "default_context": 32768
+    "default_context": 32768,
+    "num_key_value_heads": 8
   },
   {
     "slug": "qwen2-5-32b",
@@ -743,9 +743,9 @@
     "params_b": 32.8,
     "num_hidden_layers": 64,
     "kv_type": "gqa",
-    "num_kv_heads": 8,
     "head_dim": 128,
-    "default_context": 32768
+    "default_context": 32768,
+    "num_key_value_heads": 8
   },
   {
     "slug": "qwen2-5-7b",
@@ -754,9 +754,9 @@
     "params_b": 7.6,
     "num_hidden_layers": 28,
     "kv_type": "gqa",
-    "num_kv_heads": 4,
     "head_dim": 128,
-    "default_context": 32768
+    "default_context": 32768,
+    "num_key_value_heads": 4
   },
   {
     "slug": "qwen2-5-3b",
@@ -765,9 +765,9 @@
     "params_b": 3.1,
     "num_hidden_layers": 36,
     "kv_type": "gqa",
-    "num_kv_heads": 2,
     "head_dim": 128,
-    "default_context": 32768
+    "default_context": 32768,
+    "num_key_value_heads": 2
   },
   {
     "slug": "qwen2-5-coder-14b",
@@ -776,9 +776,9 @@
     "params_b": 14.7,
     "num_hidden_layers": 48,
     "kv_type": "gqa",
-    "num_kv_heads": 8,
     "head_dim": 128,
-    "default_context": 32768
+    "default_context": 32768,
+    "num_key_value_heads": 8
   },
   {
     "slug": "qwen2-5-coder-7b",
@@ -787,9 +787,9 @@
     "params_b": 7.6,
     "num_hidden_layers": 28,
     "kv_type": "gqa",
-    "num_kv_heads": 4,
     "head_dim": 128,
-    "default_context": 32768
+    "default_context": 32768,
+    "num_key_value_heads": 4
   },
   {
     "slug": "codestral-22b",
@@ -798,9 +798,9 @@
     "params_b": 22.2,
     "num_hidden_layers": 56,
     "kv_type": "gqa",
-    "num_kv_heads": 8,
     "head_dim": 128,
-    "default_context": 32768
+    "default_context": 32768,
+    "num_key_value_heads": 8
   },
   {
     "slug": "exaone-3-5-32b",
@@ -809,9 +809,9 @@
     "params_b": 32.0,
     "num_hidden_layers": 64,
     "kv_type": "gqa",
-    "num_kv_heads": 8,
     "head_dim": 128,
-    "default_context": 32768
+    "default_context": 32768,
+    "num_key_value_heads": 8
   },
   {
     "slug": "exaone-3-5-7-8b",
@@ -820,9 +820,9 @@
     "params_b": 7.8,
     "num_hidden_layers": 32,
     "kv_type": "gqa",
-    "num_kv_heads": 8,
     "head_dim": 128,
-    "default_context": 32768
+    "default_context": 32768,
+    "num_key_value_heads": 8
   },
   {
     "slug": "internlm3-8b",
@@ -831,9 +831,9 @@
     "params_b": 8.0,
     "num_hidden_layers": 48,
     "kv_type": "gqa",
-    "num_kv_heads": 2,
     "head_dim": 128,
-    "default_context": 32768
+    "default_context": 32768,
+    "num_key_value_heads": 2
   },
   {
     "slug": "smollm2-1-7b",
@@ -842,9 +842,9 @@
     "params_b": 1.7,
     "num_hidden_layers": 24,
     "kv_type": "gqa",
-    "num_kv_heads": 32,
     "head_dim": 64,
-    "default_context": 8192
+    "default_context": 8192,
+    "num_key_value_heads": 32
   },
   {
     "slug": "starcoder2-15b",
@@ -853,9 +853,9 @@
     "params_b": 15.95,
     "num_hidden_layers": 40,
     "kv_type": "gqa",
-    "num_kv_heads": 4,
     "head_dim": 128,
-    "default_context": 16384
+    "default_context": 16384,
+    "num_key_value_heads": 4
   },
   {
     "slug": "tulu-3-8b",
@@ -864,9 +864,9 @@
     "params_b": 8.03,
     "num_hidden_layers": 32,
     "kv_type": "gqa",
-    "num_kv_heads": 8,
     "head_dim": 128,
-    "default_context": 32768
+    "default_context": 32768,
+    "num_key_value_heads": 8
   },
   {
     "slug": "yi-1-5-34b",
@@ -875,9 +875,9 @@
     "params_b": 34.4,
     "num_hidden_layers": 60,
     "kv_type": "gqa",
-    "num_kv_heads": 8,
     "head_dim": 128,
-    "default_context": 4096
+    "default_context": 4096,
+    "num_key_value_heads": 8
   },
   {
     "slug": "yi-1-5-9b",
@@ -886,9 +886,9 @@
     "params_b": 8.8,
     "num_hidden_layers": 48,
     "kv_type": "gqa",
-    "num_kv_heads": 4,
     "head_dim": 128,
-    "default_context": 4096
+    "default_context": 4096,
+    "num_key_value_heads": 4
   },
   {
     "slug": "internlm2-5-20b",
