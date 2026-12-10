@@ -886,7 +886,7 @@
     "params_b": 8.8,
     "num_hidden_layers": 48,
     "kv_type": "gqa",
-    "num_kv_heads": 8,
+    "num_kv_heads": 4,
     "head_dim": 128,
     "default_context": 4096
   }
