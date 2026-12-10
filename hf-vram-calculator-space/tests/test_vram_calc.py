@@ -1,6 +1,6 @@
 import unittest
 
-from vram_calc import estimate_vram, load_models, per_token_kv_bytes
+from vram_calc import estimate_vram, filter_models_by_vram, load_models, per_token_kv_bytes
 
 
 class TestVramCalc(unittest.TestCase):
@@ -34,6 +34,15 @@ class TestVramCalc(unittest.TestCase):
             self.assertGreater(est.weights_gb, 0)
             self.assertGreater(est.kv_cache_gb, 0)
             self.assertGreater(est.total_gb, est.weights_gb)
+
+    def test_filter_models_by_vram_24gb(self) -> None:
+        models = load_models()
+        fitting = filter_models_by_vram(models, max_vram_gb=24.0, bits_per_param=4.0, context_length=8192)
+        self.assertGreater(len(fitting), 0)
+        self.assertTrue(all(e.total_gb <= 24.0 for e in fitting))
+        self.assertEqual([e.total_gb for e in fitting], sorted([e.total_gb for e in fitting], reverse=True))
+        self.assertIn("qwen3-32b", {e.slug for e in fitting})
+        self.assertNotIn("deepseek-r1", {e.slug for e in fitting})
 
 
 if __name__ == "__main__":

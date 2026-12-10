@@ -109,6 +109,32 @@ def estimate_vram(
     )
 
 
+def filter_models_by_vram(
+    models: List[Dict[str, object]],
+    max_vram_gb: float,
+    bits_per_param: float = 4.0,
+    context_length: int = 8192,
+    concurrency: int = 1,
+    fp8_kv: bool = False,
+) -> List[VramEstimate]:
+    """Return all models whose estimated total VRAM fits within max_vram_gb, sorted by total_gb descending."""
+    if max_vram_gb <= 0:
+        raise ValueError("max_vram_gb must be > 0")
+    results: List[VramEstimate] = []
+    for m in models:
+        est = estimate_vram(
+            m,
+            bits_per_param=bits_per_param,
+            context_length=context_length,
+            concurrency=concurrency,
+            fp8_kv=fp8_kv,
+        )
+        if est.total_gb <= max_vram_gb:
+            results.append(est)
+    results.sort(key=lambda e: e.total_gb, reverse=True)
+    return results
+
+
 def _build_arg_parser():
     import argparse
 
@@ -117,6 +143,7 @@ def _build_arg_parser():
     )
     parser.add_argument("--list-models", action="store_true", help="List available model slugs and exit")
     parser.add_argument("--model", type=str, help="Model slug (e.g. qwen3-32b, llama-3-3-70b, deepseek-r1)")
+    parser.add_argument("--fit-vram", type=float, help="List all models that fit within this VRAM budget in GB (e.g. 24, 48, 80)")
     parser.add_argument("--bits", type=float, default=4.0, help="Bits per parameter (default: 4.0)")
     parser.add_argument("--context", type=int, default=8192, help="Context length in tokens (default: 8192)")
     parser.add_argument("--concurrency", type=int, default=1, help="Concurrent sequences (default: 1)")
@@ -138,8 +165,29 @@ def main(argv: List[str] | None = None) -> int:
             print(slug)
         return 0
 
+    if args.fit_vram is not None:
+        fitting = filter_models_by_vram(
+            models,
+            max_vram_gb=args.fit_vram,
+            bits_per_param=args.bits,
+            context_length=args.context,
+            concurrency=args.concurrency,
+            fp8_kv=args.fp8_kv,
+        )
+        if args.json:
+            print(json.dumps([asdict(e) for e in fitting], indent=2))
+            return 0
+        print(
+            f"Models fitting within {args.fit_vram:g} GB VRAM "
+            f"({args.bits:g}-bit, ctx={args.context}, concurrency={args.concurrency}, fp8_kv={args.fp8_kv}): "
+            f"{len(fitting)}/{len(models)}"
+        )
+        for est in fitting:
+            print(f"- {est.slug:30s} {est.total_gb:6.2f} GB (weights {est.weights_gb:.2f} + KV {est.kv_cache_gb:.2f} + overhead {est.overhead_gb:.2f})")
+        return 0
+
     if not args.model:
-        parser.error("--model is required unless --list-models is set")
+        parser.error("--model is required unless --list-models or --fit-vram is set")
     if args.model not in by_slug:
         parser.error(f"Unknown model slug '{args.model}'. Run with --list-models to see available slugs.")
 
