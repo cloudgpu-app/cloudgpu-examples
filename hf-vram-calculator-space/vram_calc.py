@@ -169,6 +169,47 @@ def compare_precisions(
     return rows
 
 
+def max_context_for_vram(
+    model: Dict[str, object],
+    max_vram_gb: float,
+    bits_per_param: float = 4.0,
+    concurrency: int = 1,
+    fp8_kv: bool = False,
+) -> Dict[str, object]:
+    """Return the maximum per-sequence context length (tokens) that fits within max_vram_gb."""
+    if max_vram_gb <= 0:
+        raise ValueError("max_vram_gb must be > 0")
+    if bits_per_param <= 0:
+        raise ValueError("bits_per_param must be > 0")
+    if concurrency < 1:
+        raise ValueError("concurrency must be >= 1")
+
+    weights_gb = float(model["params_b"]) * bits_per_param / 8.0
+    overhead_gb = 1.0 + 0.05 * weights_gb
+    remaining_gb = max_vram_gb - weights_gb - overhead_gb
+    kv_bytes_per_token = per_token_kv_bytes(model, fp8_kv=fp8_kv) * concurrency
+
+    if remaining_gb <= 0 or kv_bytes_per_token <= 0:
+        max_tokens = 0
+        kv_budget_gb = 0.0
+    else:
+        max_tokens = int((remaining_gb * (1024.0 ** 3)) // kv_bytes_per_token)
+        kv_budget_gb = round(remaining_gb, 2)
+
+    return {
+        "model": str(model["name"]),
+        "slug": str(model["slug"]),
+        "max_vram_gb": round(max_vram_gb, 2),
+        "bits_per_param": bits_per_param,
+        "concurrency": concurrency,
+        "fp8_kv": fp8_kv,
+        "weights_gb": round(weights_gb, 2),
+        "overhead_gb": round(overhead_gb, 2),
+        "kv_budget_gb": kv_budget_gb,
+        "max_context_tokens": max_tokens,
+    }
+
+
 def _build_arg_parser():
     import argparse
 
@@ -178,6 +219,7 @@ def _build_arg_parser():
     parser.add_argument("--list-models", action="store_true", help="List available model slugs and exit")
     parser.add_argument("--model", type=str, help="Model slug (e.g. qwen3-32b, llama-3-3-70b, deepseek-r1)")
     parser.add_argument("--fit-vram", type=float, help="List all models that fit within this VRAM budget in GB (e.g. 24, 48, 80)")
+    parser.add_argument("--max-context-vram", type=float, help="Compute maximum context length (tokens) for --model within this VRAM budget in GB")
     parser.add_argument("--compare-precisions", action="store_true", help="Compare FP16/BF16, FP8/INT8, and INT4 VRAM side by side for --model")
     parser.add_argument("--bits", type=float, default=4.0, help="Bits per parameter (default: 4.0)")
     parser.add_argument("--context", type=int, default=8192, help="Context length in tokens (default: 8192)")
@@ -225,6 +267,29 @@ def main(argv: List[str] | None = None) -> int:
         parser.error("--model is required unless --list-models or --fit-vram is set")
     if args.model not in by_slug:
         parser.error(f"Unknown model slug '{args.model}'. Run with --list-models to see available slugs.")
+
+    if args.max_context_vram is not None:
+        info = max_context_for_vram(
+            by_slug[args.model],
+            max_vram_gb=args.max_context_vram,
+            bits_per_param=args.bits,
+            concurrency=args.concurrency,
+            fp8_kv=args.fp8_kv,
+        )
+        if args.json:
+            print(json.dumps(info, indent=2))
+            return 0
+        print(
+            f"Max context for {info['model']} ({info['slug']}) within {info['max_vram_gb']:g} GB VRAM "
+            f"[{info['bits_per_param']:g}-bit, concurrency={info['concurrency']}, fp8_kv={info['fp8_kv']}]:"
+        )
+        print(
+            f"Weights: {info['weights_gb']:.2f} GB | Overhead: {info['overhead_gb']:.2f} GB | "
+            f"KV Budget: {info['kv_budget_gb']:.2f} GB"
+        )
+        print(f"Max Context Length: {info['max_context_tokens']:,} tokens")
+        print(f"Details: https://cloudgpu.app/vram/{info['slug']}{UTM}")
+        return 0
 
     if args.compare_precisions:
         rows = compare_precisions(

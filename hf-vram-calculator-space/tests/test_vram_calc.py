@@ -1,6 +1,13 @@
 import unittest
 
-from vram_calc import compare_precisions, estimate_vram, filter_models_by_vram, load_models, per_token_kv_bytes
+from vram_calc import (
+    compare_precisions,
+    estimate_vram,
+    filter_models_by_vram,
+    load_models,
+    max_context_for_vram,
+    per_token_kv_bytes,
+)
 
 
 class TestVramCalc(unittest.TestCase):
@@ -50,6 +57,15 @@ class TestVramCalc(unittest.TestCase):
         self.assertGreater(rows[0]["total_gb"], rows[1]["total_gb"])
         self.assertGreater(rows[1]["total_gb"], rows[2]["total_gb"])
         self.assertTrue(all(r["recommended_gpu"] for r in rows))
+
+    def test_max_context_for_vram_fp8_doubles_context(self) -> None:
+        m = self.models["qwen3-32b"]
+        fp16 = max_context_for_vram(m, max_vram_gb=24.0, bits_per_param=4.0, concurrency=1, fp8_kv=False)
+        fp8 = max_context_for_vram(m, max_vram_gb=24.0, bits_per_param=4.0, concurrency=1, fp8_kv=True)
+        self.assertGreater(fp16["max_context_tokens"], 20000)
+        self.assertAlmostEqual(fp8["max_context_tokens"] / fp16["max_context_tokens"], 2.0, places=2)
+        too_small = max_context_for_vram(m, max_vram_gb=8.0, bits_per_param=4.0)
+        self.assertEqual(too_small["max_context_tokens"], 0)
 
 
 if __name__ == "__main__":

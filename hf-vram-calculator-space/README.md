@@ -53,6 +53,7 @@ python vram_calc.py --model qwen3-32b --bits 4 --context 32768 --concurrency 1
 python vram_calc.py --model deepseek-r1 --bits 4 --context 32768 --fp8-kv --json
 python vram_calc.py --fit-vram 24 --bits 4 --context 8192
 python vram_calc.py --model qwen3-32b --compare-precisions --context 32768
+python vram_calc.py --model qwen3-32b --max-context-vram 24 --bits 4 --fp8-kv
 ```
 
 ## License
