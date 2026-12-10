@@ -691,5 +691,71 @@
     "num_kv_heads": 8,
     "head_dim": 64,
     "default_context": 32768
+  },
+  {
+    "slug": "qwq-32b",
+    "name": "QwQ-32B",
+    "hf_repo": "Qwen/QwQ-32B",
+    "params_b": 32.8,
+    "num_hidden_layers": 64,
+    "kv_type": "gqa",
+    "num_kv_heads": 8,
+    "head_dim": 128,
+    "default_context": 32768
+  },
+  {
+    "slug": "qwen3-4b",
+    "name": "Qwen3-4B",
+    "hf_repo": "Qwen/Qwen3-4B",
+    "params_b": 4.0,
+    "num_hidden_layers": 36,
+    "kv_type": "gqa",
+    "num_kv_heads": 8,
+    "head_dim": 128,
+    "default_context": 32768
+  },
+  {
+    "slug": "qwen3-1-7b",
+    "name": "Qwen3-1.7B",
+    "hf_repo": "Qwen/Qwen3-1.7B",
+    "params_b": 1.7,
+    "num_hidden_layers": 28,
+    "kv_type": "gqa",
+    "num_kv_heads": 8,
+    "head_dim": 128,
+    "default_context": 32768
+  },
+  {
+    "slug": "qwen3-0-6b",
+    "name": "Qwen3-0.6B",
+    "hf_repo": "Qwen/Qwen3-0.6B",
+    "params_b": 0.6,
+    "num_hidden_layers": 28,
+    "kv_type": "gqa",
+    "num_kv_heads": 8,
+    "head_dim": 128,
+    "default_context": 32768
+  },
+  {
+    "slug": "qwen2-5-32b",
+    "name": "Qwen 2.5 32B Instruct",
+    "hf_repo": "Qwen/Qwen2.5-32B-Instruct",
+    "params_b": 32.8,
+    "num_hidden_layers": 64,
+    "kv_type": "gqa",
+    "num_kv_heads": 8,
+    "head_dim": 128,
+    "default_context": 32768
+  },
+  {
+    "slug": "qwen2-5-7b",
+    "name": "Qwen 2.5 7B Instruct",
+    "hf_repo": "Qwen/Qwen2.5-7B-Instruct",
+    "params_b": 7.6,
+    "num_hidden_layers": 28,
+    "kv_type": "gqa",
+    "num_kv_heads": 4,
+    "head_dim": 128,
+    "default_context": 32768
   }
 ]
