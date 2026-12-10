@@ -493,5 +493,71 @@
     "num_key_value_heads": 2,
     "head_dim": 128,
     "default_context": 8192
+  },
+  {
+    "slug": "deepseek-r1-0528",
+    "name": "DeepSeek-R1-0528 (671B MoE)",
+    "hf_repo": "deepseek-ai/DeepSeek-R1-0528",
+    "params_b": 671.0,
+    "num_hidden_layers": 61,
+    "kv_type": "mla",
+    "kv_lora_rank": 512,
+    "qk_rope_head_dim": 64,
+    "default_context": 32768
+  },
+  {
+    "slug": "olmo-2-32b",
+    "name": "OLMo 2 32B Instruct",
+    "hf_repo": "allenai/OLMo-2-0325-32B-Instruct",
+    "params_b": 32.2,
+    "num_hidden_layers": 64,
+    "kv_type": "gqa",
+    "num_kv_heads": 8,
+    "head_dim": 128,
+    "default_context": 4096
+  },
+  {
+    "slug": "olmo-2-13b",
+    "name": "OLMo 2 13B Instruct",
+    "hf_repo": "allenai/OLMo-2-1124-13B-Instruct",
+    "params_b": 13.7,
+    "num_hidden_layers": 40,
+    "kv_type": "gqa",
+    "num_kv_heads": 40,
+    "head_dim": 128,
+    "default_context": 4096
+  },
+  {
+    "slug": "phi-3-5-mini",
+    "name": "Phi-3.5 Mini Instruct (3.8B)",
+    "hf_repo": "microsoft/Phi-3.5-mini-instruct",
+    "params_b": 3.8,
+    "num_hidden_layers": 32,
+    "kv_type": "gqa",
+    "num_kv_heads": 32,
+    "head_dim": 96,
+    "default_context": 32768
+  },
+  {
+    "slug": "granite-3-3-8b",
+    "name": "Granite 3.3 8B Instruct",
+    "hf_repo": "ibm-granite/granite-3.3-8b-instruct",
+    "params_b": 8.2,
+    "num_hidden_layers": 40,
+    "kv_type": "gqa",
+    "num_kv_heads": 8,
+    "head_dim": 128,
+    "default_context": 32768
+  },
+  {
+    "slug": "falcon3-10b",
+    "name": "Falcon 3 10B Instruct",
+    "hf_repo": "tiiuae/Falcon3-10B-Instruct",
+    "params_b": 10.3,
+    "num_hidden_layers": 40,
+    "kv_type": "gqa",
+    "num_kv_heads": 4,
+    "head_dim": 256,
+    "default_context": 32768
   }
 ]
