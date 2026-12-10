@@ -135,6 +135,40 @@ def filter_models_by_vram(
     return results
 
 
+def compare_precisions(
+    model: Dict[str, object],
+    context_length: int = 8192,
+    concurrency: int = 1,
+    fp8_kv: bool = False,
+) -> List[Dict[str, object]]:
+    """Compare VRAM estimates across standard quantization precisions for one model."""
+    rows: List[Dict[str, object]] = []
+    seen_bits: set[float] = set()
+    for label, bits in PRECISION_BITS.items():
+        if bits in seen_bits:
+            continue
+        seen_bits.add(bits)
+        est = estimate_vram(
+            model,
+            bits_per_param=bits,
+            context_length=context_length,
+            concurrency=concurrency,
+            fp8_kv=fp8_kv,
+        )
+        rows.append(
+            {
+                "precision": label,
+                "bits_per_param": bits,
+                "weights_gb": est.weights_gb,
+                "kv_cache_gb": est.kv_cache_gb,
+                "overhead_gb": est.overhead_gb,
+                "total_gb": est.total_gb,
+                "recommended_gpu": est.fits[0]["gpu"] if est.fits else "exceeds 8x B200",
+            }
+        )
+    return rows
+
+
 def _build_arg_parser():
     import argparse
 
@@ -144,6 +178,7 @@ def _build_arg_parser():
     parser.add_argument("--list-models", action="store_true", help="List available model slugs and exit")
     parser.add_argument("--model", type=str, help="Model slug (e.g. qwen3-32b, llama-3-3-70b, deepseek-r1)")
     parser.add_argument("--fit-vram", type=float, help="List all models that fit within this VRAM budget in GB (e.g. 24, 48, 80)")
+    parser.add_argument("--compare-precisions", action="store_true", help="Compare FP16/BF16, FP8/INT8, and INT4 VRAM side by side for --model")
     parser.add_argument("--bits", type=float, default=4.0, help="Bits per parameter (default: 4.0)")
     parser.add_argument("--context", type=int, default=8192, help="Context length in tokens (default: 8192)")
     parser.add_argument("--concurrency", type=int, default=1, help="Concurrent sequences (default: 1)")
@@ -190,6 +225,29 @@ def main(argv: List[str] | None = None) -> int:
         parser.error("--model is required unless --list-models or --fit-vram is set")
     if args.model not in by_slug:
         parser.error(f"Unknown model slug '{args.model}'. Run with --list-models to see available slugs.")
+
+    if args.compare_precisions:
+        rows = compare_precisions(
+            by_slug[args.model],
+            context_length=args.context,
+            concurrency=args.concurrency,
+            fp8_kv=args.fp8_kv,
+        )
+        if args.json:
+            print(json.dumps({"model": by_slug[args.model]["name"], "slug": args.model, "rows": rows}, indent=2))
+            return 0
+        print(
+            f"Precision comparison for {by_slug[args.model]['name']} ({args.model}) "
+            f"[ctx={args.context}, concurrency={args.concurrency}, fp8_kv={args.fp8_kv}]:"
+        )
+        for row in rows:
+            print(
+                f"- {row['precision']:32s} {row['total_gb']:6.2f} GB "
+                f"(weights {row['weights_gb']:.2f} + KV {row['kv_cache_gb']:.2f} + overhead {row['overhead_gb']:.2f}) "
+                f"-> {row['recommended_gpu']}"
+            )
+        print(f"Details: https://cloudgpu.app/vram/{args.model}{UTM}")
+        return 0
 
     est = estimate_vram(
         by_slug[args.model],

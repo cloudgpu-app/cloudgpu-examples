@@ -1,6 +1,6 @@
 import unittest
 
-from vram_calc import estimate_vram, filter_models_by_vram, load_models, per_token_kv_bytes
+from vram_calc import compare_precisions, estimate_vram, filter_models_by_vram, load_models, per_token_kv_bytes
 
 
 class TestVramCalc(unittest.TestCase):
@@ -43,6 +43,13 @@ class TestVramCalc(unittest.TestCase):
         self.assertEqual([e.total_gb for e in fitting], sorted([e.total_gb for e in fitting], reverse=True))
         self.assertIn("qwen3-32b", {e.slug for e in fitting})
         self.assertNotIn("deepseek-r1", {e.slug for e in fitting})
+
+    def test_compare_precisions_monotonic(self) -> None:
+        rows = compare_precisions(self.models["qwen3-32b"], context_length=8192, concurrency=1)
+        self.assertEqual([r["bits_per_param"] for r in rows], [16.0, 8.0, 4.0])
+        self.assertGreater(rows[0]["total_gb"], rows[1]["total_gb"])
+        self.assertGreater(rows[1]["total_gb"], rows[2]["total_gb"])
+        self.assertTrue(all(r["recommended_gpu"] for r in rows))
 
 
 if __name__ == "__main__":
