@@ -2,6 +2,7 @@ import unittest
 
 from vram_calc import (
     compare_precisions,
+    estimate_lora_vram,
     estimate_vram,
     filter_models_by_vram,
     load_models,
@@ -66,6 +67,17 @@ class TestVramCalc(unittest.TestCase):
         self.assertAlmostEqual(fp8["max_context_tokens"] / fp16["max_context_tokens"], 2.0, places=2)
         too_small = max_context_for_vram(m, max_vram_gb=8.0, bits_per_param=4.0)
         self.assertEqual(too_small["max_context_tokens"], 0)
+
+    def test_estimate_lora_vram_qlora_vs_lora(self) -> None:
+        m = self.models["qwen3-32b"]
+        qlora = estimate_lora_vram(m, bits_per_param=4.0, seq_length=2048, batch_size=1, lora_rank=16, optimizer_bits=8, grad_checkpointing=True)
+        lora16 = estimate_lora_vram(m, bits_per_param=16.0, seq_length=2048, batch_size=1, lora_rank=16, optimizer_bits=8, grad_checkpointing=True)
+        no_ckpt = estimate_lora_vram(m, bits_per_param=4.0, seq_length=2048, batch_size=1, lora_rank=16, optimizer_bits=8, grad_checkpointing=False)
+        self.assertEqual(qlora["mode"], "QLoRA")
+        self.assertEqual(lora16["mode"], "LoRA")
+        self.assertLess(qlora["total_gb"], lora16["total_gb"])
+        self.assertLess(qlora["activations_gb"], no_ckpt["activations_gb"])
+        self.assertTrue(any(f["gpu"] == "RTX 4090" for f in qlora["fits"]))
 
 
 if __name__ == "__main__":
