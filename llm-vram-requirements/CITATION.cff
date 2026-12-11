@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this open-weight LLM VRAM dataset, please cite it as below."
+title: "CloudGPU Open-Weight LLM VRAM Requirements Dataset (100 Models)"
+authors:
+  - name: "CloudGPU Team"
+    website: "https://cloudgpu.app"
+date-released: "2026-12-11"
+license: "MIT"
+url: "https://cloudgpu.app/gpu-vram-calculator"
+keywords:
+  - llm
+  - vram
+  - gpu
+  - inference
+  - open-weight-models

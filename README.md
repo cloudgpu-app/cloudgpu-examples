@@ -18,6 +18,8 @@ This is read-only: no key, no GPU allocation, no charge. Read supported task typ
 
 [`vram-preflight-cli/`](vram-preflight-cli/) provides a zero-dependency Python CLI + unit tests to estimate open-weight LLM VRAM (weights + GQA/MLA KV cache + runtime overhead) before renting a GPU, paired with the interactive [CloudGPU GPU VRAM Calculator](https://cloudgpu.app/gpu-vram-calculator?utm_source=github&utm_medium=github&utm_campaign=v4) (100 models, no signup).
 
+[`llm-vram-requirements/`](llm-vram-requirements/) publishes the **CloudGPU Open-Weight LLM VRAM Requirements Dataset (v1.0.0)** — 600 reproducible VRAM estimate rows across 100 open-weight LLMs (FP16/FP8/INT4 × 8K/32K context) in CSV and JSONL, with citation metadata (`CITATION.cff`) and direct-answer reference tables.
+
 ## Connect your agent
 
 [CloudGPU MCP](https://github.com/cloudgpu-app/cloudgpu-mcp) provides local stdio and remote Streamable HTTP. See the current [client setup instructions](https://cloudgpu.app/docs/mcp), including Codex, Claude and compatible remote clients.
