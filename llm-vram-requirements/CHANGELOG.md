@@ -2,6 +2,12 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [1.6.1] - 2026-12-12
+
+### Added
+- Added [`MOE-VRAM-GUIDE.md`](./MOE-VRAM-GUIDE.md) covering Mixture-of-Experts (MoE) VRAM requirements and the active-parameters myth across 12 flagship MoE models (Kimi K2 1T, DeepSeek-R1 671B, Llama 4 Maverick, GLM-4.5, Qwen3-235B-A22B, Mixtral 8x22B, GPT-OSS-120B, Llama 4 Scout, GLM-4.5-Air, Mixtral 8x7B, Qwen3-30B-A3B, and gpt-oss-20b), cross-linked from `README.md`.
+- Updated [`query_examples.py`](./query_examples.py) with a `--max-context` CLI flag to inspect single-GPU FP16/FP8 KV maximum context capacity from `open_llm_vram_max_context_by_gpu.csv`.
+
 ## [1.6.0] - 2026-12-12
 
 ### Added

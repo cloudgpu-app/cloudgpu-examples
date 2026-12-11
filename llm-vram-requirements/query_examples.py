@@ -20,6 +20,8 @@ MAIN_PARQUET = DATA_DIR / "open_llm_vram_dataset.parquet"
 MAIN_CSV = DATA_DIR / "open_llm_vram_dataset.csv"
 CONC_PARQUET = DATA_DIR / "open_llm_vram_concurrency_fp8kv.parquet"
 CONC_CSV = DATA_DIR / "open_llm_vram_concurrency_fp8kv.csv"
+MAX_CTX_PARQUET = DATA_DIR / "open_llm_vram_max_context_by_gpu.parquet"
+MAX_CTX_CSV = DATA_DIR / "open_llm_vram_max_context_by_gpu.csv"
 
 
 def _has_duckdb() -> bool:
@@ -158,17 +160,48 @@ def query_model_breakdown(slug: str) -> None:
         )
 
 
+def query_max_context(slug: str) -> None:
+    """Print single-GPU maximum context capacity (FP16 KV vs FP8 KV) for a model slug."""
+    print(f"\n=== Single-GPU Max Context Capacity for '{slug}' (concurrency=1) ===")
+    rows = []
+    if MAX_CTX_CSV.exists():
+        with MAX_CTX_CSV.open(newline="", encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                if r["slug"] == slug:
+                    rows.append(r)
+    if not rows:
+        print(f"No max-context rows found for slug '{slug}'.")
+        return
+
+    print(f"Model: {rows[0]['model_name']} | Params: {rows[0]['params_b']}B | KV: {rows[0]['kv_type']}")
+    print(f"{'Precision':<26} {'Base(GB)':>8} {'24G(FP16/FP8)':>17} {'48G(FP16/FP8)':>17} {'80G(FP16/FP8)':>17} {'141G(FP16/FP8)':>17}")
+    print("-" * 108)
+    for r in rows:
+        def _fmt(v: str) -> str:
+            n = int(float(v))
+            return "-" if n <= 0 else (f"{n // 1024}K" if n >= 1024 else str(n))
+
+        c24 = f"{_fmt(r['max_tokens_24gb_fp16kv'])}/{_fmt(r['max_tokens_24gb_fp8kv'])}"
+        c48 = f"{_fmt(r['max_tokens_48gb_fp16kv'])}/{_fmt(r['max_tokens_48gb_fp8kv'])}"
+        c80 = f"{_fmt(r['max_tokens_80gb_fp16kv'])}/{_fmt(r['max_tokens_80gb_fp8kv'])}"
+        c141 = f"{_fmt(r['max_tokens_141gb_fp16kv'])}/{_fmt(r['max_tokens_141gb_fp8kv'])}"
+        print(f"{r['precision']:<26} {float(r['base_vram_gb']):>7.2f}G {c24:>17} {c48:>17} {c80:>17} {c141:>17}")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Query CloudGPU Open-Weight LLM VRAM Requirements Dataset")
     parser.add_argument("--gpu-vram", type=int, default=48, help="GPU VRAM budget in GB (e.g., 24, 48, 80)")
     parser.add_argument("--context", type=int, default=8192, help="Context length in tokens (8192, 32768, 131072)")
     parser.add_argument("--model", type=str, default="llama-3-3-70b", help="Model slug to inspect")
     parser.add_argument("--limit", type=int, default=8, help="Number of rows to display")
+    parser.add_argument("--max-context", action="store_true", help="Also print single-GPU max context capacity table")
     args = parser.parse_args()
 
     query_models_fitting_gpu(gpu_vram_gb=args.gpu_vram, context_length=args.context, limit=args.limit)
     query_fp8_kv_savings(context_length=131072, limit=args.limit)
     query_model_breakdown(slug=args.model)
+    if args.max_context:
+        query_max_context(slug=args.model)
 
 
 if __name__ == "__main__":
