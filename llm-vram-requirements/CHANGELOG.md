@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [1.6.7] - 2026-12-12
+
+### Added
+- Added [`REASONING-LLM-VRAM-GUIDE.md`](./REASONING-LLM-VRAM-GUIDE.md) covering 12 open-weight reasoning models from the 100-model dataset (DeepSeek-R1 / R1-0528, Qwen3-235B-A22B, GPT-OSS-120B/20B, DeepSeek-R1-Distill 70B/32B/14B/8B/7B, QwQ-32B, Qwen3-30B-A3B, Magistral Small 24B, Phi-4 Reasoning 14B) across 32K and 128K long-chain-of-thought context lengths with 3 direct Q&As, cross-linked from `README.md`.
+
 ## [1.6.6] - 2026-12-12
 
 ### Added
