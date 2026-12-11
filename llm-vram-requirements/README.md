@@ -21,7 +21,7 @@ pretty_name: CloudGPU Open-Weight LLM VRAM Requirements Dataset (100 Models)
 
 # CloudGPU Open-Weight LLM VRAM Requirements Dataset (100 Models)
 
-**English** | [简体中文](./README.zh.md) | [日本語](./README.ja.md) | [Bahasa Indonesia](./README.id.md) | [Multi-GPU Guide (2×/4×/8×)](./MULTI-GPU-GUIDE.md)
+**English** | [简体中文](./README.zh.md) | [日本語](./README.ja.md) | [Bahasa Indonesia](./README.id.md) | [العربية](./README.ar.md) | [Multi-GPU Guide (2×/4×/8×)](./MULTI-GPU-GUIDE.md)
 
 We are the **CloudGPU team** (`https://cloudgpu.app`). This open dataset provides reproducible GPU VRAM estimates—covering model weights, KV cache, runtime overhead, and recommended GPU configurations—for **100 popular open-weight LLMs** across **FP16/BF16 (16-bit)**, **FP8/INT8 (8-bit)**, and **INT4/AWQ/GPTQ/Q4 (4-bit)** precisions at **8K, 32K, and 128K** context lengths (**900 single-user rows** + **1,200 concurrency=4 FP16/FP8 KV cache rows** + **300 multi-GPU 2×/4×/8× sizing rows** + **100 model architecture index rows** in v1.5.0, available in **CSV, JSONL, and Parquet**).
 

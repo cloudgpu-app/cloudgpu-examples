@@ -1,6 +1,6 @@
 # CloudGPU 开源大模型（LLM）显存需求数据集（100 个模型）
 
-[English](./README.md) | **简体中文** | [日本語](./README.ja.md) | [Bahasa Indonesia](./README.id.md) | [Multi-GPU Guide (2×/4×/8×)](./MULTI-GPU-GUIDE.md)
+[English](./README.md) | **简体中文** | [日本語](./README.ja.md) | [Bahasa Indonesia](./README.id.md) | [العربية](./README.ar.md) | [Multi-GPU Guide (2×/4×/8×)](./MULTI-GPU-GUIDE.md)
 
 我们是 **CloudGPU 团队**（[cloudgpu.app](https://cloudgpu.app/zh/rent-gpu?utm_source=dataset&utm_medium=github&utm_campaign=v4)）。本公开数据集提供可复现的 GPU 显存估算结果——涵盖模型权重、KV Cache、运行时开销与建议显卡配置——覆盖 **100 个主流开源权重 LLM** 在 **FP16/BF16（16-bit）**、**FP8/INT8（8-bit）** 与 **INT4/AWQ/GPTQ/Q4（4-bit）** 精度下，**8K、32K、128K** 上下文长度的显存占用（v1.3.0 包含 **900 行单并发主表** + **1,200 行并发=4 FP16/FP8 KV Cache 对比表**，提供 **CSV / JSONL / Parquet** 三种格式）。
 

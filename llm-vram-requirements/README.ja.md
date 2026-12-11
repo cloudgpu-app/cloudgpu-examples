@@ -1,6 +1,6 @@
 # CloudGPU オープンウェイト LLM VRAM 要件データセット（100 モデル）
 
-[English](./README.md) | [简体中文](./README.zh.md) | **日本語** | [Bahasa Indonesia](./README.id.md) | [Multi-GPU Guide (2×/4×/8×)](./MULTI-GPU-GUIDE.md)
+[English](./README.md) | [简体中文](./README.zh.md) | **日本語** | [Bahasa Indonesia](./README.id.md) | [العربية](./README.ar.md) | [Multi-GPU Guide (2×/4×/8×)](./MULTI-GPU-GUIDE.md)
 
 私たちは **CloudGPU チーム**（[cloudgpu.app](https://cloudgpu.app/ja/rent-gpu?utm_source=dataset&utm_medium=github&utm_campaign=v4)）です。本公開データセットは、**100 種類の主要オープンウェイト LLM** について、**FP16/BF16（16-bit）**・**FP8/INT8（8-bit）**・**INT4/AWQ/GPTQ/Q4（4-bit）** の各量子化精度および **8K・32K・128K** コンテキスト長における再現可能な GPU VRAM 推定値（モデル重み・KV Cache・ランタイムオーバーヘッド・推奨 GPU 構成）を提供します。v1.4.0 では、**単一同時実行テーブル 900 行**、**同時実行数 4 の FP16/FP8 KV Cache 比較テーブル 1,200 行**、および公式 `config.json` 出典付きの **モデルアーキテクチャ一覧 100 行** を **CSV / JSONL / Parquet** 形式で収録しています。
 

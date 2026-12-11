@@ -1,6 +1,6 @@
 # Dataset Kebutuhan VRAM LLM Open-Weight CloudGPU (100 Model)
 
-[English](./README.md) | [简体中文](./README.zh.md) | [日本語](./README.ja.md) | **Bahasa Indonesia** | [Multi-GPU Guide (2×/4×/8×)](./MULTI-GPU-GUIDE.md)
+[English](./README.md) | [简体中文](./README.zh.md) | [日本語](./README.ja.md) | **Bahasa Indonesia** | [العربية](./README.ar.md) | [Multi-GPU Guide (2×/4×/8×)](./MULTI-GPU-GUIDE.md)
 
 Kami adalah **tim CloudGPU** ([cloudgpu.app](https://cloudgpu.app/id/rent-gpu?utm_source=dataset&utm_medium=github&utm_campaign=v4)). Dataset terbuka ini menyediakan estimasi VRAM GPU yang dapat direproduksi—mencakup bobot model (*weights*), *KV cache*, *runtime overhead*, dan rekomendasi konfigurasi GPU—untuk **100 model LLM open-weight populer** pada presisi **FP16/BF16 (16-bit)**, **FP8/INT8 (8-bit)**, dan **INT4/AWQ/GPTQ/Q4 (4-bit)** dengan panjang konteks **8K, 32K, dan 128K** (v1.5.0 mencakup **900 baris single-user**, **1.200 baris perbandingan FP16/FP8 KV cache pada concurrency=4**, **300 baris matriks multi-GPU 2×/4×/8×**, dan **100 baris indeks arsitektur model** dalam format **CSV / JSONL / Parquet**).
 
