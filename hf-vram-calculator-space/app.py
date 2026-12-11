@@ -4,7 +4,15 @@ from __future__ import annotations
 
 import gradio as gr
 
-from vram_calc import PRECISION_BITS, UTM, compare_precisions, estimate_vram, filter_models_by_vram, load_models
+from vram_calc import (
+    PRECISION_BITS,
+    UTM,
+    compare_precisions,
+    estimate_vram,
+    filter_models_by_vram,
+    load_models,
+    max_context_for_vram,
+)
 
 MODELS = load_models()
 MODEL_MAP = {m["name"]: m for m in MODELS}
@@ -53,6 +61,12 @@ I18N = {
         "prec_col": "Precision",
         "rec_gpu_col": "Smallest Fitting GPU",
         "none_fit_short": "Exceeds 8x B200",
+        "maxctx_title": "### Max Context for {model} on {vram:g} GB VRAM",
+        "maxctx_no_fit": "Weights + runtime overhead ({used:.2f} GB) already exceed {vram:g} GB VRAM. Try 4-bit quantization or a larger GPU.",
+        "kv_budget": "Available KV cache budget",
+        "max_ctx_fp16": "Max context (FP16/BF16 KV)",
+        "max_ctx_fp8": "Max context (FP8 KV)",
+        "tokens_unit": "tokens",
     },
     "中文": {
         "header": (
@@ -93,6 +107,12 @@ I18N = {
         "prec_col": "权重精度",
         "rec_gpu_col": "最小可装下显卡",
         "none_fit_short": "超出 8× B200",
+        "maxctx_title": "### {model} 在 {vram:g} GB 显存下的最大上下文长度",
+        "maxctx_no_fit": "模型权重与运行时开销（{used:.2f} GB）已超过 {vram:g} GB 显存，请尝试 4-bit 量化或更大显存的显卡。",
+        "kv_budget": "可用于 KV Cache 的显存预算",
+        "max_ctx_fp16": "最大上下文（FP16/BF16 KV）",
+        "max_ctx_fp8": "最大上下文（FP8 KV）",
+        "tokens_unit": "tokens",
     },
     "日本語": {
         "header": (
@@ -133,6 +153,12 @@ I18N = {
         "prec_col": "精度",
         "rec_gpu_col": "最小推奨 GPU",
         "none_fit_short": "8× B200 超過",
+        "maxctx_title": "### {vram:g} GB VRAM での {model} 最大コンテキスト長",
+        "maxctx_no_fit": "重みと実行オーバーヘッド（{used:.2f} GB）が {vram:g} GB VRAM を超えています。4-bit 量子化または大容量 GPU をお試しください。",
+        "kv_budget": "KV キャッシュに使える VRAM 枠",
+        "max_ctx_fp16": "最大コンテキスト長（FP16/BF16 KV）",
+        "max_ctx_fp8": "最大コンテキスト長（FP8 KV）",
+        "tokens_unit": "tokens",
     },
 }
 
@@ -256,6 +282,61 @@ def run_fit_filter(
     return t["header"], "\n".join(lines)
 
 
+def run_max_context(
+    lang: str,
+    model_name: str,
+    max_vram_gb: float,
+    precision_label: str,
+    concurrency: int,
+) -> tuple[str, str]:
+    t = I18N.get(lang, I18N["English"])
+    model = MODEL_MAP[model_name]
+    bits = PRECISION_BITS[precision_label]
+    info_fp16 = max_context_for_vram(
+        model=model,
+        max_vram_gb=float(max_vram_gb),
+        bits_per_param=bits,
+        concurrency=int(concurrency),
+        fp8_kv=False,
+    )
+    info_fp8 = max_context_for_vram(
+        model=model,
+        max_vram_gb=float(max_vram_gb),
+        bits_per_param=bits,
+        concurrency=int(concurrency),
+        fp8_kv=True,
+    )
+    model_page = f"{t['model_prefix']}/{info_fp16['slug']}{UTM}"
+    title = t["maxctx_title"].format(model=info_fp16["model"], vram=float(max_vram_gb))
+    used = info_fp16["weights_gb"] + info_fp16["overhead_gb"]
+
+    if info_fp16["kv_budget_gb"] <= 0:
+        md = (
+            f"{title}\n\n"
+            f"{t['maxctx_no_fit'].format(used=used, vram=float(max_vram_gb))}\n\n"
+            f"- {t['dedicated']}: [{info_fp16['slug']}]({model_page})\n"
+            f"- {t['full_calc']}: [cloudgpu.app/gpu-vram-calculator]({t['calc_url']})\n"
+            f"- {t['billing']}: [cloudgpu.app/pricing]({t['pricing_url']})\n"
+        )
+        return t["header"], md
+
+    md = (
+        f"{title}\n\n"
+        f"| {t['comp']} | {t['est']} |\n"
+        f"|---|---:|\n"
+        f"| {t['weights']} | **{info_fp16['weights_gb']:.2f} GB** |\n"
+        f"| {t['overhead']} | **{info_fp16['overhead_gb']:.2f} GB** |\n"
+        f"| {t['kv_budget']} | **{info_fp16['kv_budget_gb']:.2f} GB** |\n"
+        f"| {t['max_ctx_fp16']} (×{int(concurrency)}) | **{info_fp16['max_context_tokens']:,} {t['tokens_unit']}** |\n"
+        f"| {t['max_ctx_fp8']} (×{int(concurrency)}) | **{info_fp8['max_context_tokens']:,} {t['tokens_unit']}** |\n\n"
+        f"- {t['dedicated']}: [{info_fp16['slug']}]({model_page})\n"
+        f"- {t['full_calc']}: [cloudgpu.app/gpu-vram-calculator]({t['calc_url']})\n"
+        f"- {t['billing']}: [cloudgpu.app/pricing]({t['pricing_url']})\n\n"
+        f"{t['note']}\n"
+    )
+    return t["header"], md
+
+
 with gr.Blocks(title="CloudGPU LLM VRAM Calculator") as demo:
     header_md = gr.Markdown(I18N["English"]["header"])
 
@@ -347,6 +428,42 @@ with gr.Blocks(title="CloudGPU LLM VRAM Calculator") as demo:
                 comp.change(run_fit_filter, inputs=fit_inputs, outputs=fit_outputs)
 
             demo.load(run_fit_filter, inputs=fit_inputs, outputs=fit_outputs)
+
+        with gr.Tab("Max Context for My GPU / 显存反算最大上下文 / 最大コンテキスト逆算"):
+            with gr.Row():
+                mc_model_dd = gr.Dropdown(choices=MODEL_NAMES, value="Qwen3-32B", label="Model / 模型 / モデル")
+                mc_prec_dd = gr.Dropdown(
+                    choices=list(PRECISION_BITS.keys()),
+                    value="INT4 / AWQ / GPTQ / Q4 (4-bit)",
+                    label="Weight Precision / 权重精度 / 重み精度",
+                )
+
+            with gr.Row():
+                mc_vram_slider = gr.Slider(
+                    minimum=8,
+                    maximum=640,
+                    step=8,
+                    value=24,
+                    label="Available VRAM (GB) / 可用显存 / 利用可能 VRAM",
+                )
+                mc_conc_slider = gr.Slider(
+                    minimum=1,
+                    maximum=32,
+                    step=1,
+                    value=1,
+                    label="Concurrent Sequences / 并发数 / 同時実行数",
+                )
+
+            mc_btn = gr.Button("Calculate Max Context / 反算最大上下文 / 最大コンテキストを算出", variant="primary")
+            out_mc = gr.Markdown()
+
+            mc_inputs = [lang_radio, mc_model_dd, mc_vram_slider, mc_prec_dd, mc_conc_slider]
+            mc_outputs = [header_md, out_mc]
+            mc_btn.click(run_max_context, inputs=mc_inputs, outputs=mc_outputs)
+            for comp in mc_inputs:
+                comp.change(run_max_context, inputs=mc_inputs, outputs=mc_outputs)
+
+            demo.load(run_max_context, inputs=mc_inputs, outputs=mc_outputs)
 
 if __name__ == "__main__":
     demo.launch()
