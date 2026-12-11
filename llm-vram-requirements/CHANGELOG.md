@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [1.7.0] - 2026-12-12
+
+### Added
+- Added [`LONG-CONTEXT-128K-VRAM-GUIDE.md`](./LONG-CONTEXT-128K-VRAM-GUIDE.md) summarizing 128K single-GPU fit counts across all 100 open-weight models (24/32/48/80/141/192 GB), 8K→128K VRAM jumps for 11 flagship models, and 3 direct long-context Q&As, cross-linked from `README.md`.
+
 ## [1.6.9] - 2026-12-12
 
 ### Changed
