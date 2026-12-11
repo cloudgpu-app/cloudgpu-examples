@@ -210,6 +210,47 @@ def max_context_for_vram(
     }
 
 
+def max_concurrency_for_vram(
+    model: Dict[str, object],
+    max_vram_gb: float,
+    bits_per_param: float = 4.0,
+    context_length: int = 8192,
+    fp8_kv: bool = False,
+) -> Dict[str, object]:
+    """Compute maximum concurrent sequences for a model at a fixed context length within a VRAM budget."""
+    if max_vram_gb <= 0:
+        raise ValueError("max_vram_gb must be > 0")
+    if bits_per_param <= 0:
+        raise ValueError("bits_per_param must be > 0")
+    if context_length < 1:
+        raise ValueError("context_length must be >= 1")
+
+    weights_gb = float(model["params_b"]) * bits_per_param / 8.0
+    overhead_gb = 1.0 + 0.05 * weights_gb
+    available_kv_gb = max_vram_gb - weights_gb - overhead_gb
+    if available_kv_gb <= 0:
+        max_seqs = 0
+        kv_budget_gb = 0.0
+    else:
+        kv_per_seq_gb = (per_token_kv_bytes(model, fp8_kv=fp8_kv) * context_length) / (1024.0 ** 3)
+        max_seqs = int(available_kv_gb // kv_per_seq_gb) if kv_per_seq_gb > 0 else 0
+        kv_budget_gb = round(available_kv_gb, 2)
+
+    return {
+        "model": str(model["name"]),
+        "slug": str(model["slug"]),
+        "max_vram_gb": round(max_vram_gb, 2),
+        "bits_per_param": bits_per_param,
+        "context_length": context_length,
+        "fp8_kv": fp8_kv,
+        "weights_gb": round(weights_gb, 2),
+        "overhead_gb": round(overhead_gb, 2),
+        "kv_budget_gb": kv_budget_gb,
+        "max_concurrency": max_seqs,
+        "vllm_guide_url": f"https://cloudgpu.app/rent-gpu-for-vllm{UTM}",
+    }
+
+
 def estimate_lora_vram(
     model: Dict[str, object],
     bits_per_param: float = 4.0,
@@ -300,6 +341,7 @@ def _build_arg_parser():
     parser.add_argument("--model", type=str, help="Model slug (e.g. qwen3-32b, llama-3-3-70b, deepseek-r1)")
     parser.add_argument("--fit-vram", type=float, help="List all models that fit within this VRAM budget in GB (e.g. 24, 48, 80)")
     parser.add_argument("--max-context-vram", type=float, help="Compute maximum context length (tokens) for --model within this VRAM budget in GB")
+    parser.add_argument("--max-concurrency-vram", type=float, help="Compute maximum concurrent sequences for --model at --context within this VRAM budget in GB")
     parser.add_argument("--compare-precisions", action="store_true", help="Compare FP16/BF16, FP8/INT8, and INT4 VRAM side by side for --model")
     parser.add_argument("--lora-train", action="store_true", help="Estimate QLoRA / LoRA fine-tuning VRAM for --model")
     parser.add_argument("--lora-rank", type=int, default=16, help="LoRA rank r when --lora-train is set (default: 16)")
@@ -373,6 +415,30 @@ def main(argv: List[str] | None = None) -> int:
             f"KV Budget: {info['kv_budget_gb']:.2f} GB"
         )
         print(f"Max Context Length: {info['max_context_tokens']:,} tokens")
+        print(f"Details: https://cloudgpu.app/vram/{info['slug']}{UTM}")
+        return 0
+
+    if args.max_concurrency_vram is not None:
+        info = max_concurrency_for_vram(
+            by_slug[args.model],
+            max_vram_gb=args.max_concurrency_vram,
+            bits_per_param=args.bits,
+            context_length=args.context,
+            fp8_kv=args.fp8_kv,
+        )
+        if args.json:
+            print(json.dumps(info, indent=2))
+            return 0
+        print(
+            f"Max concurrency for {info['model']} ({info['slug']}) within {info['max_vram_gb']:g} GB VRAM "
+            f"[{info['bits_per_param']:g}-bit, ctx={info['context_length']}, fp8_kv={info['fp8_kv']}]:"
+        )
+        print(
+            f"Weights: {info['weights_gb']:.2f} GB | Overhead: {info['overhead_gb']:.2f} GB | "
+            f"KV Budget: {info['kv_budget_gb']:.2f} GB"
+        )
+        print(f"Max Concurrent Sequences: {info['max_concurrency']}")
+        print(f"vLLM Guide: {info['vllm_guide_url']}")
         print(f"Details: https://cloudgpu.app/vram/{info['slug']}{UTM}")
         return 0
 

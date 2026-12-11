@@ -6,6 +6,7 @@ from vram_calc import (
     estimate_vram,
     filter_models_by_vram,
     load_models,
+    max_concurrency_for_vram,
     max_context_for_vram,
     per_token_kv_bytes,
 )
@@ -78,6 +79,15 @@ class TestVramCalc(unittest.TestCase):
         self.assertLess(qlora["total_gb"], lora16["total_gb"])
         self.assertLess(qlora["activations_gb"], no_ckpt["activations_gb"])
         self.assertTrue(any(f["gpu"] == "RTX 4090" for f in qlora["fits"]))
+
+    def test_max_concurrency_for_vram_fp8_doubles_concurrency(self) -> None:
+        m = self.models["qwen3-32b"]
+        fp16 = max_concurrency_for_vram(m, max_vram_gb=80.0, bits_per_param=4.0, context_length=8192, fp8_kv=False)
+        fp8 = max_concurrency_for_vram(m, max_vram_gb=80.0, bits_per_param=4.0, context_length=8192, fp8_kv=True)
+        self.assertGreater(fp16["max_concurrency"], 20)
+        self.assertGreaterEqual(fp8["max_concurrency"], fp16["max_concurrency"] * 2)
+        too_small = max_concurrency_for_vram(m, max_vram_gb=8.0, bits_per_param=4.0, context_length=8192)
+        self.assertEqual(too_small["max_concurrency"], 0)
 
 
 if __name__ == "__main__":
