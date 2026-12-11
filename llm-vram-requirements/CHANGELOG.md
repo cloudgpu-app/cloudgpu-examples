@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [1.6.8] - 2026-12-12
+
+### Added
+- Added [`SMALL-LLM-HIGH-CONCURRENCY-GUIDE.md`](./SMALL-LLM-HIGH-CONCURRENCY-GUIDE.md) comparing 10 small open-weight LLMs (1B–14B: Qwen3-14B, Phi-4 Reasoning, Gemma 3 12B/4B/1B, Qwen3-8B/4B, Llama 3.1 8B, Qwen 2.5 7B, Llama 3.2 3B) at 32K and 128K context with concurrency=4 across FP16 KV and FP8 KV from `open_llm_vram_concurrency_fp8kv.csv`, cross-linked from `README.md`.
+
 ## [1.6.7] - 2026-12-12
 
 ### Added
