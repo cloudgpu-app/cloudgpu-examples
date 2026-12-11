@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [1.6.5] - 2026-12-12
+
+### Added
+- Added [`VLM-VRAM-GUIDE.md`](./VLM-VRAM-GUIDE.md) covering 12 multimodal Vision-Language Models from the 100-model dataset (Llama 4 Maverick/Scout, InternVL3 78B/8B, Qwen2.5-VL 72B/32B/7B, LLaVA 1.6 34B, Gemma 3 27B/12B/4B, Pixtral 12B) across 8K/32K context and INT4/INT8/FP16 precisions with 3 direct Q&As, cross-linked from `README.md`.
+
 ## [1.6.4] - 2026-12-12
 
 ### Added
