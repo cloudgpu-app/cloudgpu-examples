@@ -12,6 +12,7 @@ from vram_calc import (
     estimate_vram,
     filter_models_by_vram,
     load_models,
+    max_concurrency_for_vram,
     max_context_for_vram,
 )
 
@@ -76,6 +77,13 @@ I18N = {
         "lora_overhead": "Training overhead (`1.5 GB + 5% base`)",
         "lora_guide": "LoRA fine-tuning GPU guide",
         "lora_url": f"https://cloudgpu.app/rent-gpu-for-lora-fine-tuning{UTM}",
+        "maxconc_title": "### Max Concurrency for {model} on {vram:g} GB VRAM ({ctx:,} tokens)",
+        "maxconc_no_fit": "Weights + runtime overhead ({used:.2f} GB) already exceed {vram:g} GB VRAM. Try 4-bit quantization or a larger GPU.",
+        "max_conc_fp16": "Max concurrent sequences (FP16/BF16 KV)",
+        "max_conc_fp8": "Max concurrent sequences (FP8 KV)",
+        "seqs_unit": "sequences",
+        "vllm_guide": "vLLM / high-concurrency serving GPU guide",
+        "vllm_url": f"https://cloudgpu.app/rent-gpu-for-vllm{UTM}",
     },
     "中文": {
         "header": (
@@ -130,6 +138,13 @@ I18N = {
         "lora_overhead": "训练运行时开销 (`1.5 GB + 基座 5%`)",
         "lora_guide": "LoRA 微调租卡指南",
         "lora_url": f"https://cloudgpu.app/zh/rent-gpu-for-lora-fine-tuning{UTM}",
+        "maxconc_title": "### {model} 在 {vram:g} GB 显存下的最大并发数（{ctx:,} tokens）",
+        "maxconc_no_fit": "模型权重与运行时开销（{used:.2f} GB）已超过 {vram:g} GB 显存，请尝试 4-bit 量化或更大显存的显卡。",
+        "max_conc_fp16": "最大并发序列数（FP16/BF16 KV）",
+        "max_conc_fp8": "最大并发序列数（FP8 KV）",
+        "seqs_unit": "路并发",
+        "vllm_guide": "vLLM 高并发推理租卡指南",
+        "vllm_url": f"https://cloudgpu.app/zh/rent-gpu-for-vllm{UTM}",
     },
     "日本語": {
         "header": (
@@ -184,6 +199,13 @@ I18N = {
         "lora_overhead": "学習オーバーヘッド (`1.5 GB + ベース 5%`)",
         "lora_guide": "LoRA 学習向け GPU ガイド",
         "lora_url": f"https://cloudgpu.app/ja/rent-gpu-for-lora-fine-tuning{UTM}",
+        "maxconc_title": "### {vram:g} GB VRAM での {model} 最大同時実行数（{ctx:,} tokens）",
+        "maxconc_no_fit": "重みと実行オーバーヘッド（{used:.2f} GB）が {vram:g} GB VRAM を超えています。4-bit 量子化または大容量 GPU をお試しください。",
+        "max_conc_fp16": "最大同時シーケンス数（FP16/BF16 KV）",
+        "max_conc_fp8": "最大同時シーケンス数（FP8 KV）",
+        "seqs_unit": "並列",
+        "vllm_guide": "vLLM 高並列推論向け GPU ガイド",
+        "vllm_url": f"https://cloudgpu.app/ja/rent-gpu-for-vllm{UTM}",
     },
 }
 
@@ -355,6 +377,67 @@ def run_max_context(
         f"| {t['max_ctx_fp16']} (×{int(concurrency)}) | **{info_fp16['max_context_tokens']:,} {t['tokens_unit']}** |\n"
         f"| {t['max_ctx_fp8']} (×{int(concurrency)}) | **{info_fp8['max_context_tokens']:,} {t['tokens_unit']}** |\n\n"
         f"- {t['dedicated']}: [{info_fp16['slug']}]({model_page})\n"
+        f"- {t['full_calc']}: [cloudgpu.app/gpu-vram-calculator]({t['calc_url']})\n"
+        f"- {t['billing']}: [cloudgpu.app/pricing]({t['pricing_url']})\n\n"
+        f"{t['note']}\n"
+    )
+    return t["header"], md
+
+
+def run_max_concurrency(
+    lang: str,
+    model_name: str,
+    max_vram_gb: float,
+    precision_label: str,
+    context_length: int,
+) -> tuple[str, str]:
+    t = I18N.get(lang, I18N["English"])
+    model = MODEL_MAP[model_name]
+    bits = PRECISION_BITS[precision_label]
+    info_fp16 = max_concurrency_for_vram(
+        model=model,
+        max_vram_gb=float(max_vram_gb),
+        bits_per_param=bits,
+        context_length=int(context_length),
+        fp8_kv=False,
+    )
+    info_fp8 = max_concurrency_for_vram(
+        model=model,
+        max_vram_gb=float(max_vram_gb),
+        bits_per_param=bits,
+        context_length=int(context_length),
+        fp8_kv=True,
+    )
+    model_page = f"{t['model_prefix']}/{info_fp16['slug']}{UTM}"
+    title = t["maxconc_title"].format(
+        model=info_fp16["model"],
+        vram=float(max_vram_gb),
+        ctx=int(context_length),
+    )
+    used = info_fp16["weights_gb"] + info_fp16["overhead_gb"]
+
+    if info_fp16["kv_budget_gb"] <= 0:
+        md = (
+            f"{title}\n\n"
+            f"{t['maxconc_no_fit'].format(used=used, vram=float(max_vram_gb))}\n\n"
+            f"- {t['dedicated']}: [{info_fp16['slug']}]({model_page})\n"
+            f"- {t['vllm_guide']}: [cloudgpu.app/rent-gpu-for-vllm]({t['vllm_url']})\n"
+            f"- {t['full_calc']}: [cloudgpu.app/gpu-vram-calculator]({t['calc_url']})\n"
+            f"- {t['billing']}: [cloudgpu.app/pricing]({t['pricing_url']})\n"
+        )
+        return t["header"], md
+
+    md = (
+        f"{title}\n\n"
+        f"| {t['comp']} | {t['est']} |\n"
+        f"|---|---:|\n"
+        f"| {t['weights']} | **{info_fp16['weights_gb']:.2f} GB** |\n"
+        f"| {t['overhead']} | **{info_fp16['overhead_gb']:.2f} GB** |\n"
+        f"| {t['kv_budget']} | **{info_fp16['kv_budget_gb']:.2f} GB** |\n"
+        f"| {t['max_conc_fp16']} | **{info_fp16['max_concurrency']:,} {t['seqs_unit']}** |\n"
+        f"| {t['max_conc_fp8']} | **{info_fp8['max_concurrency']:,} {t['seqs_unit']}** |\n\n"
+        f"- {t['dedicated']}: [{info_fp16['slug']}]({model_page})\n"
+        f"- {t['vllm_guide']}: [cloudgpu.app/rent-gpu-for-vllm]({t['vllm_url']})\n"
         f"- {t['full_calc']}: [cloudgpu.app/gpu-vram-calculator]({t['calc_url']})\n"
         f"- {t['billing']}: [cloudgpu.app/pricing]({t['pricing_url']})\n\n"
         f"{t['note']}\n"
@@ -543,6 +626,42 @@ with gr.Blocks(title="CloudGPU LLM VRAM Calculator") as demo:
                 comp.change(run_max_context, inputs=mc_inputs, outputs=mc_outputs)
 
             demo.load(run_max_context, inputs=mc_inputs, outputs=mc_outputs)
+
+        with gr.Tab("Max Concurrency for My GPU / 显存反算最大并发 / 最大同時実行数の逆算"):
+            with gr.Row():
+                mconc_model_dd = gr.Dropdown(choices=MODEL_NAMES, value="Qwen3-32B", label="Model / 模型 / モデル")
+                mconc_prec_dd = gr.Dropdown(
+                    choices=list(PRECISION_BITS.keys()),
+                    value="INT4 / AWQ / GPTQ / Q4 (4-bit)",
+                    label="Weight Precision / 权重精度 / 重み精度",
+                )
+
+            with gr.Row():
+                mconc_vram_slider = gr.Slider(
+                    minimum=8,
+                    maximum=640,
+                    step=8,
+                    value=80,
+                    label="Available VRAM (GB) / 可用显存 / 利用可能 VRAM",
+                )
+                mconc_ctx_slider = gr.Slider(
+                    minimum=2048,
+                    maximum=131072,
+                    step=2048,
+                    value=8192,
+                    label="Context Length (tokens) / 上下文长度 / コンテキスト長",
+                )
+
+            mconc_btn = gr.Button("Calculate Max Concurrency / 反算最大并发 / 最大同時実行数を算出", variant="primary")
+            out_mconc = gr.Markdown()
+
+            mconc_inputs = [lang_radio, mconc_model_dd, mconc_vram_slider, mconc_prec_dd, mconc_ctx_slider]
+            mconc_outputs = [header_md, out_mconc]
+            mconc_btn.click(run_max_concurrency, inputs=mconc_inputs, outputs=mconc_outputs)
+            for comp in mconc_inputs:
+                comp.change(run_max_concurrency, inputs=mconc_inputs, outputs=mconc_outputs)
+
+            demo.load(run_max_concurrency, inputs=mconc_inputs, outputs=mconc_outputs)
 
         with gr.Tab("QLoRA / LoRA Fine-Tuning / LoRA 微调显存 / LoRA 学習"):
             with gr.Row():
