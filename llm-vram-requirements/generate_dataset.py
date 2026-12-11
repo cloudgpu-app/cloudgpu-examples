@@ -95,6 +95,28 @@ ARCH_INDEX_FIELDNAMES = [
     "updated_at",
 ]
 
+MULTI_GPU_FIELDNAMES = [
+    "slug",
+    "model_name",
+    "hf_repo",
+    "params_b",
+    "precision",
+    "bits_per_param",
+    "context_length",
+    "concurrency",
+    "total_vram_gb",
+    "rtx_4090_24gb_count",
+    "rtx_5090_32gb_count",
+    "l40s_48gb_count",
+    "h100_80gb_count",
+    "h200_141gb_count",
+    "b200_192gb_count",
+    "min_single_gpu_option",
+    "vram_page_url",
+    "calculator_url",
+    "updated_at",
+]
+
 
 def build_rows(updated_at: str) -> list[dict[str, object]]:
     models = load_models(SPACE_DIR / "models.json")
@@ -238,6 +260,56 @@ def build_architecture_index(updated_at: str) -> list[dict[str, object]]:
     return rows
 
 
+def _min_gpu_count(total_vram_gb: float, per_gpu_vram_gb: int) -> str:
+    for count in (1, 2, 4, 8):
+        if per_gpu_vram_gb * count >= total_vram_gb:
+            return str(count)
+    return ">8"
+
+
+def build_multi_gpu_rows(updated_at: str) -> list[dict[str, object]]:
+    models = load_models(SPACE_DIR / "models.json")
+    rows: list[dict[str, object]] = []
+    for model in models:
+        for precision_label, bits in PRECISIONS:
+            est = estimate_vram(
+                model=model,
+                bits_per_param=bits,
+                context_length=32768,
+                concurrency=1,
+                fp8_kv=False,
+            )
+            single_gpu_fits = [
+                f["gpu"] for f in est.fits if not str(f["gpu"]).startswith(("2x ", "4x ", "8x "))
+            ]
+            rows.append(
+                {
+                    "slug": model["slug"],
+                    "model_name": model["name"],
+                    "hf_repo": model["hf_repo"],
+                    "params_b": model["params_b"],
+                    "precision": precision_label,
+                    "bits_per_param": bits,
+                    "context_length": 32768,
+                    "concurrency": 1,
+                    "total_vram_gb": est.total_gb,
+                    "rtx_4090_24gb_count": _min_gpu_count(est.total_gb, 24),
+                    "rtx_5090_32gb_count": _min_gpu_count(est.total_gb, 32),
+                    "l40s_48gb_count": _min_gpu_count(est.total_gb, 48),
+                    "h100_80gb_count": _min_gpu_count(est.total_gb, 80),
+                    "h200_141gb_count": _min_gpu_count(est.total_gb, 141),
+                    "b200_192gb_count": _min_gpu_count(est.total_gb, 192),
+                    "min_single_gpu_option": (
+                        single_gpu_fits[0] if single_gpu_fits else "Multi-GPU required"
+                    ),
+                    "vram_page_url": f"https://cloudgpu.app/vram/{model['slug']}",
+                    "calculator_url": "https://cloudgpu.app/gpu-vram-calculator",
+                    "updated_at": updated_at,
+                }
+            )
+    return rows
+
+
 def main() -> None:
     updated_at = date.today().isoformat()
     rows = build_rows(updated_at)
@@ -248,6 +320,9 @@ def main() -> None:
 
     arch_rows = build_architecture_index(updated_at)
     write_pair(arch_rows, ARCH_INDEX_FIELDNAMES, "model_architecture_index")
+
+    multi_gpu_rows = build_multi_gpu_rows(updated_at)
+    write_pair(multi_gpu_rows, MULTI_GPU_FIELDNAMES, "open_llm_vram_multi_gpu")
 
 
 if __name__ == "__main__":

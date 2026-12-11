@@ -2,6 +2,12 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [1.5.0] - 2026-12-11
+
+### Added
+- Added multi-GPU tensor parallelism sizing matrix (`open_llm_vram_multi_gpu.csv`, `open_llm_vram_multi_gpu.jsonl`, and `open_llm_vram_multi_gpu.parquet`, **300 rows**: 100 models × 3 precisions at 32K context, concurrency=1) mapping each model to minimum GPU counts (`1`, `2`, `4`, `8`, `>8`) across RTX 4090 (24 GB), RTX 5090 (32 GB), L40S (48 GB), H100 (80 GB), H200 (141 GB), and B200 (192 GB).
+- Added [`MULTI-GPU-GUIDE.md`](./MULTI-GPU-GUIDE.md) with a flagship multi-GPU VRAM matrix and direct answers for DeepSeek-R1 671B, Llama 3.3 70B, Llama 3.1 405B, Qwen3-235B-A22B, and gpt-oss-120b, linked from `README.md`.
+
 ## [1.4.1] - 2026-12-11
 
 ### Added
