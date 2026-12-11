@@ -1,6 +1,6 @@
 # مجموعة بيانات متطلبات VRAM لنماذج LLM مفتوحة الأوزان من CloudGPU (100 نموذج)
 
-[English](./README.md) | [简体中文](./README.zh.md) | [日本語](./README.ja.md) | [Bahasa Indonesia](./README.id.md) | **العربية** | [Multi-GPU Guide (2×/4×/8×)](./MULTI-GPU-GUIDE.md)
+[English](./README.md) | [简体中文](./README.zh.md) | [日本語](./README.ja.md) | [Bahasa Indonesia](./README.id.md) | **العربية** | [हिन्दी](./README.hi.md) | [Multi-GPU Guide (2×/4×/8×)](./MULTI-GPU-GUIDE.md)
 
 نحن **فريق CloudGPU** ([cloudgpu.app](https://cloudgpu.app/ar/rent-gpu?utm_source=dataset&utm_medium=github&utm_campaign=v4)). توفر مجموعة البيانات المفتوحة هذه تقديرات قابلة لإعادة الإنتاج لمتطلبات ذاكرة GPU (VRAM) — بما في ذلك أوزان النموذج (*weights*) وذاكرة *KV cache* وحمل التشغيل (*runtime overhead*) وتوصيات بطاقات GPU — لـ **100 نموذج LLM مفتوح الأوزان** بدقة **FP16/BF16 (16-bit)** و**FP8/INT8 (8-bit)** و**INT4/AWQ/GPTQ/Q4 (4-bit)** وأطوال سياق **8K و32K و128K** (يتضمن الإصدار v1.5.0 عدد **900 صف للمستخدم الفردي**، و**1,200 صف لمقارنة FP16/FP8 KV cache عند concurrency=4**، و**300 صف لمصفوفة تعدد البطاقات 2×/4×/8×**، و**100 صف لفهرس معمارية النماذج** بصيغ **CSV / JSONL / Parquet**).
 
