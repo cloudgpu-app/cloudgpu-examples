@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [1.6.4] - 2026-12-12
+
+### Added
+- Added [`GPU-TIER-SELECTION-GUIDE.md`](./GPU-TIER-SELECTION-GUIDE.md) summarizing exact model fit counts (out of 100 open-weight LLMs at 8K and 32K context across INT4/INT8/FP16) for 24 GB (RTX 4090/3090), 32 GB (RTX 5090), 48 GB (L40S/RTX 4090 48GB), 80 GB (A100/H100), 141 GB (H200), and 192 GB (B200) single-GPU tiers, with flagship placement tables and 3 direct selection Q&As, cross-linked from `README.md`.
+
 ## [1.6.3] - 2026-12-12
 
 ### Added
