@@ -8,6 +8,7 @@ from vram_calc import (
     PRECISION_BITS,
     UTM,
     compare_precisions,
+    estimate_lora_vram,
     estimate_vram,
     filter_models_by_vram,
     load_models,
@@ -67,6 +68,14 @@ I18N = {
         "max_ctx_fp16": "Max context (FP16/BF16 KV)",
         "max_ctx_fp8": "Max context (FP8 KV)",
         "tokens_unit": "tokens",
+        "lora_title": "### {mode} Fine-Tuning VRAM for {model}",
+        "lora_base": "Base model weights",
+        "lora_adapter": "LoRA adapters + gradients",
+        "lora_opt": "Optimizer states",
+        "lora_act": "Activations",
+        "lora_overhead": "Training overhead (`1.5 GB + 5% base`)",
+        "lora_guide": "LoRA fine-tuning GPU guide",
+        "lora_url": f"https://cloudgpu.app/rent-gpu-for-lora-fine-tuning{UTM}",
     },
     "中文": {
         "header": (
@@ -113,6 +122,14 @@ I18N = {
         "max_ctx_fp16": "最大上下文（FP16/BF16 KV）",
         "max_ctx_fp8": "最大上下文（FP8 KV）",
         "tokens_unit": "tokens",
+        "lora_title": "### {model} {mode} 微调显存估算",
+        "lora_base": "基座模型权重",
+        "lora_adapter": "LoRA 适配器权重与梯度",
+        "lora_opt": "优化器状态",
+        "lora_act": "激活值（Activations）",
+        "lora_overhead": "训练运行时开销 (`1.5 GB + 基座 5%`)",
+        "lora_guide": "LoRA 微调租卡指南",
+        "lora_url": f"https://cloudgpu.app/zh/rent-gpu-for-lora-fine-tuning{UTM}",
     },
     "日本語": {
         "header": (
@@ -159,6 +176,14 @@ I18N = {
         "max_ctx_fp16": "最大コンテキスト長（FP16/BF16 KV）",
         "max_ctx_fp8": "最大コンテキスト長（FP8 KV）",
         "tokens_unit": "tokens",
+        "lora_title": "### {model} の {mode} ファインチューニング VRAM 推定",
+        "lora_base": "ベースモデル重み",
+        "lora_adapter": "LoRA アダプタ + 勾配",
+        "lora_opt": "オプティマイザ状態",
+        "lora_act": "アクティベーション",
+        "lora_overhead": "学習オーバーヘッド (`1.5 GB + ベース 5%`)",
+        "lora_guide": "LoRA 学習向け GPU ガイド",
+        "lora_url": f"https://cloudgpu.app/ja/rent-gpu-for-lora-fine-tuning{UTM}",
     },
 }
 
@@ -337,6 +362,60 @@ def run_max_context(
     return t["header"], md
 
 
+def run_lora_estimator(
+    lang: str,
+    model_name: str,
+    precision_label: str,
+    seq_length: int,
+    batch_size: int,
+    lora_rank: int,
+    optimizer_label: str,
+    grad_ckpt: bool,
+) -> tuple[str, str, str]:
+    t = I18N.get(lang, I18N["English"])
+    model = MODEL_MAP[model_name]
+    bits = PRECISION_BITS[precision_label]
+    opt_bits = 8 if "8-bit" in optimizer_label else 32
+    est = estimate_lora_vram(
+        model=model,
+        bits_per_param=bits,
+        seq_length=int(seq_length),
+        batch_size=int(batch_size),
+        lora_rank=int(lora_rank),
+        optimizer_bits=opt_bits,
+        grad_checkpointing=bool(grad_ckpt),
+    )
+    model_page = f"{t['model_prefix']}/{est['slug']}{UTM}"
+    summary = (
+        f"{t['lora_title'].format(mode=est['mode'], model=est['model'])}\n\n"
+        f"| {t['comp']} | {t['est']} |\n"
+        f"|---|---:|\n"
+        f"| {t['lora_base']} ({bits:g}-bit) | **{est['base_weights_gb']:.2f} GB** |\n"
+        f"| {t['lora_adapter']} (r={int(lora_rank)}) | **{est['lora_adapter_and_grads_gb']:.2f} GB** |\n"
+        f"| {t['lora_opt']} ({opt_bits}-bit AdamW) | **{est['optimizer_gb']:.2f} GB** |\n"
+        f"| {t['lora_act']} (seq {int(seq_length):,} × bs {int(batch_size)}{' · grad ckpt' if grad_ckpt else ''}) | **{est['activations_gb']:.2f} GB** |\n"
+        f"| {t['lora_overhead']} | **{est['overhead_gb']:.2f} GB** |\n"
+        f"| {t['total']} | **{est['total_gb']:.2f} GB** |\n\n"
+        f"- {t['lora_guide']}: [cloudgpu.app/rent-gpu-for-lora-fine-tuning]({t['lora_url']})\n"
+        f"- {t['dedicated']}: [{est['slug']}]({model_page})\n"
+        f"- {t['billing']}: [cloudgpu.app/pricing]({t['pricing_url']})\n\n"
+        f"{t['note']}\n"
+    )
+    if not est["fits"]:
+        gpu_md = t["no_fit"]
+    else:
+        rows = [
+            f"| {t['gpu_col']} | {t['vram_col']} | {t['headroom_col']} | {t['rent_col']} |",
+            "|---|---:|---:|---|",
+        ]
+        for item in est["fits"]:
+            rows.append(
+                f"| {item['gpu']} | {item['total_vram_gb']} GB | +{item['headroom_gb']:.2f} GB | [{t['view_gpu']}]({item['url']}) |"
+            )
+        gpu_md = "\n".join(rows)
+    return t["header"], summary, gpu_md
+
+
 with gr.Blocks(title="CloudGPU LLM VRAM Calculator") as demo:
     header_md = gr.Markdown(I18N["English"]["header"])
 
@@ -464,6 +543,67 @@ with gr.Blocks(title="CloudGPU LLM VRAM Calculator") as demo:
                 comp.change(run_max_context, inputs=mc_inputs, outputs=mc_outputs)
 
             demo.load(run_max_context, inputs=mc_inputs, outputs=mc_outputs)
+
+        with gr.Tab("QLoRA / LoRA Fine-Tuning / LoRA 微调显存 / LoRA 学習"):
+            with gr.Row():
+                lora_model_dd = gr.Dropdown(choices=MODEL_NAMES, value="Qwen3-32B", label="Model / 模型 / モデル")
+                lora_prec_dd = gr.Dropdown(
+                    choices=list(PRECISION_BITS.keys()),
+                    value="INT4 / AWQ / GPTQ / Q4 (4-bit)",
+                    label="Base Precision (4-bit = QLoRA, 16-bit = LoRA) / 基座精度 / ベース精度",
+                )
+
+            with gr.Row():
+                lora_seq_slider = gr.Slider(
+                    minimum=512,
+                    maximum=32768,
+                    step=512,
+                    value=2048,
+                    label="Sequence Length (tokens) / 序列长度 / シーケンス長",
+                )
+                lora_bs_slider = gr.Slider(
+                    minimum=1,
+                    maximum=16,
+                    step=1,
+                    value=1,
+                    label="Micro-Batch Size / 微批次大小 / マイクロバッチ",
+                )
+                lora_rank_slider = gr.Slider(
+                    minimum=4,
+                    maximum=128,
+                    step=4,
+                    value=16,
+                    label="LoRA Rank (r)",
+                )
+
+            with gr.Row():
+                lora_opt_dd = gr.Dropdown(
+                    choices=["8-bit Paged AdamW", "32-bit AdamW"],
+                    value="8-bit Paged AdamW",
+                    label="Optimizer / 优化器 / オプティマイザ",
+                )
+                lora_ckpt_chk = gr.Checkbox(value=True, label="Gradient Checkpointing / 梯度检查点 / 勾配チェックポイント")
+
+            lora_btn = gr.Button("Estimate Fine-Tuning VRAM / 估算微调显存 / 学習 VRAM を試算", variant="primary")
+            out_lora_summary = gr.Markdown()
+            out_lora_gpus = gr.Markdown()
+
+            lora_inputs = [
+                lang_radio,
+                lora_model_dd,
+                lora_prec_dd,
+                lora_seq_slider,
+                lora_bs_slider,
+                lora_rank_slider,
+                lora_opt_dd,
+                lora_ckpt_chk,
+            ]
+            lora_outputs = [header_md, out_lora_summary, out_lora_gpus]
+            lora_btn.click(run_lora_estimator, inputs=lora_inputs, outputs=lora_outputs)
+            for comp in lora_inputs:
+                comp.change(run_lora_estimator, inputs=lora_inputs, outputs=lora_outputs)
+
+            demo.load(run_lora_estimator, inputs=lora_inputs, outputs=lora_outputs)
 
 if __name__ == "__main__":
     demo.launch()
