@@ -26,6 +26,7 @@ PRECISIONS = [
 ]
 
 CONTEXT_LENGTHS = [8192, 32768, 131072]
+CONCURRENCY_CONTEXT_LENGTHS = [32768, 131072]
 
 FIELDNAMES = [
     "slug",
@@ -37,6 +38,31 @@ FIELDNAMES = [
     "bits_per_param",
     "context_length",
     "concurrency",
+    "weights_gb",
+    "kv_cache_gb",
+    "overhead_gb",
+    "total_vram_gb",
+    "recommended_gpu",
+    "recommended_gpu_vram_gb",
+    "headroom_gb",
+    "rent_gpu_url",
+    "vram_page_url",
+    "calculator_url",
+    "pricing_url",
+    "updated_at",
+]
+
+CONCURRENCY_FIELDNAMES = [
+    "slug",
+    "model_name",
+    "hf_repo",
+    "params_b",
+    "kv_type",
+    "precision",
+    "bits_per_param",
+    "context_length",
+    "concurrency",
+    "kv_cache_precision",
     "weights_gb",
     "kv_cache_gb",
     "overhead_gb",
@@ -101,22 +127,79 @@ def build_rows(updated_at: str) -> list[dict[str, object]]:
     return rows
 
 
-def main() -> None:
-    updated_at = date.today().isoformat()
-    rows = build_rows(updated_at)
+def build_concurrency_rows(updated_at: str) -> list[dict[str, object]]:
+    models = load_models(SPACE_DIR / "models.json")
+    rows: list[dict[str, object]] = []
+    for model in models:
+        for precision_label, bits in PRECISIONS:
+            for ctx in CONCURRENCY_CONTEXT_LENGTHS:
+                for fp8_kv, kv_label in [(False, "FP16"), (True, "FP8")]:
+                    est = estimate_vram(
+                        model=model,
+                        bits_per_param=bits,
+                        context_length=ctx,
+                        concurrency=4,
+                        fp8_kv=fp8_kv,
+                    )
+                    best_fit = est.fits[0] if est.fits else None
+                    rent_url = (
+                        str(best_fit["url"]).split("?")[0]
+                        if best_fit
+                        else "https://cloudgpu.app/rent-gpu"
+                    )
+                    rows.append(
+                        {
+                            "slug": model["slug"],
+                            "model_name": model["name"],
+                            "hf_repo": model["hf_repo"],
+                            "params_b": model["params_b"],
+                            "kv_type": model.get("kv_type", "gqa"),
+                            "precision": precision_label,
+                            "bits_per_param": bits,
+                            "context_length": ctx,
+                            "concurrency": 4,
+                            "kv_cache_precision": kv_label,
+                            "weights_gb": est.weights_gb,
+                            "kv_cache_gb": est.kv_cache_gb,
+                            "overhead_gb": est.overhead_gb,
+                            "total_vram_gb": est.total_gb,
+                            "recommended_gpu": best_fit["gpu"] if best_fit else "Multi-node",
+                            "recommended_gpu_vram_gb": (
+                                best_fit["total_vram_gb"] if best_fit else None
+                            ),
+                            "headroom_gb": best_fit["headroom_gb"] if best_fit else None,
+                            "rent_gpu_url": rent_url,
+                            "vram_page_url": f"https://cloudgpu.app/vram/{model['slug']}",
+                            "calculator_url": "https://cloudgpu.app/gpu-vram-calculator",
+                            "pricing_url": "https://cloudgpu.app/pricing",
+                            "updated_at": updated_at,
+                        }
+                    )
+    return rows
 
-    csv_path = ROOT / "open_llm_vram_dataset.csv"
+
+def write_pair(rows: list[dict[str, object]], fieldnames: list[str], stem: str) -> None:
+    csv_path = ROOT / f"{stem}.csv"
     with csv_path.open("w", encoding="utf-8", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=FIELDNAMES)
+        writer = csv.DictWriter(f, fieldnames=fieldnames)
         writer.writeheader()
         writer.writerows(rows)
 
-    jsonl_path = ROOT / "open_llm_vram_dataset.jsonl"
+    jsonl_path = ROOT / f"{stem}.jsonl"
     with jsonl_path.open("w", encoding="utf-8") as f:
         for row in rows:
             f.write(json.dumps(row, ensure_ascii=False) + "\n")
 
-    print(f"Wrote {len(rows)} rows to {csv_path.name} and {jsonl_path.name} (updated_at={updated_at})")
+    print(f"Wrote {len(rows)} rows to {csv_path.name} and {jsonl_path.name}")
+
+
+def main() -> None:
+    updated_at = date.today().isoformat()
+    rows = build_rows(updated_at)
+    write_pair(rows, FIELDNAMES, "open_llm_vram_dataset")
+
+    conc_rows = build_concurrency_rows(updated_at)
+    write_pair(conc_rows, CONCURRENCY_FIELDNAMES, "open_llm_vram_concurrency_fp8kv")
 
 
 if __name__ == "__main__":

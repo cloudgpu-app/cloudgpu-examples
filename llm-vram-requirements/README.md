@@ -19,7 +19,7 @@ pretty_name: CloudGPU Open-Weight LLM VRAM Requirements Dataset (100 Models)
 
 # CloudGPU Open-Weight LLM VRAM Requirements Dataset (100 Models)
 
-We are the **CloudGPU team** (`https://cloudgpu.app`). This open dataset provides reproducible GPU VRAM estimates—covering model weights, KV cache, runtime overhead, and recommended GPU configurations—for **100 popular open-weight LLMs** across **FP16/BF16 (16-bit)**, **FP8/INT8 (8-bit)**, and **INT4/AWQ/GPTQ/Q4 (4-bit)** precisions at **8K, 32K, and 128K** context lengths (**900 rows** in v1.1.0).
+We are the **CloudGPU team** (`https://cloudgpu.app`). This open dataset provides reproducible GPU VRAM estimates—covering model weights, KV cache, runtime overhead, and recommended GPU configurations—for **100 popular open-weight LLMs** across **FP16/BF16 (16-bit)**, **FP8/INT8 (8-bit)**, and **INT4/AWQ/GPTQ/Q4 (4-bit)** precisions at **8K, 32K, and 128K** context lengths (**900 single-user rows** + **1,200 concurrency=4 FP16/FP8 KV cache rows** in v1.2.0).
 
 To regenerate `open_llm_vram_dataset.csv` and `open_llm_vram_dataset.jsonl` directly from the Hugging Face Space calculator (`../hf-vram-calculator-space/vram_calc.py`):
 
@@ -80,6 +80,33 @@ Full breakdown: [cloudgpu.app/vram/qwen3-32b](https://cloudgpu.app/vram/qwen3-32
 
 ---
 
+## Long-Context & Multi-User Serving: FP16 KV vs FP8 KV Cache (128K Context, Concurrency = 4)
+
+At **128K context (`131,072` tokens)** with **4 concurrent sequences**, KV cache often exceeds model weights. Enabling **FP8 KV cache** cuts KV cache memory in half (from `open_llm_vram_concurrency_fp8kv.csv`):
+
+| Model | Weight Precision | FP16 KV Cache (GB) | Total w/ FP16 KV (GB) | FP8 KV Cache (GB) | Total w/ FP8 KV (GB) | VRAM Saved |
+|---|---|---:|---:|---:|---:|---:|
+| **Llama 3.3 70B Instruct** | INT4 / Q4 | 160.00 | **198.06** | 80.00 | **118.06** | **80.00 GB** |
+| **Llama 3.3 70B Instruct** | FP8 / INT8 | 160.00 | **235.13** | 80.00 | **155.13** | **80.00 GB** |
+| **Qwen3-32B** | INT4 / Q4 | 128.00 | **146.22** | 64.00 | **82.22** | **64.00 GB** |
+| **Qwen3-32B** | FP8 / INT8 | 128.00 | **163.44** | 64.00 | **99.44** | **64.00 GB** |
+| **DeepSeek-R1 (671B MoE, MLA)** | INT4 / Q4 | 34.31 | **387.59** | 17.16 | **370.43** | **17.16 GB** |
+| **DeepSeek-R1 (671B MoE, MLA)** | FP8 / INT8 | 34.31 | **739.86** | 17.16 | **722.71** | **17.16 GB** |
+
+---
+
+## What Open-Weight LLMs Fit on 24 GB / 48 GB / 80 GB GPUs? (8K Context, Concurrency = 1)
+
+| GPU VRAM Tier | Representative Models & Precision | Total VRAM (GB) | Dedicated VRAM & Rental Pages |
+|---|---|---:|---|
+| **24 GB** ([RTX 4090](https://cloudgpu.app/rent-rtx-4090?utm_source=dataset&utm_medium=github&utm_campaign=v4) / [RTX 3090](https://cloudgpu.app/rent-rtx-3090?utm_source=dataset&utm_medium=github&utm_campaign=v4)) | **Qwen3-32B** (INT4), **DeepSeek-R1-Distill-Qwen-32B** (INT4), **Mistral Small 3.1 24B** (INT4), **Llama 3.1 8B** (FP16) | 20.22 / 20.22 / 14.85 / 18.86 | [qwen3-32b](https://cloudgpu.app/vram/qwen3-32b), [llama-3-1-8b](https://cloudgpu.app/vram/llama-3-1-8b) |
+| **48 GB** ([L40S](https://cloudgpu.app/rent-l40s?utm_source=dataset&utm_medium=github&utm_campaign=v4) / [RTX 4090 48GB](https://cloudgpu.app/rent-rtx-4090-48gb?utm_source=dataset&utm_medium=github&utm_campaign=v4)) | **Llama 3.3 70B** (INT4), **Llama 3.1 70B** (INT4), **Qwen3-32B** (FP8), **Qwen3-14B** (FP16) | 40.56 / 40.56 / 37.44 / 33.33 | [llama-3-3-70b](https://cloudgpu.app/vram/llama-3-3-70b), [qwen3-32b](https://cloudgpu.app/vram/qwen3-32b) |
+| **80 GB** ([A100 80GB](https://cloudgpu.app/rent-a100-80gb?utm_source=dataset&utm_medium=github&utm_campaign=v4) / [H100 80GB](https://cloudgpu.app/rent-h100?utm_source=dataset&utm_medium=github&utm_campaign=v4)) | **Llama 3.3 70B** (FP8), **Llama 3.1 70B** (FP8), **Qwen3-32B** (FP16), **Mistral Small 3.1 24B** (FP16) | 77.63 / 77.63 / 71.88 / 52.65 | [llama-3-3-70b](https://cloudgpu.app/vram/llama-3-3-70b), [llama-3-1-70b](https://cloudgpu.app/vram/llama-3-1-70b) |
+
+Use the interactive [CloudGPU GPU VRAM Calculator](https://cloudgpu.app/gpu-vram-calculator?utm_source=dataset&utm_medium=github&utm_campaign=v4) to test custom context lengths, batch sizes, and FP8 KV cache settings.
+
+---
+
 ## Estimation Methodology
 
 Every row in `open_llm_vram_dataset.csv` and `open_llm_vram_dataset.jsonl` follows the exact formula used by the [CloudGPU GPU VRAM Calculator](https://cloudgpu.app/gpu-vram-calculator):
@@ -99,8 +126,10 @@ Every row in `open_llm_vram_dataset.csv` and `open_llm_vram_dataset.jsonl` follo
 ## Dataset Schema
 
 Files included:
-- `open_llm_vram_dataset.csv` (600 rows: 100 models × 3 precisions × 2 context lengths)
-- `open_llm_vram_dataset.jsonl` (same 600 rows in JSON Lines format)
+- `open_llm_vram_dataset.csv` (900 rows: 100 models × 3 precisions × 3 context lengths [8K, 32K, 128K], concurrency = 1, FP16 KV)
+- `open_llm_vram_dataset.jsonl` (same 900 rows in JSON Lines format)
+- `open_llm_vram_concurrency_fp8kv.csv` (1,200 rows: 100 models × 3 precisions × 2 context lengths [32K, 128K] × 2 KV precisions [FP16, FP8], concurrency = 4)
+- `open_llm_vram_concurrency_fp8kv.jsonl` (same 1,200 rows in JSON Lines format)
 
 | Column | Type | Description |
 |---|---|---|
@@ -111,8 +140,9 @@ Files included:
 | `kv_type` | string | Attention KV cache architecture (`gqa`, `mha`, `mla`) |
 | `precision` | string | Weight precision (`FP16 / BF16 (16-bit)`, `FP8 / INT8 (8-bit)`, `INT4 / AWQ / GPTQ / Q4 (4-bit)`) |
 | `bits_per_param` | float | Effective bits per parameter (`16.0`, `8.0`, `4.0`) |
-| `context_length` | int | Context length in tokens (`8192`, `32768`) |
-| `concurrency` | int | Concurrent sequences (`1`) |
+| `context_length` | int | Context length in tokens (`8192`, `32768`, `131072`) |
+| `concurrency` | int | Concurrent sequences (`1` in main dataset, `4` in concurrency table) |
+| `kv_cache_precision` | string | KV cache precision (`FP16` or `FP8`, included in `open_llm_vram_concurrency_fp8kv.*`) |
 | `weights_gb` | float | Estimated model weight memory in GB |
 | `kv_cache_gb` | float | Estimated KV cache memory in GB |
 | `overhead_gb` | float | Estimated runtime overhead in GB (`1 GB + 5% weights`) |
