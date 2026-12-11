@@ -38,6 +38,26 @@ Consistent with [cloudgpu.app/gpu-vram-calculator](https://cloudgpu.app/gpu-vram
 
 These are estimates, not benchmark measurements. Framework overhead, sliding-window attention, and batch shape can shift real usage—leave headroom before deploying.
 
+## Quick VRAM Answers / 常见显存速查 (8K Context, Concurrency = 1)
+
+All numbers below come directly from `vram_calc.py` and the [CloudGPU Open-Weight LLM VRAM Requirements Dataset](../llm-vram-requirements/README.md) (v1.1.0, 100 models × 3 precisions × 3 context lengths):
+
+- **How much VRAM does Llama 3.3 70B need?** (`70.6B` params, GQA)
+  - **FP16/BF16:** **151.76 GB** (`141.20 GB` weights + `2.50 GB` KV + `8.06 GB` overhead) → `2× A100 80GB` or `8× RTX 3090`
+  - **FP8/INT8:** **77.63 GB** (`70.60 GB` weights + `2.50 GB` KV + `4.53 GB` overhead) → `1× A100 80GB` or `4× RTX 3090`
+  - **INT4/Q4:** **40.56 GB** (`35.30 GB` weights + `2.50 GB` KV + `2.76 GB` overhead) → `1× L40S 48GB` or `2× RTX 3090`
+  - Model page: [cloudgpu.app/vram/llama-3-3-70b](https://cloudgpu.app/vram/llama-3-3-70b?utm_source=huggingface&utm_medium=github&utm_campaign=v4)
+- **How much VRAM does DeepSeek-R1 (671B MoE) need?** (`671B` total params, MLA KV cache)
+  - **FP16/BF16:** **1410.64 GB** (`1342.00 GB` weights + `0.54 GB` KV + `68.10 GB` overhead) → `8× B200`
+  - **FP8/INT8:** **706.09 GB** (`671.00 GB` weights + `0.54 GB` KV + `34.55 GB` overhead) → `8× H200`
+  - **INT4/Q4:** **353.81 GB** (`335.50 GB` weights + `0.54 GB` KV + `17.78 GB` overhead) → `8× RTX 4090 48GB`
+  - Model page: [cloudgpu.app/vram/deepseek-r1](https://cloudgpu.app/vram/deepseek-r1?utm_source=huggingface&utm_medium=github&utm_campaign=v4)
+- **How much VRAM does Qwen3-32B need?** (`32.8B` params, GQA)
+  - **FP16/BF16:** **71.88 GB** (`65.60 GB` weights + `2.00 GB` KV + `4.28 GB` overhead) → `1× A100 80GB` or `4× RTX 3090`
+  - **FP8/INT8:** **37.44 GB** (`32.80 GB` weights + `2.00 GB` KV + `2.64 GB` overhead) → `1× L40S 48GB` or `2× RTX 3090`
+  - **INT4/Q4:** **20.22 GB** (`16.40 GB` weights + `2.00 GB` KV + `1.82 GB` overhead) → `1× RTX 3090 / RTX 4090 (24 GB)`
+  - Model page: [cloudgpu.app/vram/qwen3-32b](https://cloudgpu.app/vram/qwen3-32b?utm_source=huggingface&utm_medium=github&utm_campaign=v4)
+
 ## Run Locally
 
 ```bash

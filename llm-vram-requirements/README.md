@@ -19,7 +19,13 @@ pretty_name: CloudGPU Open-Weight LLM VRAM Requirements Dataset (100 Models)
 
 # CloudGPU Open-Weight LLM VRAM Requirements Dataset (100 Models)
 
-We are the **CloudGPU team** (`https://cloudgpu.app`). This open dataset provides reproducible GPU VRAM estimates—covering model weights, KV cache, runtime overhead, and recommended GPU configurations—for **100 popular open-weight LLMs** across **FP16/BF16 (16-bit)**, **FP8/INT8 (8-bit)**, and **INT4/AWQ/GPTQ/Q4 (4-bit)** precisions at 8K and 32K context lengths.
+We are the **CloudGPU team** (`https://cloudgpu.app`). This open dataset provides reproducible GPU VRAM estimates—covering model weights, KV cache, runtime overhead, and recommended GPU configurations—for **100 popular open-weight LLMs** across **FP16/BF16 (16-bit)**, **FP8/INT8 (8-bit)**, and **INT4/AWQ/GPTQ/Q4 (4-bit)** precisions at **8K, 32K, and 128K** context lengths (**900 rows** in v1.1.0).
+
+To regenerate `open_llm_vram_dataset.csv` and `open_llm_vram_dataset.jsonl` directly from the Hugging Face Space calculator (`../hf-vram-calculator-space/vram_calc.py`):
+
+```bash
+python3 generate_dataset.py
+```
 
 - **Interactive Calculator (6 languages):** [https://cloudgpu.app/gpu-vram-calculator](https://cloudgpu.app/gpu-vram-calculator?utm_source=dataset&utm_medium=github&utm_campaign=v4)
 - **Hugging Face Space:** [https://huggingface.co/spaces/cloudgpuapp/gpu-vram-calculator](https://huggingface.co/spaces/cloudgpuapp/gpu-vram-calculator)
