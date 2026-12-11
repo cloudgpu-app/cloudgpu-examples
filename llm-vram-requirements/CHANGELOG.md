@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [1.7.1] - 2026-12-12
+
+### Added
+- Added Simplified Chinese multi-GPU VRAM planning guide [`MULTI-GPU-GUIDE.zh.md`](./MULTI-GPU-GUIDE.zh.md) covering 2×/4×/8× tensor-parallel GPU counts for DeepSeek-R1 671B, Llama 3.1 405B, Qwen3-235B-A22B, GPT-OSS-120B, Llama 3.3 70B, and Qwen3-32B with localized Chinese Q&As, linked from `README.zh.md`.
+
 ## [1.7.0] - 2026-12-12
 
 ### Added
