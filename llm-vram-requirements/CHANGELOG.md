@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [1.6.2] - 2026-12-12
+
+### Added
+- Added [`LORA-FINETUNING-VRAM-GUIDE.md`](./LORA-FINETUNING-VRAM-GUIDE.md) comparing inference base weights from the v1.6.x dataset against QLoRA (4-bit NF4) and BF16 LoRA fine-tuning GPU sizing across 8 popular open-weight models (Llama 3.1 8B, Qwen3-8B, Qwen3-14B, Mistral Small 3.1 24B, Gemma 3 27B, Qwen3-32B, Llama 3.3 70B, and Qwen2.5-72B), cross-linked from `README.md`.
+
 ## [1.6.1] - 2026-12-12
 
 ### Added
