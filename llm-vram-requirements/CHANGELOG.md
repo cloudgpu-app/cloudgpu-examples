@@ -2,6 +2,12 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [1.4.1] - 2026-12-11
+
+### Added
+- Added [`query_examples.py`](./query_examples.py), a zero-dependency-fallback DuckDB / Python CLI script that queries `open_llm_vram_dataset.parquet` and `open_llm_vram_concurrency_fp8kv.parquet` to list the largest open-weight LLMs fitting a given GPU VRAM budget (24 GB / 48 GB / 80 GB), rank 128K concurrency=4 FP8 KV cache savings, and print per-model VRAM breakdowns.
+- Added a **Quick Query Examples (DuckDB & Python)** section and updated the file list in `README.md`.
+
 ## [1.4.0] - 2026-12-11
 
 ### Added

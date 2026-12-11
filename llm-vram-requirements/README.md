@@ -22,7 +22,7 @@ pretty_name: CloudGPU Open-Weight LLM VRAM Requirements Dataset (100 Models)
 
 **English** | [简体中文](./README.zh.md) | [日本語](./README.ja.md)
 
-We are the **CloudGPU team** (`https://cloudgpu.app`). This open dataset provides reproducible GPU VRAM estimates—covering model weights, KV cache, runtime overhead, and recommended GPU configurations—for **100 popular open-weight LLMs** across **FP16/BF16 (16-bit)**, **FP8/INT8 (8-bit)**, and **INT4/AWQ/GPTQ/Q4 (4-bit)** precisions at **8K, 32K, and 128K** context lengths (**900 single-user rows** + **1,200 concurrency=4 FP16/FP8 KV cache rows** + **100 model architecture index rows** in v1.4.0, available in **CSV, JSONL, and Parquet**).
+We are the **CloudGPU team** (`https://cloudgpu.app`). This open dataset provides reproducible GPU VRAM estimates—covering model weights, KV cache, runtime overhead, and recommended GPU configurations—for **100 popular open-weight LLMs** across **FP16/BF16 (16-bit)**, **FP8/INT8 (8-bit)**, and **INT4/AWQ/GPTQ/Q4 (4-bit)** precisions at **8K, 32K, and 128K** context lengths (**900 single-user rows** + **1,200 concurrency=4 FP16/FP8 KV cache rows** + **100 model architecture index rows** in v1.4.1, available in **CSV, JSONL, and Parquet**).
 
 To regenerate `open_llm_vram_dataset.csv` and `open_llm_vram_dataset.jsonl` directly from the Hugging Face Space calculator (`../hf-vram-calculator-space/vram_calc.py`):
 
@@ -131,7 +131,10 @@ Every row in `open_llm_vram_dataset.csv` and `open_llm_vram_dataset.jsonl` follo
 Files included:
 - `open_llm_vram_dataset.csv` / `.jsonl` / `.parquet` (900 rows: 100 models × 3 precisions × 3 context lengths [8K, 32K, 128K], concurrency = 1, FP16 KV)
 - `open_llm_vram_concurrency_fp8kv.csv` / `.jsonl` / `.parquet` (1,200 rows: 100 models × 3 precisions × 2 context lengths [32K, 128K] × 2 KV precisions [FP16, FP8], concurrency = 4)
-- `README.zh.md` (Simplified Chinese dataset card & direct-answer FAQ)
+- `model_architecture_index.csv` / `.jsonl` / `.parquet` (100 rows: HF repo IDs, official `config.json` URLs, parameter counts, KV cache type, layer/head dimensions)
+- `generate_dataset.py` (reproducible generator script importing `../hf-vram-calculator-space/vram_calc.py`)
+- `query_examples.py` (DuckDB / Python CLI script for GPU budget filtering, FP8 KV savings, and per-model breakdowns)
+- `README.zh.md` & `README.ja.md` (Simplified Chinese and Japanese dataset cards & direct-answer FAQs)
 
 | Column | Type | Description |
 |---|---|---|
@@ -157,6 +160,29 @@ Files included:
 | `calculator_url` | string | Interactive calculator URL (`https://cloudgpu.app/gpu-vram-calculator`) |
 | `pricing_url` | string | Live per-minute pricing page (`https://cloudgpu.app/pricing`) |
 | `updated_at` | string | ISO date of dataset generation (`2026-12-11`) |
+
+---
+
+## Quick Query Examples (DuckDB & Python)
+
+Run the bundled CLI script (`query_examples.py`, uses DuckDB on `.parquet` when installed and falls back to Python `csv`):
+
+```bash
+# Find the largest open-weight LLMs that fit on a 48 GB GPU at 8K context,
+# compare 128K concurrency=4 FP8 KV savings, and inspect Llama 3.3 70B:
+python3 query_examples.py --gpu-vram 48 --context 8192 --model llama-3-3-70b
+```
+
+Or query the Parquet files directly with DuckDB SQL:
+
+```sql
+-- Largest open-weight LLMs fitting on a 24 GB GPU at 8K context (concurrency = 1)
+SELECT model_name, params_b, precision, ROUND(total_vram_gb, 2) AS total_vram_gb, vram_page_url
+FROM read_parquet('open_llm_vram_dataset.parquet')
+WHERE context_length = 8192 AND total_vram_gb <= 24
+ORDER BY params_b DESC, total_vram_gb DESC
+LIMIT 10;
+```
 
 ---
 
