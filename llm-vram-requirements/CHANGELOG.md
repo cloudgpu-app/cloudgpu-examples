@@ -2,6 +2,12 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [1.3.0] - 2026-12-11
+
+### Added
+- Added Apache Parquet exports (`open_llm_vram_dataset.parquet` and `open_llm_vram_concurrency_fp8kv.parquet`) for direct analytics with DuckDB, Polars, and Hugging Face Datasets.
+- Added Simplified Chinese dataset card and direct-answer FAQ (`README.zh.md`) covering DeepSeek-R1, Llama 3.1/3.3 70B, Qwen3-32B, 24GB/48GB/80GB GPU tiers, and 128K concurrency=4 FP16 vs FP8 KV cache comparisons, linked from `README.md`.
+
 ## [1.2.0] - 2026-12-11
 
 ### Added

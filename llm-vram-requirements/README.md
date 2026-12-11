@@ -19,7 +19,9 @@ pretty_name: CloudGPU Open-Weight LLM VRAM Requirements Dataset (100 Models)
 
 # CloudGPU Open-Weight LLM VRAM Requirements Dataset (100 Models)
 
-We are the **CloudGPU team** (`https://cloudgpu.app`). This open dataset provides reproducible GPU VRAM estimates—covering model weights, KV cache, runtime overhead, and recommended GPU configurations—for **100 popular open-weight LLMs** across **FP16/BF16 (16-bit)**, **FP8/INT8 (8-bit)**, and **INT4/AWQ/GPTQ/Q4 (4-bit)** precisions at **8K, 32K, and 128K** context lengths (**900 single-user rows** + **1,200 concurrency=4 FP16/FP8 KV cache rows** in v1.2.0).
+**English** | [简体中文](./README.zh.md)
+
+We are the **CloudGPU team** (`https://cloudgpu.app`). This open dataset provides reproducible GPU VRAM estimates—covering model weights, KV cache, runtime overhead, and recommended GPU configurations—for **100 popular open-weight LLMs** across **FP16/BF16 (16-bit)**, **FP8/INT8 (8-bit)**, and **INT4/AWQ/GPTQ/Q4 (4-bit)** precisions at **8K, 32K, and 128K** context lengths (**900 single-user rows** + **1,200 concurrency=4 FP16/FP8 KV cache rows** in v1.3.0, available in **CSV, JSONL, and Parquet**).
 
 To regenerate `open_llm_vram_dataset.csv` and `open_llm_vram_dataset.jsonl` directly from the Hugging Face Space calculator (`../hf-vram-calculator-space/vram_calc.py`):
 
@@ -126,10 +128,9 @@ Every row in `open_llm_vram_dataset.csv` and `open_llm_vram_dataset.jsonl` follo
 ## Dataset Schema
 
 Files included:
-- `open_llm_vram_dataset.csv` (900 rows: 100 models × 3 precisions × 3 context lengths [8K, 32K, 128K], concurrency = 1, FP16 KV)
-- `open_llm_vram_dataset.jsonl` (same 900 rows in JSON Lines format)
-- `open_llm_vram_concurrency_fp8kv.csv` (1,200 rows: 100 models × 3 precisions × 2 context lengths [32K, 128K] × 2 KV precisions [FP16, FP8], concurrency = 4)
-- `open_llm_vram_concurrency_fp8kv.jsonl` (same 1,200 rows in JSON Lines format)
+- `open_llm_vram_dataset.csv` / `.jsonl` / `.parquet` (900 rows: 100 models × 3 precisions × 3 context lengths [8K, 32K, 128K], concurrency = 1, FP16 KV)
+- `open_llm_vram_concurrency_fp8kv.csv` / `.jsonl` / `.parquet` (1,200 rows: 100 models × 3 precisions × 2 context lengths [32K, 128K] × 2 KV precisions [FP16, FP8], concurrency = 4)
+- `README.zh.md` (Simplified Chinese dataset card & direct-answer FAQ)
 
 | Column | Type | Description |
 |---|---|---|
