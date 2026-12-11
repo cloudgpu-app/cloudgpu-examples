@@ -18,7 +18,7 @@ This is read-only: no key, no GPU allocation, no charge. Read supported task typ
 
 [`vram-preflight-cli/`](vram-preflight-cli/) provides a zero-dependency Python CLI + unit tests to estimate open-weight LLM VRAM (weights + GQA/MLA KV cache + runtime overhead) before renting a GPU, paired with the interactive [CloudGPU GPU VRAM Calculator](https://cloudgpu.app/gpu-vram-calculator?utm_source=github&utm_medium=github&utm_campaign=v4) (100 models, no signup).
 
-[`llm-vram-requirements/`](llm-vram-requirements/) publishes the **CloudGPU Open-Weight LLM VRAM Requirements Dataset (v1.0.0)** — 600 reproducible VRAM estimate rows across 100 open-weight LLMs (FP16/FP8/INT4 × 8K/32K context) in CSV and JSONL, with citation metadata (`CITATION.cff`) and direct-answer reference tables.
+[`llm-vram-requirements/`](llm-vram-requirements/) publishes the **CloudGPU Open-Weight LLM VRAM Requirements Dataset (v1.6.0)** — 2,800 reproducible rows across 100 open-weight LLMs (single-user 8K/32K/128K, concurrency=4 FP16/FP8 KV cache, multi-GPU 2×/4×/8× sizing, single-GPU max-context capacity, and architecture index) in CSV, JSONL, and Parquet, with citation metadata (`CITATION.cff`), 6-language dataset cards, and direct-answer guides ([Multi-GPU](llm-vram-requirements/MULTI-GPU-GUIDE.md), [vLLM/Ollama/SGLang](llm-vram-requirements/VLLM-OLLAMA-SGLANG-SIZING.md), [Quantization](llm-vram-requirements/QUANTIZATION-VRAM-GUIDE.md), [Max Context by GPU](llm-vram-requirements/MAX-CONTEXT-BY-GPU.md)).
 
 ## Connect your agent
 

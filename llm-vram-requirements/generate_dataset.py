@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parent
 SPACE_DIR = ROOT.parent / "hf-vram-calculator-space"
 sys.path.insert(0, str(SPACE_DIR))
 
-from vram_calc import estimate_vram, load_models  # noqa: E402
+from vram_calc import estimate_vram, load_models, per_token_kv_bytes  # noqa: E402
 
 PRECISIONS = [
     ("FP16 / BF16 (16-bit)", 16.0),
@@ -112,6 +112,36 @@ MULTI_GPU_FIELDNAMES = [
     "h200_141gb_count",
     "b200_192gb_count",
     "min_single_gpu_option",
+    "vram_page_url",
+    "calculator_url",
+    "updated_at",
+]
+
+MAX_CONTEXT_FIELDNAMES = [
+    "slug",
+    "model_name",
+    "hf_repo",
+    "params_b",
+    "kv_type",
+    "precision",
+    "bits_per_param",
+    "weights_gb",
+    "overhead_gb",
+    "base_vram_gb",
+    "kv_bytes_per_token_fp16",
+    "kv_bytes_per_token_fp8",
+    "max_tokens_24gb_fp16kv",
+    "max_tokens_32gb_fp16kv",
+    "max_tokens_48gb_fp16kv",
+    "max_tokens_80gb_fp16kv",
+    "max_tokens_141gb_fp16kv",
+    "max_tokens_192gb_fp16kv",
+    "max_tokens_24gb_fp8kv",
+    "max_tokens_32gb_fp8kv",
+    "max_tokens_48gb_fp8kv",
+    "max_tokens_80gb_fp8kv",
+    "max_tokens_141gb_fp8kv",
+    "max_tokens_192gb_fp8kv",
     "vram_page_url",
     "calculator_url",
     "updated_at",
@@ -310,6 +340,62 @@ def build_multi_gpu_rows(updated_at: str) -> list[dict[str, object]]:
     return rows
 
 
+def _max_kv_tokens(gpu_vram_gb: int, base_vram_gb: float, bytes_per_token: float) -> int:
+    remaining_gb = gpu_vram_gb - base_vram_gb
+    if remaining_gb <= 0 or bytes_per_token <= 0:
+        return 0
+    return int((remaining_gb * (1024.0 ** 3)) // bytes_per_token)
+
+
+def build_max_context_rows(updated_at: str) -> list[dict[str, object]]:
+    models = load_models(SPACE_DIR / "models.json")
+    rows: list[dict[str, object]] = []
+    for model in models:
+        kv_fp16 = per_token_kv_bytes(model, fp8_kv=False)
+        kv_fp8 = per_token_kv_bytes(model, fp8_kv=True)
+        for precision_label, bits in PRECISIONS:
+            est = estimate_vram(
+                model=model,
+                bits_per_param=bits,
+                context_length=1,
+                concurrency=1,
+                fp8_kv=False,
+            )
+            base_vram = round(est.weights_gb + est.overhead_gb, 2)
+            rows.append(
+                {
+                    "slug": model["slug"],
+                    "model_name": model["name"],
+                    "hf_repo": model["hf_repo"],
+                    "params_b": model["params_b"],
+                    "kv_type": model.get("kv_type", "gqa"),
+                    "precision": precision_label,
+                    "bits_per_param": bits,
+                    "weights_gb": est.weights_gb,
+                    "overhead_gb": est.overhead_gb,
+                    "base_vram_gb": base_vram,
+                    "kv_bytes_per_token_fp16": int(kv_fp16),
+                    "kv_bytes_per_token_fp8": int(kv_fp8),
+                    "max_tokens_24gb_fp16kv": _max_kv_tokens(24, base_vram, kv_fp16),
+                    "max_tokens_32gb_fp16kv": _max_kv_tokens(32, base_vram, kv_fp16),
+                    "max_tokens_48gb_fp16kv": _max_kv_tokens(48, base_vram, kv_fp16),
+                    "max_tokens_80gb_fp16kv": _max_kv_tokens(80, base_vram, kv_fp16),
+                    "max_tokens_141gb_fp16kv": _max_kv_tokens(141, base_vram, kv_fp16),
+                    "max_tokens_192gb_fp16kv": _max_kv_tokens(192, base_vram, kv_fp16),
+                    "max_tokens_24gb_fp8kv": _max_kv_tokens(24, base_vram, kv_fp8),
+                    "max_tokens_32gb_fp8kv": _max_kv_tokens(32, base_vram, kv_fp8),
+                    "max_tokens_48gb_fp8kv": _max_kv_tokens(48, base_vram, kv_fp8),
+                    "max_tokens_80gb_fp8kv": _max_kv_tokens(80, base_vram, kv_fp8),
+                    "max_tokens_141gb_fp8kv": _max_kv_tokens(141, base_vram, kv_fp8),
+                    "max_tokens_192gb_fp8kv": _max_kv_tokens(192, base_vram, kv_fp8),
+                    "vram_page_url": f"https://cloudgpu.app/vram/{model['slug']}",
+                    "calculator_url": "https://cloudgpu.app/gpu-vram-calculator",
+                    "updated_at": updated_at,
+                }
+            )
+    return rows
+
+
 def main() -> None:
     updated_at = date.today().isoformat()
     rows = build_rows(updated_at)
@@ -323,6 +409,9 @@ def main() -> None:
 
     multi_gpu_rows = build_multi_gpu_rows(updated_at)
     write_pair(multi_gpu_rows, MULTI_GPU_FIELDNAMES, "open_llm_vram_multi_gpu")
+
+    max_ctx_rows = build_max_context_rows(updated_at)
+    write_pair(max_ctx_rows, MAX_CONTEXT_FIELDNAMES, "open_llm_vram_max_context_by_gpu")
 
 
 if __name__ == "__main__":

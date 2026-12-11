@@ -2,6 +2,12 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [1.6.0] - 2026-12-12
+
+### Added
+- Added single-GPU maximum context & concurrency capacity matrix (`open_llm_vram_max_context_by_gpu.csv`, `open_llm_vram_max_context_by_gpu.jsonl`, and `open_llm_vram_max_context_by_gpu.parquet`, **300 rows**: 100 models × 3 precisions) computing exact maximum KV cache tokens at FP16 KV and FP8 KV on 24 GB (RTX 4090), 32 GB (RTX 5090), 48 GB (L40S), 80 GB (H100 / A100), 141 GB (H200), and 192 GB (B200) GPUs using `vram_calc.py`.
+- Added [`MAX-CONTEXT-BY-GPU.md`](./MAX-CONTEXT-BY-GPU.md) with a flagship single-GPU max-context table and direct Q&A for Llama 3.3 70B, Qwen3-32B, Gemma 3 27B, Mistral Small 3.1 24B, and gpt-oss-120b, cross-linked from `README.md` and the repository root `README.md`.
+
 ## [1.5.0] - 2026-12-11
 
 ### Added
