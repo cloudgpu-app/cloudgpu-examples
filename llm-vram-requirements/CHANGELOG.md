@@ -2,6 +2,12 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [1.4.0] - 2026-12-11
+
+### Added
+- Added `model_architecture_index.csv`, `model_architecture_index.jsonl`, and `model_architecture_index.parquet` (**100 rows**, one per open-weight LLM) with Hugging Face repository IDs, official `config.json` source URLs, parameter counts, KV cache architecture (`gqa` / `mha` / `mla`), layer counts, and head dimensions, generated directly by `generate_dataset.py`.
+- Added Japanese dataset card and direct-answer FAQ (`README.ja.md`) covering DeepSeek-R1, Llama 3.1/3.3 70B, Qwen3-32B, 24GB/48GB/80GB GPU tiers, and 128K concurrency=4 FP16 vs FP8 KV cache comparisons, cross-linked from `README.md` and `README.zh.md`.
+
 ## [1.3.0] - 2026-12-11
 
 ### Added

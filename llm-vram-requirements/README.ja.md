@@ -1,0 +1,86 @@
+# CloudGPU オープンウェイト LLM VRAM 要件データセット（100 モデル）
+
+[English](./README.md) | [简体中文](./README.zh.md) | **日本語**
+
+私たちは **CloudGPU チーム**（[cloudgpu.app](https://cloudgpu.app/ja/rent-gpu?utm_source=dataset&utm_medium=github&utm_campaign=v4)）です。本公開データセットは、**100 種類の主要オープンウェイト LLM** について、**FP16/BF16（16-bit）**・**FP8/INT8（8-bit）**・**INT4/AWQ/GPTQ/Q4（4-bit）** の各量子化精度および **8K・32K・128K** コンテキスト長における再現可能な GPU VRAM 推定値（モデル重み・KV Cache・ランタイムオーバーヘッド・推奨 GPU 構成）を提供します。v1.4.0 では、**単一同時実行テーブル 900 行**、**同時実行数 4 の FP16/FP8 KV Cache 比較テーブル 1,200 行**、および公式 `config.json` 出典付きの **モデルアーキテクチャ一覧 100 行** を **CSV / JSONL / Parquet** 形式で収録しています。
+
+- **オンライン VRAM 計算機（日本語を含む 6 言語対応）：** [https://cloudgpu.app/ja/gpu-vram-calculator](https://cloudgpu.app/ja/gpu-vram-calculator?utm_source=dataset&utm_medium=github&utm_campaign=v4)
+- **Hugging Face Space：** [https://huggingface.co/spaces/cloudgpuapp/gpu-vram-calculator](https://huggingface.co/spaces/cloudgpuapp/gpu-vram-calculator)
+- **料金体系（分単位課金・1 分から利用可能・インスタンス破棄と同時に課金停止。最新料金は公式サイトをご確認ください）：** [https://cloudgpu.app/ja/pricing](https://cloudgpu.app/ja/pricing?utm_source=dataset&utm_medium=github&utm_campaign=v4)
+- **リアルタイム GPU 在庫（デプロイ画面をご確認ください）：** [https://cloudgpu.app/ja/deploy](https://cloudgpu.app/ja/deploy?utm_source=dataset&utm_medium=github&utm_campaign=v4)
+
+---
+
+## よくある質問への直接回答（データセット v1.4.0 準拠）
+
+### DeepSeek-R1（671B MoE）を動かすには何 GB の VRAM が必要ですか？
+**8K コンテキスト（同時実行数 = 1）** における **DeepSeek-R1**（総パラメータ数 `671B`、MLA 方式 KV Cache）の推定 VRAM 要件は次の通りです：
+- **FP16 / BF16（16-bit）：** **1,410.64 GB**（重み `1,342.00 GB` + KV Cache `0.54 GB` + オーバーヘッド `68.10 GB`）→ 推奨構成：`8× B200 (1,536 GB)`。
+- **FP8 / INT8（8-bit）：** **706.09 GB**（重み `671.00 GB` + KV Cache `0.54 GB` + オーバーヘッド `34.55 GB`）→ 推奨構成：`8× H200 (1,128 GB)`。
+- **INT4 / Q4（4-bit）：** **353.81 GB**（重み `335.50 GB` + KV Cache `0.54 GB` + オーバーヘッド `17.78 GB`）→ 推奨構成：`8× RTX 4090 48GB (384 GB)`。
+
+詳細内訳ページ：[cloudgpu.app/vram/deepseek-r1](https://cloudgpu.app/vram/deepseek-r1?utm_source=dataset&utm_medium=github&utm_campaign=v4)
+
+### Llama 3.1 70B / Llama 3.3 70B には何 GB の VRAM が必要ですか？
+**8K コンテキスト（同時実行数 = 1）** における **Llama 3.1 70B / Llama 3.3 70B**（`70.6B` パラメータ、GQA 方式）の推定 VRAM 要件は次の通りです：
+- **FP16 / BF16（16-bit）：** **151.76 GB**（重み `141.20 GB` + KV Cache `2.50 GB` + オーバーヘッド `8.06 GB`）→ 推奨構成：`2× A100 80GB` または `8× RTX 3090`。
+- **FP8 / INT8（8-bit）：** **77.63 GB**（重み `70.60 GB` + KV Cache `2.50 GB` + オーバーヘッド `4.53 GB`）→ 推奨構成：`1× A100 80GB` または `4× RTX 3090`。
+- **INT4 / Q4（4-bit）：** **40.56 GB**（重み `35.30 GB` + KV Cache `2.50 GB` + オーバーヘッド `2.76 GB`）→ 推奨構成：`1× L40S 48GB` または `2× RTX 3090`。
+
+詳細内訳ページ：[cloudgpu.app/vram/llama-3-1-70b](https://cloudgpu.app/vram/llama-3-1-70b?utm_source=dataset&utm_medium=github&utm_campaign=v4)、[cloudgpu.app/vram/llama-3-3-70b](https://cloudgpu.app/vram/llama-3-3-70b?utm_source=dataset&utm_medium=github&utm_campaign=v4)
+
+### Qwen3-32B には何 GB の VRAM が必要ですか？
+**8K コンテキスト（同時実行数 = 1）** における **Qwen3-32B**（`32.8B` パラメータ、GQA 方式）の推定 VRAM 要件は次の通りです：
+- **FP16 / BF16（16-bit）：** **71.88 GB**（重み `65.60 GB` + KV Cache `2.00 GB` + オーバーヘッド `4.28 GB`）→ 推奨構成：`1× A100 80GB`。
+- **FP8 / INT8（8-bit）：** **37.44 GB**（重み `32.80 GB` + KV Cache `2.00 GB` + オーバーヘッド `2.64 GB`）→ 推奨構成：`1× L40S 48GB`。
+- **INT4 / Q4（4-bit）：** **20.22 GB**（重み `16.40 GB` + KV Cache `2.00 GB` + オーバーヘッド `1.82 GB`）→ 推奨構成：`1× RTX 4090 (24 GB)` または `1× RTX 3090 (24 GB)`。
+
+詳細内訳ページ：[cloudgpu.app/vram/qwen3-32b](https://cloudgpu.app/vram/qwen3-32b?utm_source=dataset&utm_medium=github&utm_campaign=v4)
+
+---
+
+## 24GB / 48GB / 80GB の GPU で動かせる主なオープン LLM（8K コンテキスト、同時実行数 = 1）
+
+| VRAM 容量 | 代表モデルと量子化精度 | 推定合計 VRAM (GB) | モデル詳細ページ・GPU レンタル |
+|---|---|---:|---|
+| **24 GB**（[RTX 4090](https://cloudgpu.app/ja/rent-rtx-4090?utm_source=dataset&utm_medium=github&utm_campaign=v4)） | **Qwen3-32B** (INT4)、**DeepSeek-R1-Distill-Qwen-32B** (INT4)、**Mistral Small 3.1 24B** (INT4)、**Llama 3.1 8B** (FP16) | 20.22 / 20.22 / 14.85 / 18.86 | [qwen3-32b](https://cloudgpu.app/vram/qwen3-32b)、[llama-3-1-8b](https://cloudgpu.app/vram/llama-3-1-8b) |
+| **48 GB**（[L40S](https://cloudgpu.app/ja/rent-l40s?utm_source=dataset&utm_medium=github&utm_campaign=v4)） | **Llama 3.3 70B** (INT4)、**Llama 3.1 70B** (INT4)、**Qwen3-32B** (FP8)、**Qwen3-14B** (FP16) | 40.56 / 40.56 / 37.44 / 33.33 | [llama-3-3-70b](https://cloudgpu.app/vram/llama-3-3-70b)、[qwen3-32b](https://cloudgpu.app/vram/qwen3-32b) |
+| **80 GB**（[A100 80GB](https://cloudgpu.app/ja/rent-a100-80gb?utm_source=dataset&utm_medium=github&utm_campaign=v4) / [H100](https://cloudgpu.app/ja/rent-h100?utm_source=dataset&utm_medium=github&utm_campaign=v4)） | **Llama 3.3 70B** (FP8)、**Llama 3.1 70B** (FP8)、**Qwen3-32B** (FP16)、**Mistral Small 3.1 24B** (FP16) | 77.63 / 77.63 / 71.88 / 52.65 | [llama-3-3-70b](https://cloudgpu.app/vram/llama-3-3-70b)、[llama-3-1-70b](https://cloudgpu.app/vram/llama-3-1-70b) |
+
+---
+
+## 長文コンテキストと同時実行：FP16 KV vs FP8 KV 比較（128K コンテキスト、同時実行数 = 4）
+
+**128K コンテキスト（`131,072` tokens）**・**同時実行数 = 4** の条件では、**FP8 KV Cache** を有効化することで KV Cache の VRAM 消費量を半分に抑えられます（出典：`open_llm_vram_concurrency_fp8kv.csv` / `.parquet`）：
+
+| モデル | 重み精度 | FP16 KV (GB) | 合計 VRAM（FP16 KV, GB） | FP8 KV (GB) | 合計 VRAM（FP8 KV, GB） | 削減量 |
+|---|---|---:|---:|---:|---:|---:|
+| **Llama 3.3 70B Instruct** | INT4 / Q4 | 160.00 | **198.06** | 80.00 | **118.06** | **80.00 GB** |
+| **Llama 3.3 70B Instruct** | FP8 / INT8 | 160.00 | **235.13** | 80.00 | **155.13** | **80.00 GB** |
+| **Qwen3-32B** | INT4 / Q4 | 128.00 | **146.22** | 64.00 | **82.22** | **64.00 GB** |
+| **Qwen3-32B** | FP8 / INT8 | 128.00 | **163.44** | 64.00 | **99.44** | **64.00 GB** |
+| **DeepSeek-R1 (671B MoE, MLA)** | INT4 / Q4 | 34.31 | **387.59** | 17.16 | **370.43** | **17.16 GB** |
+| **DeepSeek-R1 (671B MoE, MLA)** | FP8 / INT8 | 34.31 | **739.86** | 17.16 | **722.71** | **17.16 GB** |
+
+---
+
+## 計算式（公式 VRAM 計算機と同一ロジック）
+
+1. **モデル重み（GB）：** `パラメータ数 (B) × 1 パラメータあたりのビット数 ÷ 8`
+2. **KV Cache（GB）：** Hugging Face 公式 `config.json`（層数・KV ヘッド数・ヘッド次元、または MLA パラメータ）× コンテキスト長 × 同時実行数 × KV 精度
+3. **ランタイムオーバーヘッド（GB）：** `1.0 GB + モデル重みの 5%`
+4. **合計 VRAM（GB）：** `モデル重み + KV Cache + ランタイムオーバーヘッド`
+
+実際の消費量は推論エンジン（vLLM、SGLang、Ollama、llama.cpp）やバッチサイズ、CUDA Graph の設定によって変動する場合があります。
+
+## 収録ファイル
+
+- `open_llm_vram_dataset.csv` / `.jsonl` / `.parquet`：900 行（100 モデル × 3 精度 × 3 コンテキスト長 [8K/32K/128K]、同時実行数 = 1、FP16 KV）
+- `open_llm_vram_concurrency_fp8kv.csv` / `.jsonl` / `.parquet`：1,200 行（100 モデル × 3 精度 × 2 長文コンテキスト [32K/128K] × 2 KV 精度 [FP16/FP8]、同時実行数 = 4）
+- `model_architecture_index.csv` / `.jsonl` / `.parquet`：100 行（各モデルの Hugging Face リポジトリ、公式 `config.json` URL、パラメータ数、KV アーキテクチャ種別、層数・ヘッド構成）
+
+詳細なスキーマ仕様・再現スクリプト（`generate_dataset.py`）・BibTeX 引用形式は [README.md](./README.md) をご覧ください。
+
+## ライセンス
+
+MIT License。**CloudGPU チーム**（[https://cloudgpu.app/ja/rent-gpu](https://cloudgpu.app/ja/rent-gpu?utm_source=dataset&utm_medium=github&utm_campaign=v4)）によってメンテナンスされています。

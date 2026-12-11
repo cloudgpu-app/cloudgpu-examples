@@ -77,6 +77,24 @@ CONCURRENCY_FIELDNAMES = [
     "updated_at",
 ]
 
+ARCH_INDEX_FIELDNAMES = [
+    "slug",
+    "model_name",
+    "hf_repo",
+    "hf_config_url",
+    "params_b",
+    "num_hidden_layers",
+    "kv_type",
+    "num_key_value_heads",
+    "head_dim",
+    "kv_lora_rank",
+    "qk_rope_head_dim",
+    "default_context",
+    "vram_page_url",
+    "calculator_url",
+    "updated_at",
+]
+
 
 def build_rows(updated_at: str) -> list[dict[str, object]]:
     models = load_models(SPACE_DIR / "models.json")
@@ -193,6 +211,33 @@ def write_pair(rows: list[dict[str, object]], fieldnames: list[str], stem: str) 
     print(f"Wrote {len(rows)} rows to {csv_path.name} and {jsonl_path.name}")
 
 
+def build_architecture_index(updated_at: str) -> list[dict[str, object]]:
+    models = load_models(SPACE_DIR / "models.json")
+    rows: list[dict[str, object]] = []
+    for model in models:
+        hf_repo = model["hf_repo"]
+        rows.append(
+            {
+                "slug": model["slug"],
+                "model_name": model["name"],
+                "hf_repo": hf_repo,
+                "hf_config_url": f"https://huggingface.co/{hf_repo}/blob/main/config.json",
+                "params_b": model["params_b"],
+                "num_hidden_layers": model.get("num_hidden_layers"),
+                "kv_type": model.get("kv_type", "gqa"),
+                "num_key_value_heads": model.get("num_key_value_heads"),
+                "head_dim": model.get("head_dim"),
+                "kv_lora_rank": model.get("kv_lora_rank"),
+                "qk_rope_head_dim": model.get("qk_rope_head_dim"),
+                "default_context": model.get("default_context"),
+                "vram_page_url": f"https://cloudgpu.app/vram/{model['slug']}",
+                "calculator_url": "https://cloudgpu.app/gpu-vram-calculator",
+                "updated_at": updated_at,
+            }
+        )
+    return rows
+
+
 def main() -> None:
     updated_at = date.today().isoformat()
     rows = build_rows(updated_at)
@@ -200,6 +245,9 @@ def main() -> None:
 
     conc_rows = build_concurrency_rows(updated_at)
     write_pair(conc_rows, CONCURRENCY_FIELDNAMES, "open_llm_vram_concurrency_fp8kv")
+
+    arch_rows = build_architecture_index(updated_at)
+    write_pair(arch_rows, ARCH_INDEX_FIELDNAMES, "model_architecture_index")
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 # CloudGPU 开源大模型（LLM）显存需求数据集（100 个模型）
 
-[English](./README.md) | **简体中文**
+[English](./README.md) | **简体中文** | [日本語](./README.ja.md)
 
 我们是 **CloudGPU 团队**（[cloudgpu.app](https://cloudgpu.app/zh/rent-gpu?utm_source=dataset&utm_medium=github&utm_campaign=v4)）。本公开数据集提供可复现的 GPU 显存估算结果——涵盖模型权重、KV Cache、运行时开销与建议显卡配置——覆盖 **100 个主流开源权重 LLM** 在 **FP16/BF16（16-bit）**、**FP8/INT8（8-bit）** 与 **INT4/AWQ/GPTQ/Q4（4-bit）** 精度下，**8K、32K、128K** 上下文长度的显存占用（v1.3.0 包含 **900 行单并发主表** + **1,200 行并发=4 FP16/FP8 KV Cache 对比表**，提供 **CSV / JSONL / Parquet** 三种格式）。
 
@@ -77,6 +77,7 @@
 
 - `open_llm_vram_dataset.csv` / `.jsonl` / `.parquet`：900 行（100 模型 × 3 精度 × 3 上下文 [8K/32K/128K]，并发 = 1，FP16 KV）
 - `open_llm_vram_concurrency_fp8kv.csv` / `.jsonl` / `.parquet`：1,200 行（100 模型 × 3 精度 × 2 长上下文 [32K/128K] × 2 KV 精度 [FP16/FP8]，并发 = 4）
+- `model_architecture_index.csv` / `.jsonl` / `.parquet`：100 行（100 个模型的 Hugging Face 仓库、官方 `config.json` 来源 URL、参数量、KV 架构类型与层数/头数配置）
 
 完整字段说明、复现脚本（`generate_dataset.py`）与 BibTeX 引用格式见 [README.md](./README.md)。
 
