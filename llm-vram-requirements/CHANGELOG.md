@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [1.6.9] - 2026-12-12
+
+### Changed
+- Updated repository root `README.md`, Simplified Chinese `README.zh.md`, and Japanese `README.ja.md` navigation links to index all 12 direct-answer VRAM guides (`MULTI-GPU`, `VLLM-OLLAMA-SGLANG`, `QUANTIZATION`, `MAX-CONTEXT-BY-GPU`, `MOE`, `LORA-FINETUNING`, `KV-CACHE`, `GPU-TIER-SELECTION`, `VLM`, `CODING-LLM`, `REASONING-LLM`, and `SMALL-LLM-HIGH-CONCURRENCY`).
+
 ## [1.6.8] - 2026-12-12
 
 ### Added
