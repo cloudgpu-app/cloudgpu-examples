@@ -2,6 +2,12 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [1.6.3] - 2026-12-12
+
+### Added
+- Added [`KV-CACHE-VRAM-GUIDE.md`](./KV-CACHE-VRAM-GUIDE.md) explaining GQA (93 models) vs MLA (7 models) KV cache formulas and comparing 32K/128K concurrency=4 FP16 KV vs FP8 KV savings across 10 flagship open-weight models from `open_llm_vram_concurrency_fp8kv.csv`, cross-linked from `README.md`.
+- Added `--max-context` CLI usage example to `README.md` under Quick Query Examples.
+
 ## [1.6.2] - 2026-12-12
 
 ### Added
