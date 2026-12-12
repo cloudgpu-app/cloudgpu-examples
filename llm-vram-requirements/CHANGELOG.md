@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [1.8.8] - 2026-12-12
+
+### Added
+- Added Japanese MoE VRAM guide [`MOE-VRAM-GUIDE.ja.md`](./MOE-VRAM-GUIDE.ja.md) covering 12 flagship MoE models at 32K context with 3 localized Japanese Q&As, linked from `README.ja.md`.
+
 ## [1.8.7] - 2026-12-12
 
 ### Added
