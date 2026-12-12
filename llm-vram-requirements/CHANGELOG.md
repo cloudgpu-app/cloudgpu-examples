@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.0.3] - 2026-12-13
+
+### Added
+- Added Hindi single-GPU tier selection guide [`GPU-TIER-SELECTION-GUIDE.hi.md`](./GPU-TIER-SELECTION-GUIDE.hi.md), completing 6-language coverage (EN/ZH/JA/ID/AR/HI) for `GPU-TIER-SELECTION-GUIDE`, linked from `README.hi.md`.
+
 ## [2.0.2] - 2026-12-13
 
 ### Added
