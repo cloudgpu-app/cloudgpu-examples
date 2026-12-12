@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.0.7] - 2026-12-13
+
+### Added
+- Added Bahasa Indonesia quantization VRAM guide [`QUANTIZATION-VRAM-GUIDE.id.md`](./QUANTIZATION-VRAM-GUIDE.id.md) covering FP16 vs INT8 vs INT4 fit counts across 100 models, 10 flagship model comparisons at 32K context, and 3 localized Indonesian Q&As, linked from `README.id.md`.
+
 ## [2.0.6] - 2026-12-13
 
 ### Added
