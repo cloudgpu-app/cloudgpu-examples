@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.0.4] - 2026-12-13
+
+### Added
+- Added Bahasa Indonesia multi-GPU VRAM sizing guide [`MULTI-GPU-GUIDE.id.md`](./MULTI-GPU-GUIDE.id.md) covering 2×/4×/8× tensor-parallel configurations for flagship LLMs at 32K context and 3 localized Indonesian Q&As, linked from `README.id.md`.
+
 ## [2.0.3] - 2026-12-13
 
 ### Added
