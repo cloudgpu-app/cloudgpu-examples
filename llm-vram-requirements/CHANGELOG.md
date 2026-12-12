@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [1.7.7] - 2026-12-12
+
+### Added
+- Added Simplified Chinese reasoning LLM VRAM guide [`REASONING-LLM-VRAM-GUIDE.zh.md`](./REASONING-LLM-VRAM-GUIDE.zh.md) covering 12 open-weight reasoning models (DeepSeek-R1/R1-0528, Qwen3-235B-A22B, GPT-OSS-120B/20B, DeepSeek-R1-Distill 70B/32B/14B/8B/7B, QwQ-32B, Qwen3-30B-A3B, Magistral Small 24B, Phi-4 Reasoning 14B) across 32K and 128K context with 3 localized Chinese Q&As, linked from `README.zh.md`.
+
 ## [1.7.6] - 2026-12-12
 
 ### Added
