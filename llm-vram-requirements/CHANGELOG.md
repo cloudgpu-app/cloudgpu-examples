@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [1.9.1] - 2026-12-13
+
+### Added
+- Added Simplified Chinese LoRA/QLoRA fine-tuning VRAM guide [`LORA-FINETUNING-VRAM-GUIDE.zh.md`](./LORA-FINETUNING-VRAM-GUIDE.zh.md) covering 8 flagship models (8B–72B) across QLoRA (4-bit) and LoRA (BF16) with 3 localized Chinese Q&As, linked from `README.zh.md`.
+
 ## [1.9.0] - 2026-12-13
 
 ### Added
