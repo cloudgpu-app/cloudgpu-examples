@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [1.7.6] - 2026-12-12
+
+### Added
+- Added Japanese KV Cache & FP8 KV guide [`KV-CACHE-VRAM-GUIDE.ja.md`](./KV-CACHE-VRAM-GUIDE.ja.md) covering GQA (93 models) vs MLA (7 models) formulas, 32K/128K concurrency=4 FP16 vs FP8 KV comparisons across 10 flagship models, and 3 localized Japanese Q&As, linked from `README.ja.md`.
+
 ## [1.7.5] - 2026-12-12
 
 ### Added
