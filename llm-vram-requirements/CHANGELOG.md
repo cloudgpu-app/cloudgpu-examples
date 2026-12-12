@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [1.9.3] - 2026-12-13
+
+### Added
+- Added Simplified Chinese single-GPU max context & concurrency guide [`MAX-CONTEXT-BY-GPU.zh.md`](./MAX-CONTEXT-BY-GPU.zh.md) covering 24–192 GB single-GPU FP16/FP8 KV token budgets for flagship models and 3 localized Chinese Q&As, linked from `README.zh.md`.
+
 ## [1.9.2] - 2026-12-13
 
 ### Added
