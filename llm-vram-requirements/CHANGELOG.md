@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [1.9.4] - 2026-12-13
+
+### Added
+- Added Japanese single-GPU max context & concurrency guide [`MAX-CONTEXT-BY-GPU.ja.md`](./MAX-CONTEXT-BY-GPU.ja.md) covering 24–192 GB single-GPU FP16/FP8 KV token budgets for flagship models and 3 localized Japanese Q&As, linked from `README.ja.md`.
+
 ## [1.9.3] - 2026-12-13
 
 ### Added
