@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.0.2] - 2026-12-13
+
+### Added
+- Added Arabic single-GPU tier selection guide [`GPU-TIER-SELECTION-GUIDE.ar.md`](./GPU-TIER-SELECTION-GUIDE.ar.md) covering 24–192 GB single-GPU fit counts across 100 models, 9 flagship models at 32K context, and 3 localized Arabic Q&As, linked from `README.ar.md`.
+
 ## [2.0.1] - 2026-12-13
 
 ### Added
