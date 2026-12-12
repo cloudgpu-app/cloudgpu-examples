@@ -2,6 +2,15 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [1.9.0] - 2026-12-13
+
+### Added
+- Added Japanese quantization VRAM guide [`QUANTIZATION-VRAM-GUIDE.ja.md`](./QUANTIZATION-VRAM-GUIDE.ja.md) covering FP16 vs INT8 vs INT4 fit counts across 100 models, 10 flagship model comparisons at 32K context, and 3 localized Japanese Q&As, linked from `README.ja.md`.
+
+### Changed
+- Updated `CITATION.cff` to `v1.9.0` (`2026-12-13`) with `repository-code` metadata.
+- Updated repository root `README.md` to `v1.9.0` (13 English + 20 ZH/JA localized direct-answer guides).
+
 ## [1.8.9] - 2026-12-12
 
 ### Added
