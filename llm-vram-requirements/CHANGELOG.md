@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [1.8.7] - 2026-12-12
+
+### Added
+- Added Simplified Chinese MoE VRAM guide [`MOE-VRAM-GUIDE.zh.md`](./MOE-VRAM-GUIDE.zh.md) covering 12 flagship MoE models (Kimi K2 1T, DeepSeek-R1 671B, Llama 4 Maverick/Scout, GLM-4.5/Air, Qwen3-235B-A22B, Mixtral 8x22B/8x7B, GPT-OSS-120B/20B, Qwen3-30B-A3B) at 32K context with 3 localized Chinese Q&As, linked from `README.zh.md`.
+
 ## [1.8.6] - 2026-12-12
 
 ### Added
