@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.0.6] - 2026-12-13
+
+### Added
+- Added Hindi multi-GPU VRAM sizing guide [`MULTI-GPU-GUIDE.hi.md`](./MULTI-GPU-GUIDE.hi.md), completing 6-language coverage (EN/ZH/JA/ID/AR/HI) for `MULTI-GPU-GUIDE`, linked from `README.hi.md`.
+
 ## [2.0.5] - 2026-12-13
 
 ### Added
