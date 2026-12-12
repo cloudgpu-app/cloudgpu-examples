@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.0.1] - 2026-12-13
+
+### Added
+- Added Bahasa Indonesia single-GPU tier selection guide [`GPU-TIER-SELECTION-GUIDE.id.md`](./GPU-TIER-SELECTION-GUIDE.id.md) covering 24–192 GB single-GPU fit counts across 100 models, 9 flagship models at 32K context, and 3 localized Indonesian Q&As, linked from `README.id.md`.
+
 ## [2.0.0] - 2026-12-13
 
 ### Changed
