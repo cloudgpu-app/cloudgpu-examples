@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [1.8.0] - 2026-12-12
+
+### Added
+- Added Japanese coding LLM VRAM guide [`CODING-LLM-VRAM-GUIDE.ja.md`](./CODING-LLM-VRAM-GUIDE.ja.md) covering 10 open-weight coding models (Qwen3-Coder-480B/30B, Qwen2.5-Coder-32B/14B/7B, Devstral Small 24B, Codestral 22B, CodeLlama 34B, StarCoder2 15B, DeepSeek Coder V2 Lite) across 8K/32K/128K context with 3 localized Japanese Q&As, linked from `README.ja.md`.
+
 ## [1.7.9] - 2026-12-12
 
 ### Added
