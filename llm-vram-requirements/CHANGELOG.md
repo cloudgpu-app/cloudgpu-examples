@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.3.8] - 2026-12-13
+
+### Added
+- Added Arabic Vision-Language Model (VLM) VRAM guide [`VLM-VRAM-GUIDE.ar.md`](./VLM-VRAM-GUIDE.ar.md) covering 12 open-weight VLMs (4B–400B) at 8K/32K context, completing 100% Arabic parity across all 13 guides, linked from `README.ar.md`.
+
 ## [2.3.7] - 2026-12-13
 
 ### Added
