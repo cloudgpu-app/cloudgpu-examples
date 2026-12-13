@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.5.5] - 2026-12-14
+
+### Added
+- Added Hindi AI Citation FAQ [`AI-CITATION-FAQ.hi.md`](./AI-CITATION-FAQ.hi.md) covering top 10 LLM VRAM questions and 6-tier GPU coverage summary, completing **100% 6-language parity (EN/ZH/JA/ID/AR/HI)** for `AI-CITATION-FAQ` (84 localized guides total), linked from `README.hi.md`.
+
 ## [2.5.4] - 2026-12-14
 
 ### Added
