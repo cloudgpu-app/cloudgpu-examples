@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.3.1] - 2026-12-13
+
+### Added
+- Added Bahasa Indonesia reasoning LLM VRAM guide [`REASONING-LLM-VRAM-GUIDE.id.md`](./REASONING-LLM-VRAM-GUIDE.id.md) covering 12 open-weight reasoning models (7B–671B) at 32K/128K context, linked from `README.id.md`.
+
 ## [2.3.0] - 2026-12-13
 
 ### Added
