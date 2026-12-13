@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.4.0] - 2026-12-13
+
+### Changed
+- Milestone release **v2.4.0**: updated `CITATION.cff` (`2.4.0`) and root `README.md` to reflect **100% 6-language parity** across all 13 direct-answer guides (**78 localized guides** across EN/ZH/JA/ID/AR/HI) alongside 2,800 reproducible dataset rows (CSV/JSONL/Parquet).
+
 ## [2.3.9] - 2026-12-13
 
 ### Added
