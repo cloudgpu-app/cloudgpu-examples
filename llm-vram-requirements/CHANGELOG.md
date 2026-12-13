@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.2.2] - 2026-12-13
+
+### Added
+- Added Bahasa Indonesia single-GPU max context length & concurrency guide [`MAX-CONTEXT-BY-GPU.id.md`](./MAX-CONTEXT-BY-GPU.id.md) derived from `open_llm_vram_max_context_by_gpu.csv`, linked from `README.id.md`.
+
 ## [2.2.1] - 2026-12-13
 
 ### Added
