@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.7.1] - 2026-12-14
+
+### Added
+- Added Simplified Chinese Multi-GPU Tensor Parallelism (`TP=2/4/8`) VRAM splitting & sizing guide [`MULTI-GPU-TENSOR-PARALLELISM-GUIDE.zh.md`](./MULTI-GPU-TENSOR-PARALLELISM-GUIDE.zh.md), linked from `README.zh.md`.
+
 ## [2.7.0] - 2026-12-14
 
 ### Added
