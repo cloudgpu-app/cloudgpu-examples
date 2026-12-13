@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.6.3] - 2026-12-14
+
+### Added
+- Added Indonesian CUDA OOM troubleshooting & engine tuning guide [`VRAM-OOM-TROUBLESHOOTING-GUIDE.id.md`](./VRAM-OOM-TROUBLESHOOTING-GUIDE.id.md), linked from `README.id.md`.
+
 ## [2.6.2] - 2026-12-14
 
 ### Added
