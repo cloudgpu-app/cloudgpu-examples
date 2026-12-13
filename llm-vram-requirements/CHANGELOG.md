@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.3.6] - 2026-12-13
+
+### Added
+- Added Hindi small LLM (1B–14B) high-concurrency VRAM guide [`SMALL-LLM-HIGH-CONCURRENCY-GUIDE.hi.md`](./SMALL-LLM-HIGH-CONCURRENCY-GUIDE.hi.md) covering 10 models at concurrency=4 (FP16 vs FP8 KV), completing 6-language coverage (EN/ZH/JA/ID/AR/HI) for `SMALL-LLM-HIGH-CONCURRENCY-GUIDE`, linked from `README.hi.md`.
+
 ## [2.3.5] - 2026-12-13
 
 ### Added
