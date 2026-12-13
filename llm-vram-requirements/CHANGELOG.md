@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.1.1] - 2026-12-13
+
+### Added
+- Added Arabic MoE VRAM guide [`MOE-VRAM-GUIDE.ar.md`](./MOE-VRAM-GUIDE.ar.md) covering 12 flagship MoE models at 32K context and 3 localized Arabic Q&As, linked from `README.ar.md`.
+
 ## [2.1.0] - 2026-12-13
 
 ### Added
