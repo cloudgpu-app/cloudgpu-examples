@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.2.7] - 2026-12-13
+
+### Added
+- Added Hindi coding LLM VRAM guide [`CODING-LLM-VRAM-GUIDE.hi.md`](./CODING-LLM-VRAM-GUIDE.hi.md) covering 10 open-weight coding models (7B–480B) at 8K/32K/128K context, completing 6-language coverage (EN/ZH/JA/ID/AR/HI) for `CODING-LLM-VRAM-GUIDE`, linked from `README.hi.md`.
+
 ## [2.2.6] - 2026-12-13
 
 ### Added
