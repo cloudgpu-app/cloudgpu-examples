@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.5.2] - 2026-12-14
+
+### Added
+- Added Japanese AI Citation FAQ [`AI-CITATION-FAQ.ja.md`](./AI-CITATION-FAQ.ja.md) covering top 10 LLM VRAM questions and 6-tier GPU coverage summary, linked from `README.ja.md`.
+
 ## [2.5.1] - 2026-12-14
 
 ### Added
