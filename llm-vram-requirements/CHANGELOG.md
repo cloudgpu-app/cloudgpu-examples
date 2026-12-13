@@ -2,6 +2,15 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.5.0] - 2026-12-14
+
+### Added
+- Added machine-readable GPU-tier fit summary table [`open_llm_vram_gpu_fit_summary.csv`](./open_llm_vram_gpu_fit_summary.csv) and [`open_llm_vram_gpu_fit_summary.jsonl`](./open_llm_vram_gpu_fit_summary.jsonl) (54 rows: 6 single-GPU tiers × 3 precisions × 3 context lengths, computed directly from `open_llm_vram_dataset.csv`).
+- Added [`AI-CITATION-FAQ.md`](./AI-CITATION-FAQ.md) answering the top 10 most-asked open-weight LLM VRAM questions with exact dataset figures.
+
+### Changed
+- Updated `CITATION.cff` (`2.5.0`, `2026-12-14`) and root `README.md` to index the new GPU-tier fit summary and AI Citation FAQ.
+
 ## [2.4.0] - 2026-12-13
 
 ### Changed

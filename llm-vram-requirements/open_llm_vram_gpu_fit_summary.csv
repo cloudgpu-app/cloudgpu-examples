@@ -1,0 +1,55 @@
+gpu_tier,gpu_vram_gb,representative_gpus,context_length,precision,precision_label,models_fit_count,total_models,fit_pct,largest_fit_params_b,top_3_largest_fit_models,rental_url
+24GB,24,RTX 4090 / RTX 3090,8192,INT4,INT4 / AWQ / GPTQ / Q4 (4-bit),76,100,76.0,41.9,Phi-3.5 MoE (42B); LLaVA 1.6 34B; Yi 1.5 34B Chat,https://cloudgpu.app/rent-rtx-4090
+24GB,24,RTX 4090 / RTX 3090,8192,INT8,FP8 / INT8 (8-bit),54,100,54.0,21.0,gpt-oss-20b (MoE); InternLM2.5 20B Chat; StarCoder2 15B,https://cloudgpu.app/rent-rtx-4090
+24GB,24,RTX 4090 / RTX 3090,8192,FP16,FP16 / BF16 (16-bit),38,100,38.0,10.3,Falcon 3 10B Instruct; GLM-4 9B; Gemma 2 9B,https://cloudgpu.app/rent-rtx-4090
+24GB,24,RTX 4090 / RTX 3090,32768,INT4,INT4 / AWQ / GPTQ / Q4 (4-bit),61,100,61.0,32.0,GLM-4-32B-0414; Qwen3-Coder-30B-A3B (MoE); Qwen3-30B-A3B (MoE),https://cloudgpu.app/rent-rtx-4090
+24GB,24,RTX 4090 / RTX 3090,32768,INT8,FP8 / INT8 (8-bit),49,100,49.0,15.95,StarCoder2 15B; DeepSeek Coder V2 Lite (16B MoE); DeepSeek V2 Lite (16B MoE),https://cloudgpu.app/rent-rtx-4090
+24GB,24,RTX 4090 / RTX 3090,32768,FP16,FP16 / BF16 (16-bit),35,100,35.0,9.4,GLM-4 9B; Yi 1.5 9B Chat; Qwen2.5-VL 7B Instruct,https://cloudgpu.app/rent-rtx-4090
+24GB,24,RTX 4090 / RTX 3090,131072,INT4,INT4 / AWQ / GPTQ / Q4 (4-bit),36,100,36.0,21.0,gpt-oss-20b (MoE); StarCoder2 15B; DeepSeek Coder V2 Lite (16B MoE),https://cloudgpu.app/rent-rtx-4090
+24GB,24,RTX 4090 / RTX 3090,131072,INT8,FP8 / INT8 (8-bit),27,100,27.0,15.7,DeepSeek Coder V2 Lite (16B MoE); DeepSeek V2 Lite (16B MoE); GLM-4 9B,https://cloudgpu.app/rent-rtx-4090
+24GB,24,RTX 4090 / RTX 3090,131072,FP16,FP16 / BF16 (16-bit),17,100,17.0,8.0,InternLM3 8B Instruct; MiniCPM4 8B; DeepSeek-R1-Distill-Qwen-7B,https://cloudgpu.app/rent-rtx-4090
+32GB,32,RTX 5090,8192,INT4,INT4 / AWQ / GPTQ / Q4 (4-bit),77,100,77.0,46.7,Mixtral 8x7B Instruct (46.7B MoE); Phi-3.5 MoE (42B); LLaVA 1.6 34B,https://cloudgpu.app/rent-rtx-5090
+32GB,32,RTX 5090,8192,INT8,FP8 / INT8 (8-bit),59,100,59.0,24.0,Mistral Small 3.1 24B; Devstral Small 24B; Mistral Small 24B Instruct,https://cloudgpu.app/rent-rtx-5090
+32GB,32,RTX 5090,8192,FP16,FP16 / BF16 (16-bit),42,100,42.0,13.96,Phi-3 Medium 14B Instruct; Pixtral 12B; Mistral NeMo 12B,https://cloudgpu.app/rent-rtx-5090
+32GB,32,RTX 5090,32768,INT4,INT4 / AWQ / GPTQ / Q4 (4-bit),76,100,76.0,46.7,Mixtral 8x7B Instruct (46.7B MoE); Phi-3.5 MoE (42B); LLaVA 1.6 34B,https://cloudgpu.app/rent-rtx-5090
+32GB,32,RTX 5090,32768,INT8,FP8 / INT8 (8-bit),58,100,58.0,24.0,Mistral Small 3.1 24B; Devstral Small 24B; Mistral Small 24B Instruct,https://cloudgpu.app/rent-rtx-5090
+32GB,32,RTX 5090,32768,FP16,FP16 / BF16 (16-bit),38,100,38.0,12.2,Mistral NeMo 12B; Falcon 3 10B Instruct; GLM-4 9B,https://cloudgpu.app/rent-rtx-5090
+32GB,32,RTX 5090,131072,INT4,INT4 / AWQ / GPTQ / Q4 (4-bit),45,100,45.0,32.0,GLM-4-32B-0414; Qwen3-Coder-30B-A3B (MoE); Qwen3-30B-A3B (MoE),https://cloudgpu.app/rent-rtx-5090
+32GB,32,RTX 5090,131072,INT8,FP8 / INT8 (8-bit),39,100,39.0,21.0,gpt-oss-20b (MoE); StarCoder2 15B; DeepSeek Coder V2 Lite (16B MoE),https://cloudgpu.app/rent-rtx-5090
+32GB,32,RTX 5090,131072,FP16,FP16 / BF16 (16-bit),26,100,26.0,9.4,GLM-4 9B; Yi 1.5 9B Chat; Qwen2.5-VL 7B Instruct,https://cloudgpu.app/rent-rtx-5090
+48GB,48,L40S / RTX 4090 48GB,8192,INT4,INT4 / AWQ / GPTQ / Q4 (4-bit),85,100,85.0,78.0,InternVL3 78B; Qwen2.5-VL 72B Instruct; Qwen2.5-72B-Instruct,https://cloudgpu.app/rent-l40s
+48GB,48,L40S / RTX 4090 48GB,8192,INT8,FP8 / INT8 (8-bit),76,100,76.0,41.9,Phi-3.5 MoE (42B); LLaVA 1.6 34B; Yi 1.5 34B Chat,https://cloudgpu.app/rent-l40s
+48GB,48,L40S / RTX 4090 48GB,8192,FP16,FP16 / BF16 (16-bit),54,100,54.0,21.0,gpt-oss-20b (MoE); InternLM2.5 20B Chat; StarCoder2 15B,https://cloudgpu.app/rent-l40s
+48GB,48,L40S / RTX 4090 48GB,32768,INT4,INT4 / AWQ / GPTQ / Q4 (4-bit),77,100,77.0,46.7,Mixtral 8x7B Instruct (46.7B MoE); Phi-3.5 MoE (42B); LLaVA 1.6 34B,https://cloudgpu.app/rent-l40s
+48GB,48,L40S / RTX 4090 48GB,32768,INT8,FP8 / INT8 (8-bit),75,100,75.0,34.8,LLaVA 1.6 34B; Yi 1.5 34B Chat; CodeLlama 34B,https://cloudgpu.app/rent-l40s
+48GB,48,L40S / RTX 4090 48GB,32768,FP16,FP16 / BF16 (16-bit),52,100,52.0,21.0,gpt-oss-20b (MoE); StarCoder2 15B; DeepSeek Coder V2 Lite (16B MoE),https://cloudgpu.app/rent-l40s
+48GB,48,L40S / RTX 4090 48GB,131072,INT4,INT4 / AWQ / GPTQ / Q4 (4-bit),61,100,61.0,46.7,Mixtral 8x7B Instruct (46.7B MoE); Phi-3.5 MoE (42B); CodeLlama 34B,https://cloudgpu.app/rent-l40s
+48GB,48,L40S / RTX 4090 48GB,131072,INT8,FP8 / INT8 (8-bit),56,100,56.0,32.0,GLM-4-32B-0414; Qwen3-Coder-30B-A3B (MoE); Qwen3-30B-A3B (MoE),https://cloudgpu.app/rent-l40s
+48GB,48,L40S / RTX 4090 48GB,131072,FP16,FP16 / BF16 (16-bit),40,100,40.0,15.95,StarCoder2 15B; DeepSeek Coder V2 Lite (16B MoE); DeepSeek V2 Lite (16B MoE),https://cloudgpu.app/rent-l40s
+80GB,80,A100 80GB / H100,8192,INT4,INT4 / AWQ / GPTQ / Q4 (4-bit),90,100,90.0,141.0,Mixtral 8x22B Instruct (141B MoE); Mistral Large 123B (2411); GPT-OSS-120B (MoE),https://cloudgpu.app/rent-h100
+80GB,80,A100 80GB / H100,8192,INT8,FP8 / INT8 (8-bit),83,100,83.0,72.7,Qwen2.5-72B-Instruct; Llama 3.3 70B Instruct; DeepSeek-R1-Distill-Llama-70B,https://cloudgpu.app/rent-h100
+80GB,80,A100 80GB / H100,8192,FP16,FP16 / BF16 (16-bit),75,100,75.0,34.8,LLaVA 1.6 34B; Yi 1.5 34B Chat; CodeLlama 34B,https://cloudgpu.app/rent-h100
+80GB,80,A100 80GB / H100,32768,INT4,INT4 / AWQ / GPTQ / Q4 (4-bit),89,100,89.0,123.0,Mistral Large 123B (2411); GPT-OSS-120B (MoE); Llama 4 Scout (17Bx16E),https://cloudgpu.app/rent-h100
+80GB,80,A100 80GB / H100,32768,INT8,FP8 / INT8 (8-bit),77,100,77.0,46.7,Mixtral 8x7B Instruct (46.7B MoE); Phi-3.5 MoE (42B); LLaVA 1.6 34B,https://cloudgpu.app/rent-h100
+80GB,80,A100 80GB / H100,32768,FP16,FP16 / BF16 (16-bit),73,100,73.0,33.7,CodeLlama 34B; Qwen2.5-VL 32B Instruct; Qwen3-32B,https://cloudgpu.app/rent-h100
+80GB,80,A100 80GB / H100,131072,INT4,INT4 / AWQ / GPTQ / Q4 (4-bit),85,100,85.0,116.8,GPT-OSS-120B (MoE); GLM-4.5-Air (106B MoE); Qwen2.5-VL 72B Instruct,https://cloudgpu.app/rent-h100
+80GB,80,A100 80GB / H100,131072,INT8,FP8 / INT8 (8-bit),75,100,75.0,46.7,Mixtral 8x7B Instruct (46.7B MoE); Phi-3.5 MoE (42B); LLaVA 1.6 34B,https://cloudgpu.app/rent-h100
+80GB,80,A100 80GB / H100,131072,FP16,FP16 / BF16 (16-bit),60,100,60.0,32.0,GLM-4-32B-0414; Qwen3-Coder-30B-A3B (MoE); Qwen3-30B-A3B (MoE),https://cloudgpu.app/rent-h100
+141GB,141,H200,8192,INT4,INT4 / AWQ / GPTQ / Q4 (4-bit),91,100,91.0,235.0,Qwen3-235B-A22B (MoE); Mixtral 8x22B Instruct (141B MoE); Mistral Large 123B (2411),https://cloudgpu.app/rent-h200
+141GB,141,H200,8192,INT8,FP8 / INT8 (8-bit),89,100,89.0,123.0,Mistral Large 123B (2411); GPT-OSS-120B (MoE); Llama 4 Scout (17Bx16E),https://cloudgpu.app/rent-h200
+141GB,141,H200,8192,FP16,FP16 / BF16 (16-bit),77,100,77.0,46.7,Mixtral 8x7B Instruct (46.7B MoE); Phi-3.5 MoE (42B); LLaVA 1.6 34B,https://cloudgpu.app/rent-h200
+141GB,141,H200,32768,INT4,INT4 / AWQ / GPTQ / Q4 (4-bit),91,100,91.0,235.0,Qwen3-235B-A22B (MoE); Mixtral 8x22B Instruct (141B MoE); Mistral Large 123B (2411),https://cloudgpu.app/rent-h200
+141GB,141,H200,32768,INT8,FP8 / INT8 (8-bit),88,100,88.0,116.8,GPT-OSS-120B (MoE); Llama 4 Scout (17Bx16E); GLM-4.5-Air (106B MoE),https://cloudgpu.app/rent-h200
+141GB,141,H200,32768,FP16,FP16 / BF16 (16-bit),77,100,77.0,46.7,Mixtral 8x7B Instruct (46.7B MoE); Phi-3.5 MoE (42B); LLaVA 1.6 34B,https://cloudgpu.app/rent-h200
+141GB,141,H200,131072,INT4,INT4 / AWQ / GPTQ / Q4 (4-bit),90,100,90.0,141.0,Mixtral 8x22B Instruct (141B MoE); Mistral Large 123B (2411); GPT-OSS-120B (MoE),https://cloudgpu.app/rent-h200
+141GB,141,H200,131072,INT8,FP8 / INT8 (8-bit),88,100,88.0,116.8,GPT-OSS-120B (MoE); Llama 4 Scout (17Bx16E); GLM-4.5-Air (106B MoE),https://cloudgpu.app/rent-h200
+141GB,141,H200,131072,FP16,FP16 / BF16 (16-bit),77,100,77.0,46.7,Mixtral 8x7B Instruct (46.7B MoE); Phi-3.5 MoE (42B); LLaVA 1.6 34B,https://cloudgpu.app/rent-h200
+192GB,192,B200,8192,INT4,INT4 / AWQ / GPTQ / Q4 (4-bit),92,100,92.0,355.0,GLM-4.5 (355B MoE); Qwen3-235B-A22B (MoE); Mixtral 8x22B Instruct (141B MoE),https://cloudgpu.app/rent-b200
+192GB,192,B200,8192,INT8,FP8 / INT8 (8-bit),90,100,90.0,141.0,Mixtral 8x22B Instruct (141B MoE); Mistral Large 123B (2411); GPT-OSS-120B (MoE),https://cloudgpu.app/rent-b200
+192GB,192,B200,8192,FP16,FP16 / BF16 (16-bit),85,100,85.0,78.0,InternVL3 78B; Qwen2.5-VL 72B Instruct; Qwen2.5-72B-Instruct,https://cloudgpu.app/rent-b200
+192GB,192,B200,32768,INT4,INT4 / AWQ / GPTQ / Q4 (4-bit),91,100,91.0,235.0,Qwen3-235B-A22B (MoE); Mixtral 8x22B Instruct (141B MoE); Mistral Large 123B (2411),https://cloudgpu.app/rent-b200
+192GB,192,B200,32768,INT8,FP8 / INT8 (8-bit),90,100,90.0,141.0,Mixtral 8x22B Instruct (141B MoE); Mistral Large 123B (2411); GPT-OSS-120B (MoE),https://cloudgpu.app/rent-b200
+192GB,192,B200,32768,FP16,FP16 / BF16 (16-bit),85,100,85.0,78.0,InternVL3 78B; Qwen2.5-VL 72B Instruct; Qwen2.5-72B-Instruct,https://cloudgpu.app/rent-b200
+192GB,192,B200,131072,INT4,INT4 / AWQ / GPTQ / Q4 (4-bit),91,100,91.0,235.0,Qwen3-235B-A22B (MoE); Mixtral 8x22B Instruct (141B MoE); Mistral Large 123B (2411),https://cloudgpu.app/rent-b200
+192GB,192,B200,131072,INT8,FP8 / INT8 (8-bit),90,100,90.0,141.0,Mixtral 8x22B Instruct (141B MoE); Mistral Large 123B (2411); GPT-OSS-120B (MoE),https://cloudgpu.app/rent-b200
+192GB,192,B200,131072,FP16,FP16 / BF16 (16-bit),82,100,82.0,70.6,Llama 3.3 70B Instruct; DeepSeek-R1-Distill-Llama-70B; Hermes 3 Llama 3.1 70B,https://cloudgpu.app/rent-b200
