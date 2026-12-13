@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.3.9] - 2026-12-13
+
+### Added
+- Added Hindi Vision-Language Model (VLM) VRAM guide [`VLM-VRAM-GUIDE.hi.md`](./VLM-VRAM-GUIDE.hi.md) covering 12 open-weight VLMs (4B–400B) at 8K/32K context, completing **100% 6-language parity (EN/ZH/JA/ID/AR/HI) across all 13 direct-answer guides (78 guides total)**, linked from `README.hi.md`.
+
 ## [2.3.8] - 2026-12-13
 
 ### Added
