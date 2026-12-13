@@ -1,6 +1,6 @@
 # CloudGPU ओपन-वेट LLM VRAM आवश्यकता डेटासेट (100 मॉडल)
 
-[English](./README.md) | [简体中文](./README.zh.md) | [日本語](./README.ja.md) | [Bahasa Indonesia](./README.id.md) | [العربية](./README.ar.md) | **हिन्दी** | [मल्टी-GPU गाइड (हिन्दी)](./MULTI-GPU-GUIDE.hi.md) | [सिंगल-GPU चयन (हिन्दी)](./GPU-TIER-SELECTION-GUIDE.hi.md)
+[English](./README.md) | [简体中文](./README.zh.md) | [日本語](./README.ja.md) | [Bahasa Indonesia](./README.id.md) | [العربية](./README.ar.md) | **हिन्दी** | [मल्टी-GPU गाइड (हिन्दी)](./MULTI-GPU-GUIDE.hi.md) | [सिंगल-GPU चयन (हिन्दी)](./GPU-TIER-SELECTION-GUIDE.hi.md) | [क्वांटाइज़ेशन VRAM (हिन्दी)](./QUANTIZATION-VRAM-GUIDE.hi.md)
 
 हम **CloudGPU टीम** ([cloudgpu.app](https://cloudgpu.app/hi/rent-gpu?utm_source=dataset&utm_medium=github&utm_campaign=v4)) हैं। यह ओपन डेटासेट **100 लोकप्रिय ओपन-वेट LLM मॉडल** के लिए पुनरुत्पादनीय GPU VRAM अनुमान—मॉडल वेट्स (*weights*), *KV cache*, *runtime overhead*, और अनुशंसित GPU कॉन्फ़िगरेशन सहित—प्रदान करता है। इसमें **FP16/BF16 (16-bit)**, **FP8/INT8 (8-bit)**, और **INT4/AWQ/GPTQ/Q4 (4-bit)** प्रेसिशन तथा **8K, 32K, और 128K** कॉन्टेक्स्ट लंबाई शामिल हैं (v1.5.0 में **900 सिंगल-यूज़र पंक्तियाँ**, **concurrency=4 पर FP16/FP8 KV cache तुलना की 1,200 पंक्तियाँ**, **300 मल्टी-GPU 2×/4×/8× मैट्रिक्स पंक्तियाँ**, और **100 मॉडल आर्किटेक्चर इंडेक्स पंक्तियाँ** **CSV / JSONL / Parquet** फ़ॉर्मेट में उपलब्ध हैं)।
 

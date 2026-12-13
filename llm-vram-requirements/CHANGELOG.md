@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.0.9] - 2026-12-13
+
+### Added
+- Added Hindi quantization VRAM guide [`QUANTIZATION-VRAM-GUIDE.hi.md`](./QUANTIZATION-VRAM-GUIDE.hi.md), completing 6-language coverage (EN/ZH/JA/ID/AR/HI) for `QUANTIZATION-VRAM-GUIDE`, linked from `README.hi.md`.
+
 ## [2.0.8] - 2026-12-13
 
 ### Added
