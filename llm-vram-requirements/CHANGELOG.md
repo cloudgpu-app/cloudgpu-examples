@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.1.7] - 2026-12-13
+
+### Added
+- Added Arabic KV Cache & FP8 KV VRAM savings guide [`KV-CACHE-VRAM-GUIDE.ar.md`](./KV-CACHE-VRAM-GUIDE.ar.md) covering GQA vs MLA formulas and FP16/FP8 KV comparisons at concurrency=4, linked from `README.ar.md`.
+
 ## [2.1.6] - 2026-12-13
 
 ### Added
