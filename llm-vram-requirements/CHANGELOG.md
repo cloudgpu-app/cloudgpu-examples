@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.1.3] - 2026-12-13
+
+### Added
+- Added Bahasa Indonesia vLLM / Ollama / SGLang VRAM sizing & OOM troubleshooting guide [`VLLM-OLLAMA-SGLANG-SIZING.id.md`](./VLLM-OLLAMA-SGLANG-SIZING.id.md), linked from `README.id.md`.
+
 ## [2.1.2] - 2026-12-13
 
 ### Added
