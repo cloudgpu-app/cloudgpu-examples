@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.1.8] - 2026-12-13
+
+### Added
+- Added Hindi KV Cache & FP8 KV VRAM savings guide [`KV-CACHE-VRAM-GUIDE.hi.md`](./KV-CACHE-VRAM-GUIDE.hi.md), completing 6-language coverage (EN/ZH/JA/ID/AR/HI) for `KV-CACHE-VRAM-GUIDE`, linked from `README.hi.md`.
+
 ## [2.1.7] - 2026-12-13
 
 ### Added
