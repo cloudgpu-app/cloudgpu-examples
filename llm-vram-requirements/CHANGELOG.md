@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.12.0] - 2026-12-14
+
+### Added
+- Added Multi-User Concurrency & Batch Size LLM VRAM Scaling Guide [`BATCH-CONCURRENCY-VRAM-SCALING-GUIDE.md`](./BATCH-CONCURRENCY-VRAM-SCALING-GUIDE.md) comparing `concurrency=1` vs `concurrency=4` (FP16 vs FP8 KV cache) from `open_llm_vram_concurrency_fp8kv.csv`, linked from `README.md`.
+
 ## [2.11.5] - 2026-12-14
 
 ### Added
