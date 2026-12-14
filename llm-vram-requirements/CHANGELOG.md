@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.12.2] - 2026-12-14
+
+### Added
+- Added Japanese Multi-User Concurrency & Batch Size LLM VRAM Scaling Guide [`BATCH-CONCURRENCY-VRAM-SCALING-GUIDE.ja.md`](./BATCH-CONCURRENCY-VRAM-SCALING-GUIDE.ja.md), linked from `README.ja.md`.
+
 ## [2.12.1] - 2026-12-14
 
 ### Added
