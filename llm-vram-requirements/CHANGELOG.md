@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.8.2] - 2026-12-14
+
+### Added
+- Added Japanese flagship open-weight LLM VRAM comparison guide [`FLAGSHIP-LLM-VRAM-COMPARISON.ja.md`](./FLAGSHIP-LLM-VRAM-COMPARISON.ja.md), linked from `README.ja.md`.
+
 ## [2.8.1] - 2026-12-14
 
 ### Added
