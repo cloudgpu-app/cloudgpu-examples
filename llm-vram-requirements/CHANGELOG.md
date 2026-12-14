@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.14.0] - 2026-12-15
+
+### Added
+- Added GGUF Q4 vs Q8 vs FP16 LLM VRAM Guide for Ollama & llama.cpp [`GGUF-Q4-Q8-VRAM-GUIDE.md`](./GGUF-Q4-Q8-VRAM-GUIDE.md) covering 8B–70B models at 8K/32K context, linked from `README.md`.
+
 ## [2.13.5] - 2026-12-15
 
 ### Added
