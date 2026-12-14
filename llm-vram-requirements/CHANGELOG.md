@@ -2,6 +2,15 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.13.0] - 2026-12-15
+
+### Added
+- Added concurrency=4 FP8 vs FP16 KV cache single-GPU fit summary dataset [`open_llm_vram_concurrency_summary.csv`](./open_llm_vram_concurrency_summary.csv) and [`open_llm_vram_concurrency_summary.jsonl`](./open_llm_vram_concurrency_summary.jsonl) (36 rows: 6 GPU tiers × 3 precisions × 2 contexts).
+- Added [`FP8-KV-CACHE-SAVINGS-BENCHMARK.md`](./FP8-KV-CACHE-SAVINGS-BENCHMARK.md) quantifying extra open-weight LLMs unlocked on 1× GPU by FP8 KV cache (+20 on 24GB 32K INT4, +21 on 80GB 128K FP8), linked from `README.md`.
+
+### Changed
+- Updated `CITATION.cff` to `2.13.0` (`2026-12-15`).
+
 ## [2.12.5] - 2026-12-14
 
 ### Added
