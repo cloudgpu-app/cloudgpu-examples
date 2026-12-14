@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.10.5] - 2026-12-14
+
+### Added
+- Added Hindi Data Center GPU sizing guide [`DATACENTER-GPU-H100-H200-B200-GUIDE.hi.md`](./DATACENTER-GPU-H100-H200-B200-GUIDE.hi.md) (H100 80GB vs H200 141GB vs B200 192GB), completing **100% 6-language parity (EN/ZH/JA/ID/AR/HI)** for `DATACENTER-GPU-H100-H200-B200-GUIDE` (**114 localized guides total** across 19 core guides), linked from `README.hi.md`.
+
 ## [2.10.4] - 2026-12-14
 
 ### Added
