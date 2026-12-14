@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.8.0] - 2026-12-14
+
+### Added
+- Added flagship open-weight LLM VRAM head-to-head comparison guide [`FLAGSHIP-LLM-VRAM-COMPARISON.md`](./FLAGSHIP-LLM-VRAM-COMPARISON.md) (DeepSeek-R1 vs Qwen3-235B vs Llama 3.3 70B vs Gemma 3 27B across 8K/32K/128K and INT4/FP8/FP16), linked from `README.md`.
+
 ## [2.7.5] - 2026-12-14
 
 ### Added
