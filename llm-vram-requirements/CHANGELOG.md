@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.13.5] - 2026-12-15
+
+### Added
+- Added Hindi FP8 vs FP16 KV Cache VRAM Savings Benchmark [`FP8-KV-CACHE-SAVINGS-BENCHMARK.hi.md`](./FP8-KV-CACHE-SAVINGS-BENCHMARK.hi.md), completing 6-language parity (EN/ZH/JA/ID/AR/HI) for `FP8-KV-CACHE-SAVINGS-BENCHMARK` (132 localized guides across 22 core guides), linked from `README.hi.md`.
+
 ## [2.13.4] - 2026-12-15
 
 ### Added
