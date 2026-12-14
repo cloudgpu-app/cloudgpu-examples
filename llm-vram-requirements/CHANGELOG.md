@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.9.0] - 2026-12-14
+
+### Added
+- Added 24GB vs 32GB consumer GPU (RTX 4090 / RTX 5090) open-weight LLM sizing guide [`CONSUMER-GPU-24GB-32GB-LLM-GUIDE.md`](./CONSUMER-GPU-24GB-32GB-LLM-GUIDE.md) backed by `open_llm_vram_gpu_fit_summary.csv` and `open_llm_vram_dataset.csv`, linked from `README.md`.
+
 ## [2.8.5] - 2026-12-14
 
 ### Added
