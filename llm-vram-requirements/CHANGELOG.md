@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.10.0] - 2026-12-14
+
+### Added
+- Added Data Center GPU sizing guide [`DATACENTER-GPU-H100-H200-B200-GUIDE.md`](./DATACENTER-GPU-H100-H200-B200-GUIDE.md) comparing 80GB (H100/A100) vs 141GB (H200) vs 192GB (B200) single-card & multi-card coverage, linked from `README.md`.
+
 ## [2.9.5] - 2026-12-14
 
 ### Added
