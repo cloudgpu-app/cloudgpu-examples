@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.12.5] - 2026-12-14
+
+### Added
+- Added Hindi Multi-User Concurrency & Batch Size LLM VRAM Scaling Guide [`BATCH-CONCURRENCY-VRAM-SCALING-GUIDE.hi.md`](./BATCH-CONCURRENCY-VRAM-SCALING-GUIDE.hi.md), completing 6-language parity (EN/ZH/JA/ID/AR/HI) for `BATCH-CONCURRENCY-VRAM-SCALING-GUIDE` (126 localized guides across 21 core guides), linked from `README.hi.md`.
+
 ## [2.12.4] - 2026-12-14
 
 ### Added
