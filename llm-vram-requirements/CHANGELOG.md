@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.11.0] - 2026-12-14
+
+### Added
+- Added L40S (48GB) open-weight LLM VRAM sizing guide [`L40S-48GB-LLM-VRAM-GUIDE.md`](./L40S-48GB-LLM-VRAM-GUIDE.md) covering 48GB single-GPU coverage (85/100 at 8K INT4, 75/100 at 32K FP8) and 27B–72B sweet spots, linked from `README.md`.
+
 ## [2.10.5] - 2026-12-14
 
 ### Added
