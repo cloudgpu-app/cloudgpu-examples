@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.9.5] - 2026-12-14
+
+### Added
+- Added Hindi 24GB vs 32GB consumer GPU (RTX 4090 / RTX 5090) LLM sizing guide [`CONSUMER-GPU-24GB-32GB-LLM-GUIDE.hi.md`](./CONSUMER-GPU-24GB-32GB-LLM-GUIDE.hi.md), completing **100% 6-language parity (EN/ZH/JA/ID/AR/HI)** for `CONSUMER-GPU-24GB-32GB-LLM-GUIDE` (**108 localized guides total** across 18 core guides), linked from `README.hi.md`.
+
 ## [2.9.4] - 2026-12-14
 
 ### Added
