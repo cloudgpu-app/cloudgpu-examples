@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.11.2] - 2026-12-14
+
+### Added
+- Added Japanese L40S (48GB) open-weight LLM VRAM sizing guide [`L40S-48GB-LLM-VRAM-GUIDE.ja.md`](./L40S-48GB-LLM-VRAM-GUIDE.ja.md), linked from `README.ja.md`.
+
 ## [2.11.1] - 2026-12-14
 
 ### Added
