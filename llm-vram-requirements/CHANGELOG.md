@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.13.3] - 2026-12-15
+
+### Added
+- Added Indonesian FP8 vs FP16 KV Cache VRAM Savings Benchmark [`FP8-KV-CACHE-SAVINGS-BENCHMARK.id.md`](./FP8-KV-CACHE-SAVINGS-BENCHMARK.id.md), linked from `README.id.md`.
+
 ## [2.13.2] - 2026-12-15
 
 ### Added
