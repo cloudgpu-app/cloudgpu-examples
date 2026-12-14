@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.15.0] - 2026-12-15
+
+### Added
+- Added DeepSeek-R1 Full Family VRAM & GPU Deployment Guide [`DEEPSEEK-R1-VRAM-DEPLOYMENT-GUIDE.md`](./DEEPSEEK-R1-VRAM-DEPLOYMENT-GUIDE.md) covering 1.5B–671B (DeepSeek-R1 / R1-0528 & Distill 7B/8B/14B/32B/70B), linked from `README.md`.
+
 ## [2.14.5] - 2026-12-15
 
 ### Added
