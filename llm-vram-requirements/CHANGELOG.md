@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.11.3] - 2026-12-14
+
+### Added
+- Added Indonesian L40S (48GB) open-weight LLM VRAM sizing guide [`L40S-48GB-LLM-VRAM-GUIDE.id.md`](./L40S-48GB-LLM-VRAM-GUIDE.id.md), linked from `README.id.md`.
+
 ## [2.11.2] - 2026-12-14
 
 ### Added
