@@ -1,0 +1,55 @@
+gpu_tier,gpu_vram_gb,precision,context_length,models_fit_count,total_models,fit_rate_pct,rent_gpu_url,updated_at
+RTX 4090 24GB,24,FP16 / BF16 (16-bit),8192,38,100,38.0,https://cloudgpu.app/rent-rtx-4090,2026-12-16
+RTX 4090 24GB,24,FP16 / BF16 (16-bit),32768,35,100,35.0,https://cloudgpu.app/rent-rtx-4090,2026-12-16
+RTX 4090 24GB,24,FP16 / BF16 (16-bit),131072,17,100,17.0,https://cloudgpu.app/rent-rtx-4090,2026-12-16
+RTX 4090 24GB,24,FP8 / INT8 (8-bit),8192,54,100,54.0,https://cloudgpu.app/rent-rtx-4090,2026-12-16
+RTX 4090 24GB,24,FP8 / INT8 (8-bit),32768,49,100,49.0,https://cloudgpu.app/rent-rtx-4090,2026-12-16
+RTX 4090 24GB,24,FP8 / INT8 (8-bit),131072,27,100,27.0,https://cloudgpu.app/rent-rtx-4090,2026-12-16
+RTX 4090 24GB,24,INT4 / AWQ / GPTQ / Q4 (4-bit),8192,76,100,76.0,https://cloudgpu.app/rent-rtx-4090,2026-12-16
+RTX 4090 24GB,24,INT4 / AWQ / GPTQ / Q4 (4-bit),32768,61,100,61.0,https://cloudgpu.app/rent-rtx-4090,2026-12-16
+RTX 4090 24GB,24,INT4 / AWQ / GPTQ / Q4 (4-bit),131072,36,100,36.0,https://cloudgpu.app/rent-rtx-4090,2026-12-16
+RTX 5090 32GB,32,FP16 / BF16 (16-bit),8192,42,100,42.0,https://cloudgpu.app/rent-rtx-5090,2026-12-16
+RTX 5090 32GB,32,FP16 / BF16 (16-bit),32768,38,100,38.0,https://cloudgpu.app/rent-rtx-5090,2026-12-16
+RTX 5090 32GB,32,FP16 / BF16 (16-bit),131072,26,100,26.0,https://cloudgpu.app/rent-rtx-5090,2026-12-16
+RTX 5090 32GB,32,FP8 / INT8 (8-bit),8192,59,100,59.0,https://cloudgpu.app/rent-rtx-5090,2026-12-16
+RTX 5090 32GB,32,FP8 / INT8 (8-bit),32768,58,100,58.0,https://cloudgpu.app/rent-rtx-5090,2026-12-16
+RTX 5090 32GB,32,FP8 / INT8 (8-bit),131072,39,100,39.0,https://cloudgpu.app/rent-rtx-5090,2026-12-16
+RTX 5090 32GB,32,INT4 / AWQ / GPTQ / Q4 (4-bit),8192,77,100,77.0,https://cloudgpu.app/rent-rtx-5090,2026-12-16
+RTX 5090 32GB,32,INT4 / AWQ / GPTQ / Q4 (4-bit),32768,76,100,76.0,https://cloudgpu.app/rent-rtx-5090,2026-12-16
+RTX 5090 32GB,32,INT4 / AWQ / GPTQ / Q4 (4-bit),131072,45,100,45.0,https://cloudgpu.app/rent-rtx-5090,2026-12-16
+L40S 48GB,48,FP16 / BF16 (16-bit),8192,54,100,54.0,https://cloudgpu.app/rent-l40s,2026-12-16
+L40S 48GB,48,FP16 / BF16 (16-bit),32768,52,100,52.0,https://cloudgpu.app/rent-l40s,2026-12-16
+L40S 48GB,48,FP16 / BF16 (16-bit),131072,40,100,40.0,https://cloudgpu.app/rent-l40s,2026-12-16
+L40S 48GB,48,FP8 / INT8 (8-bit),8192,76,100,76.0,https://cloudgpu.app/rent-l40s,2026-12-16
+L40S 48GB,48,FP8 / INT8 (8-bit),32768,75,100,75.0,https://cloudgpu.app/rent-l40s,2026-12-16
+L40S 48GB,48,FP8 / INT8 (8-bit),131072,56,100,56.0,https://cloudgpu.app/rent-l40s,2026-12-16
+L40S 48GB,48,INT4 / AWQ / GPTQ / Q4 (4-bit),8192,85,100,85.0,https://cloudgpu.app/rent-l40s,2026-12-16
+L40S 48GB,48,INT4 / AWQ / GPTQ / Q4 (4-bit),32768,77,100,77.0,https://cloudgpu.app/rent-l40s,2026-12-16
+L40S 48GB,48,INT4 / AWQ / GPTQ / Q4 (4-bit),131072,61,100,61.0,https://cloudgpu.app/rent-l40s,2026-12-16
+A100 / H100 80GB,80,FP16 / BF16 (16-bit),8192,75,100,75.0,https://cloudgpu.app/rent-h100,2026-12-16
+A100 / H100 80GB,80,FP16 / BF16 (16-bit),32768,73,100,73.0,https://cloudgpu.app/rent-h100,2026-12-16
+A100 / H100 80GB,80,FP16 / BF16 (16-bit),131072,60,100,60.0,https://cloudgpu.app/rent-h100,2026-12-16
+A100 / H100 80GB,80,FP8 / INT8 (8-bit),8192,83,100,83.0,https://cloudgpu.app/rent-h100,2026-12-16
+A100 / H100 80GB,80,FP8 / INT8 (8-bit),32768,77,100,77.0,https://cloudgpu.app/rent-h100,2026-12-16
+A100 / H100 80GB,80,FP8 / INT8 (8-bit),131072,75,100,75.0,https://cloudgpu.app/rent-h100,2026-12-16
+A100 / H100 80GB,80,INT4 / AWQ / GPTQ / Q4 (4-bit),8192,90,100,90.0,https://cloudgpu.app/rent-h100,2026-12-16
+A100 / H100 80GB,80,INT4 / AWQ / GPTQ / Q4 (4-bit),32768,89,100,89.0,https://cloudgpu.app/rent-h100,2026-12-16
+A100 / H100 80GB,80,INT4 / AWQ / GPTQ / Q4 (4-bit),131072,85,100,85.0,https://cloudgpu.app/rent-h100,2026-12-16
+H200 141GB,141,FP16 / BF16 (16-bit),8192,77,100,77.0,https://cloudgpu.app/rent-h200,2026-12-16
+H200 141GB,141,FP16 / BF16 (16-bit),32768,77,100,77.0,https://cloudgpu.app/rent-h200,2026-12-16
+H200 141GB,141,FP16 / BF16 (16-bit),131072,77,100,77.0,https://cloudgpu.app/rent-h200,2026-12-16
+H200 141GB,141,FP8 / INT8 (8-bit),8192,89,100,89.0,https://cloudgpu.app/rent-h200,2026-12-16
+H200 141GB,141,FP8 / INT8 (8-bit),32768,88,100,88.0,https://cloudgpu.app/rent-h200,2026-12-16
+H200 141GB,141,FP8 / INT8 (8-bit),131072,88,100,88.0,https://cloudgpu.app/rent-h200,2026-12-16
+H200 141GB,141,INT4 / AWQ / GPTQ / Q4 (4-bit),8192,91,100,91.0,https://cloudgpu.app/rent-h200,2026-12-16
+H200 141GB,141,INT4 / AWQ / GPTQ / Q4 (4-bit),32768,91,100,91.0,https://cloudgpu.app/rent-h200,2026-12-16
+H200 141GB,141,INT4 / AWQ / GPTQ / Q4 (4-bit),131072,90,100,90.0,https://cloudgpu.app/rent-h200,2026-12-16
+B200 192GB,192,FP16 / BF16 (16-bit),8192,85,100,85.0,https://cloudgpu.app/rent-b200,2026-12-16
+B200 192GB,192,FP16 / BF16 (16-bit),32768,85,100,85.0,https://cloudgpu.app/rent-b200,2026-12-16
+B200 192GB,192,FP16 / BF16 (16-bit),131072,82,100,82.0,https://cloudgpu.app/rent-b200,2026-12-16
+B200 192GB,192,FP8 / INT8 (8-bit),8192,90,100,90.0,https://cloudgpu.app/rent-b200,2026-12-16
+B200 192GB,192,FP8 / INT8 (8-bit),32768,90,100,90.0,https://cloudgpu.app/rent-b200,2026-12-16
+B200 192GB,192,FP8 / INT8 (8-bit),131072,90,100,90.0,https://cloudgpu.app/rent-b200,2026-12-16
+B200 192GB,192,INT4 / AWQ / GPTQ / Q4 (4-bit),8192,92,100,92.0,https://cloudgpu.app/rent-b200,2026-12-16
+B200 192GB,192,INT4 / AWQ / GPTQ / Q4 (4-bit),32768,91,100,91.0,https://cloudgpu.app/rent-b200,2026-12-16
+B200 192GB,192,INT4 / AWQ / GPTQ / Q4 (4-bit),131072,91,100,91.0,https://cloudgpu.app/rent-b200,2026-12-16

@@ -2,6 +2,15 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.21.0] - 2026-12-16
+
+### Added
+- Added 54-row Single-GPU Fit Matrix [`open_llm_vram_single_gpu_fit_matrix.csv`](./open_llm_vram_single_gpu_fit_matrix.csv) & `.jsonl` (6 single-GPU tiers 24GB–192GB × 3 precisions × 3 contexts, directly computed from `open_llm_vram_dataset.csv`).
+- Added Hindi Single 141GB H200 GPU LLM Guide [`SINGLE-GPU-141GB-H200-LLM-GUIDE.hi.md`](./SINGLE-GPU-141GB-H200-LLM-GUIDE.hi.md), linked from `README.hi.md` (completes 6-language parity for `SINGLE-GPU-141GB-H200-LLM-GUIDE`, 174 localized guides across 29 core guides).
+
+### Changed
+- Updated `CITATION.cff` to `2.21.0` (`2026-12-16`).
+
 ## [2.20.4] - 2026-12-15
 
 ### Added
