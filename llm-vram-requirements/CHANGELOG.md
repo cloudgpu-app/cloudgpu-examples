@@ -2,6 +2,9 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.22.3] - 2026-12-16
+- Added Indonesian Single 192GB B200 GPU LLM guide (`SINGLE-GPU-192GB-B200-LLM-GUIDE.id.md`) and linked it in `README.id.md`.
+
 ## [2.22.2] - 2026-12-16
 
 ### Added
