@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.19.0] - 2026-12-15
+
+### Added
+- Added English Single 80GB GPU LLM Guide (A100 80GB vs H100 80GB) [`SINGLE-GPU-80GB-A100-H100-LLM-GUIDE.md`](./SINGLE-GPU-80GB-A100-H100-LLM-GUIDE.md) with exact 100-model fit counts (90/100 INT4 8K, 83/100 FP8 8K, 75/100 FP16 8K) and 27B–141B sizing matrix, linked from root `README.md`.
+
 ## [2.18.5] - 2026-12-15
 
 ### Added
