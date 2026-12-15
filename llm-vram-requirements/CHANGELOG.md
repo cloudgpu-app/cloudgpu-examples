@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.15.5] - 2026-12-15
+
+### Added
+- Added Hindi DeepSeek-R1 Full Family VRAM & GPU Deployment Guide [`DEEPSEEK-R1-VRAM-DEPLOYMENT-GUIDE.hi.md`](./DEEPSEEK-R1-VRAM-DEPLOYMENT-GUIDE.hi.md), completing 6-language parity (EN/ZH/JA/ID/AR/HI) for `DEEPSEEK-R1-VRAM-DEPLOYMENT-GUIDE` (144 localized guides across 24 core guides), linked from `README.hi.md`.
+
 ## [2.15.4] - 2026-12-15
 
 ### Added
