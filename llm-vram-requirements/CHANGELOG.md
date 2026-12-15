@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.22.0] - 2026-12-16
+
+### Added
+- Added English Single 192GB B200 GPU LLM Guide [`SINGLE-GPU-192GB-B200-LLM-GUIDE.md`](./SINGLE-GPU-192GB-B200-LLM-GUIDE.md) with exact 100-model fit counts (92/100 INT4 8K, 90/100 FP8 128K, 85/100 FP16 32K) and 70B–235B sizing matrix, linked from root `README.md`.
+
 ## [2.21.0] - 2026-12-16
 
 ### Added
