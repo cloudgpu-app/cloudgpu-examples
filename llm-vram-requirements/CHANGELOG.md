@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.20.0] - 2026-12-15
+
+### Added
+- Added English Single 141GB H200 GPU LLM Guide [`SINGLE-GPU-141GB-H200-LLM-GUIDE.md`](./SINGLE-GPU-141GB-H200-LLM-GUIDE.md) with exact 100-model fit counts (91/100 INT4 8K, 89/100 FP8 8K, 88/100 FP8 128K) and 70B–235B sizing matrix, linked from root `README.md`.
+
 ## [2.19.5] - 2026-12-15
 
 ### Added
