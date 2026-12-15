@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.16.0] - 2026-12-15
+
+### Added
+- Added Qwen3 Full Family VRAM & GPU Deployment Guide [`QWEN3-FAMILY-VRAM-GUIDE.md`](./QWEN3-FAMILY-VRAM-GUIDE.md) covering Dense (4B–32B) & MoE (30B-A3B, 235B-A22B, Coder-480B-A35B), linked from `README.md`.
+
 ## [2.15.5] - 2026-12-15
 
 ### Added
