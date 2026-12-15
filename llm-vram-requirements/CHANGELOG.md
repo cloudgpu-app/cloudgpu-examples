@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.18.0] - 2026-12-15
+
+### Added
+- Added English Gemma 3 & Mistral / Mixtral Full Family VRAM & GPU Deployment Guide [`GEMMA-3-AND-MISTRAL-VRAM-GUIDE.md`](./GEMMA-3-AND-MISTRAL-VRAM-GUIDE.md) covering Gemma 3 4B/12B/27B and Mistral/Mixtral 7B–141B MoE, linked from root `README.md`.
+
 ## [2.17.5] - 2026-12-15
 
 ### Added
