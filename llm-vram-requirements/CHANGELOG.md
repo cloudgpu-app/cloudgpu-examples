@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.16.4] - 2026-12-15
+
+### Added
+- Added Arabic Qwen3 Full Family VRAM & GPU Deployment Guide [`QWEN3-FAMILY-VRAM-GUIDE.ar.md`](./QWEN3-FAMILY-VRAM-GUIDE.ar.md), linked from `README.ar.md`.
+
 ## [2.16.3] - 2026-12-15
 
 ### Added
