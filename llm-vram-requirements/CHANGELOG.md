@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.17.0] - 2026-12-15
+
+### Added
+- Added English Llama 3 & Llama 4 Full Family VRAM & GPU Deployment Guide [`LLAMA-3-AND-4-VRAM-GUIDE.md`](./LLAMA-3-AND-4-VRAM-GUIDE.md) covering Llama 3.2 1B/3B, Llama 3.1 8B/405B, Llama 3.3 70B, and Llama 4 Scout/Maverick MoE, linked from root `README.md`.
+
 ## [2.16.5] - 2026-12-15
 
 ### Added
