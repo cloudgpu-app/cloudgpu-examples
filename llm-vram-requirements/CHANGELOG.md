@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.19.5] - 2026-12-15
+
+### Added
+- Added Hindi Single 80GB GPU LLM Guide (A100 80GB vs H100 80GB) [`SINGLE-GPU-80GB-A100-H100-LLM-GUIDE.hi.md`](./SINGLE-GPU-80GB-A100-H100-LLM-GUIDE.hi.md), linked from `README.hi.md` (completes 6-language parity for `SINGLE-GPU-80GB-A100-H100-LLM-GUIDE`, 168 localized guides across 28 core guides).
+
 ## [2.19.4] - 2026-12-15
 
 ### Added
