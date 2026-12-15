@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.17.5] - 2026-12-15
+
+### Added
+- Added Hindi Llama 3 & Llama 4 Full Family VRAM & GPU Deployment Guide [`LLAMA-3-AND-4-VRAM-GUIDE.hi.md`](./LLAMA-3-AND-4-VRAM-GUIDE.hi.md), linked from `README.hi.md` (completes 6-language parity for `LLAMA-3-AND-4-VRAM-GUIDE`, 156 localized guides across 26 core guides).
+
 ## [2.17.4] - 2026-12-15
 
 ### Added
