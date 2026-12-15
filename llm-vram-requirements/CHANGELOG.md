@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.19.3] - 2026-12-15
+
+### Added
+- Added Indonesian Single 80GB GPU LLM Guide (A100 80GB vs H100 80GB) [`SINGLE-GPU-80GB-A100-H100-LLM-GUIDE.id.md`](./SINGLE-GPU-80GB-A100-H100-LLM-GUIDE.id.md), linked from `README.id.md`.
+
 ## [2.19.2] - 2026-12-15
 
 ### Added
