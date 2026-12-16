@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.26.0] - 2026-12-17
+
+### Added
+- Added English Single-GPU RTX 3090 (24GB) vs RTX 4090 (24GB) vs RTX 5090 (32GB) LLM Guide [`SINGLE-GPU-RTX-3090-4090-5090-LLM-GUIDE.md`](./SINGLE-GPU-RTX-3090-4090-5090-LLM-GUIDE.md) covering 8B–32B VRAM boundaries (+15 models unlocked at INT4 32K on 32GB RTX 5090), linked from root `README.md`.
+
 ## [2.25.5] - 2026-12-17
 
 ### Added
