@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.23.0] - 2026-12-16
+
+### Added
+- Added English 8× H100 vs 8× H200 vs 8× B200 Cluster LLM Guide [`CLUSTER-8X-H100-H200-B200-LLM-GUIDE.md`](./CLUSTER-8X-H100-H200-B200-LLM-GUIDE.md) covering exact 100-model fit counts across 640 GB / 1,128 GB / 1,536 GB 8-GPU nodes and 235B–1T frontier models (DeepSeek-R1/V3, Kimi K2, Qwen3-Coder-480B-A35B, Llama 3.1 405B, Llama 4 Maverick, GLM-4.5, Qwen3-235B-A22B), linked from root `README.md`.
+
 ## [2.22.5] - 2026-12-16
 - Added Hindi Single 192GB B200 GPU LLM guide (`SINGLE-GPU-192GB-B200-LLM-GUIDE.hi.md`, completing 6-language parity for the Single 192GB B200 guide; 180 localized guides total) and linked it in `README.hi.md`.
 
