@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.25.2] - 2026-12-17
+
+### Added
+- Added Japanese 2× & 4× Datacenter GPU LLM Guide [`MULTI-GPU-2X-4X-A100-H100-H200-LLM-GUIDE.ja.md`](./MULTI-GPU-2X-4X-A100-H100-H200-LLM-GUIDE.ja.md), linked from `README.ja.md`.
+
 ## [2.25.1] - 2026-12-17
 
 ### Added
