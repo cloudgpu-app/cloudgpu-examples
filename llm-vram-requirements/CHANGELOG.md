@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.25.5] - 2026-12-17
+
+### Added
+- Added Hindi 2× & 4× Datacenter GPU LLM Guide [`MULTI-GPU-2X-4X-A100-H100-H200-LLM-GUIDE.hi.md`](./MULTI-GPU-2X-4X-A100-H100-H200-LLM-GUIDE.hi.md) (completing 6-language parity for the 2×/4× Datacenter GPU guide; 198 localized guides total), linked from `README.hi.md`.
+
 ## [2.25.4] - 2026-12-17
 
 ### Added
