@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.24.5] - 2026-12-16
+
+### Added
+- Added Hindi Multi-GPU RTX 4090 (24GB/48GB) vs RTX 5090 (32GB) LLM Guide [`MULTI-GPU-CONSUMER-4090-5090-LLM-GUIDE.hi.md`](./MULTI-GPU-CONSUMER-4090-5090-LLM-GUIDE.hi.md) (completing 6-language parity for the Multi-GPU 4090/5090 guide; 192 localized guides total), linked from `README.hi.md`.
+
 ## [2.24.4] - 2026-12-16
 
 ### Added
