@@ -2,6 +2,15 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.25.0] - 2026-12-17
+
+### Added
+- Added 117-row Multi-GPU Fit Matrix [`open_llm_vram_multi_gpu_fit_matrix.csv`](./open_llm_vram_multi_gpu_fit_matrix.csv) & `.jsonl` (13 multi-GPU cluster tiers from 48 GB to 1,536 GB × 3 precisions × 3 contexts, directly computed from `open_llm_vram_dataset.csv`).
+- Added English 2× & 4× Datacenter GPU LLM Guide [`MULTI-GPU-2X-4X-A100-H100-H200-LLM-GUIDE.md`](./MULTI-GPU-2X-4X-A100-H100-H200-LLM-GUIDE.md) covering 160 GB–768 GB tiers (including DeepSeek-R1/V3 671B FP8 128K on 4× B200), linked from root `README.md`.
+
+### Changed
+- Updated `CITATION.cff` to `2.25.0` (`2026-12-17`).
+
 ## [2.24.5] - 2026-12-16
 
 ### Added

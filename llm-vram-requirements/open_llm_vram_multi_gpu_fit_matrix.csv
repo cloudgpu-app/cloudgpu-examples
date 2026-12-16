@@ -1,0 +1,118 @@
+cluster_tier_id,cluster_label,total_vram_gb,precision,context_length,models_fit_count,total_models,fit_pct,rent_gpu_url,calculator_url,updated_at
+2x_rtx_4090_24gb,2x RTX 4090 24GB,48,INT4 / AWQ / GPTQ / Q4 (4-bit),8192,85,100,85.0,https://cloudgpu.app/rent-rtx-4090,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+2x_rtx_4090_24gb,2x RTX 4090 24GB,48,INT4 / AWQ / GPTQ / Q4 (4-bit),32768,77,100,77.0,https://cloudgpu.app/rent-rtx-4090,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+2x_rtx_4090_24gb,2x RTX 4090 24GB,48,INT4 / AWQ / GPTQ / Q4 (4-bit),131072,61,100,61.0,https://cloudgpu.app/rent-rtx-4090,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+2x_rtx_4090_24gb,2x RTX 4090 24GB,48,FP8 / INT8 (8-bit),8192,76,100,76.0,https://cloudgpu.app/rent-rtx-4090,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+2x_rtx_4090_24gb,2x RTX 4090 24GB,48,FP8 / INT8 (8-bit),32768,75,100,75.0,https://cloudgpu.app/rent-rtx-4090,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+2x_rtx_4090_24gb,2x RTX 4090 24GB,48,FP8 / INT8 (8-bit),131072,56,100,56.0,https://cloudgpu.app/rent-rtx-4090,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+2x_rtx_4090_24gb,2x RTX 4090 24GB,48,FP16 / BF16 (16-bit),8192,54,100,54.0,https://cloudgpu.app/rent-rtx-4090,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+2x_rtx_4090_24gb,2x RTX 4090 24GB,48,FP16 / BF16 (16-bit),32768,52,100,52.0,https://cloudgpu.app/rent-rtx-4090,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+2x_rtx_4090_24gb,2x RTX 4090 24GB,48,FP16 / BF16 (16-bit),131072,40,100,40.0,https://cloudgpu.app/rent-rtx-4090,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+2x_rtx_5090_32gb,2x RTX 5090 32GB,64,INT4 / AWQ / GPTQ / Q4 (4-bit),8192,88,100,88.0,https://cloudgpu.app/rent-rtx-5090,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+2x_rtx_5090_32gb,2x RTX 5090 32GB,64,INT4 / AWQ / GPTQ / Q4 (4-bit),32768,86,100,86.0,https://cloudgpu.app/rent-rtx-5090,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+2x_rtx_5090_32gb,2x RTX 5090 32GB,64,INT4 / AWQ / GPTQ / Q4 (4-bit),131072,74,100,74.0,https://cloudgpu.app/rent-rtx-5090,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+2x_rtx_5090_32gb,2x RTX 5090 32GB,64,FP8 / INT8 (8-bit),8192,77,100,77.0,https://cloudgpu.app/rent-rtx-5090,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+2x_rtx_5090_32gb,2x RTX 5090 32GB,64,FP8 / INT8 (8-bit),32768,77,100,77.0,https://cloudgpu.app/rent-rtx-5090,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+2x_rtx_5090_32gb,2x RTX 5090 32GB,64,FP8 / INT8 (8-bit),131072,62,100,62.0,https://cloudgpu.app/rent-rtx-5090,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+2x_rtx_5090_32gb,2x RTX 5090 32GB,64,FP16 / BF16 (16-bit),8192,61,100,61.0,https://cloudgpu.app/rent-rtx-5090,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+2x_rtx_5090_32gb,2x RTX 5090 32GB,64,FP16 / BF16 (16-bit),32768,59,100,59.0,https://cloudgpu.app/rent-rtx-5090,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+2x_rtx_5090_32gb,2x RTX 5090 32GB,64,FP16 / BF16 (16-bit),131072,50,100,50.0,https://cloudgpu.app/rent-rtx-5090,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+4x_rtx_4090_24gb,4x RTX 4090 24GB / 2x RTX 4090 48GB,96,INT4 / AWQ / GPTQ / Q4 (4-bit),8192,90,100,90.0,https://cloudgpu.app/rent-rtx-4090-48gb,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+4x_rtx_4090_24gb,4x RTX 4090 24GB / 2x RTX 4090 48GB,96,INT4 / AWQ / GPTQ / Q4 (4-bit),32768,90,100,90.0,https://cloudgpu.app/rent-rtx-4090-48gb,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+4x_rtx_4090_24gb,4x RTX 4090 24GB / 2x RTX 4090 48GB,96,INT4 / AWQ / GPTQ / Q4 (4-bit),131072,87,100,87.0,https://cloudgpu.app/rent-rtx-4090-48gb,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+4x_rtx_4090_24gb,4x RTX 4090 24GB / 2x RTX 4090 48GB,96,FP8 / INT8 (8-bit),8192,85,100,85.0,https://cloudgpu.app/rent-rtx-4090-48gb,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+4x_rtx_4090_24gb,4x RTX 4090 24GB / 2x RTX 4090 48GB,96,FP8 / INT8 (8-bit),32768,85,100,85.0,https://cloudgpu.app/rent-rtx-4090-48gb,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+4x_rtx_4090_24gb,4x RTX 4090 24GB / 2x RTX 4090 48GB,96,FP8 / INT8 (8-bit),131072,76,100,76.0,https://cloudgpu.app/rent-rtx-4090-48gb,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+4x_rtx_4090_24gb,4x RTX 4090 24GB / 2x RTX 4090 48GB,96,FP16 / BF16 (16-bit),8192,76,100,76.0,https://cloudgpu.app/rent-rtx-4090-48gb,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+4x_rtx_4090_24gb,4x RTX 4090 24GB / 2x RTX 4090 48GB,96,FP16 / BF16 (16-bit),32768,76,100,76.0,https://cloudgpu.app/rent-rtx-4090-48gb,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+4x_rtx_4090_24gb,4x RTX 4090 24GB / 2x RTX 4090 48GB,96,FP16 / BF16 (16-bit),131072,62,100,62.0,https://cloudgpu.app/rent-rtx-4090-48gb,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+4x_rtx_5090_32gb,4x RTX 5090 32GB,128,INT4 / AWQ / GPTQ / Q4 (4-bit),8192,91,100,91.0,https://cloudgpu.app/rent-rtx-5090,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+4x_rtx_5090_32gb,4x RTX 5090 32GB,128,INT4 / AWQ / GPTQ / Q4 (4-bit),32768,90,100,90.0,https://cloudgpu.app/rent-rtx-5090,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+4x_rtx_5090_32gb,4x RTX 5090 32GB,128,INT4 / AWQ / GPTQ / Q4 (4-bit),131072,90,100,90.0,https://cloudgpu.app/rent-rtx-5090,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+4x_rtx_5090_32gb,4x RTX 5090 32GB,128,FP8 / INT8 (8-bit),8192,88,100,88.0,https://cloudgpu.app/rent-rtx-5090,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+4x_rtx_5090_32gb,4x RTX 5090 32GB,128,FP8 / INT8 (8-bit),32768,88,100,88.0,https://cloudgpu.app/rent-rtx-5090,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+4x_rtx_5090_32gb,4x RTX 5090 32GB,128,FP8 / INT8 (8-bit),131072,85,100,85.0,https://cloudgpu.app/rent-rtx-5090,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+4x_rtx_5090_32gb,4x RTX 5090 32GB,128,FP16 / BF16 (16-bit),8192,77,100,77.0,https://cloudgpu.app/rent-rtx-5090,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+4x_rtx_5090_32gb,4x RTX 5090 32GB,128,FP16 / BF16 (16-bit),32768,77,100,77.0,https://cloudgpu.app/rent-rtx-5090,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+4x_rtx_5090_32gb,4x RTX 5090 32GB,128,FP16 / BF16 (16-bit),131072,76,100,76.0,https://cloudgpu.app/rent-rtx-5090,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+2x_a100_h100_80gb,2x A100 / 2x H100 80GB,160,INT4 / AWQ / GPTQ / Q4 (4-bit),8192,91,100,91.0,https://cloudgpu.app/rent-h100,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+2x_a100_h100_80gb,2x A100 / 2x H100 80GB,160,INT4 / AWQ / GPTQ / Q4 (4-bit),32768,91,100,91.0,https://cloudgpu.app/rent-h100,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+2x_a100_h100_80gb,2x A100 / 2x H100 80GB,160,INT4 / AWQ / GPTQ / Q4 (4-bit),131072,91,100,91.0,https://cloudgpu.app/rent-h100,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+2x_a100_h100_80gb,2x A100 / 2x H100 80GB,160,FP8 / INT8 (8-bit),8192,90,100,90.0,https://cloudgpu.app/rent-h100,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+2x_a100_h100_80gb,2x A100 / 2x H100 80GB,160,FP8 / INT8 (8-bit),32768,90,100,90.0,https://cloudgpu.app/rent-h100,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+2x_a100_h100_80gb,2x A100 / 2x H100 80GB,160,FP8 / INT8 (8-bit),131072,88,100,88.0,https://cloudgpu.app/rent-h100,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+2x_a100_h100_80gb,2x A100 / 2x H100 80GB,160,FP16 / BF16 (16-bit),8192,84,100,84.0,https://cloudgpu.app/rent-h100,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+2x_a100_h100_80gb,2x A100 / 2x H100 80GB,160,FP16 / BF16 (16-bit),32768,82,100,82.0,https://cloudgpu.app/rent-h100,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+2x_a100_h100_80gb,2x A100 / 2x H100 80GB,160,FP16 / BF16 (16-bit),131072,77,100,77.0,https://cloudgpu.app/rent-h100,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+2x_h200_141gb,2x H200 141GB,282,INT4 / AWQ / GPTQ / Q4 (4-bit),8192,95,100,95.0,https://cloudgpu.app/rent-h200,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+2x_h200_141gb,2x H200 141GB,282,INT4 / AWQ / GPTQ / Q4 (4-bit),32768,95,100,95.0,https://cloudgpu.app/rent-h200,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+2x_h200_141gb,2x H200 141GB,282,INT4 / AWQ / GPTQ / Q4 (4-bit),131072,94,100,94.0,https://cloudgpu.app/rent-h200,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+2x_h200_141gb,2x H200 141GB,282,FP8 / INT8 (8-bit),8192,91,100,91.0,https://cloudgpu.app/rent-h200,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+2x_h200_141gb,2x H200 141GB,282,FP8 / INT8 (8-bit),32768,91,100,91.0,https://cloudgpu.app/rent-h200,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+2x_h200_141gb,2x H200 141GB,282,FP8 / INT8 (8-bit),131072,91,100,91.0,https://cloudgpu.app/rent-h200,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+2x_h200_141gb,2x H200 141GB,282,FP16 / BF16 (16-bit),8192,89,100,89.0,https://cloudgpu.app/rent-h200,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+2x_h200_141gb,2x H200 141GB,282,FP16 / BF16 (16-bit),32768,89,100,89.0,https://cloudgpu.app/rent-h200,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+2x_h200_141gb,2x H200 141GB,282,FP16 / BF16 (16-bit),131072,88,100,88.0,https://cloudgpu.app/rent-h200,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+4x_a100_h100_80gb,4x A100 / 4x H100 80GB,320,INT4 / AWQ / GPTQ / Q4 (4-bit),8192,95,100,95.0,https://cloudgpu.app/rent-h100,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+4x_a100_h100_80gb,4x A100 / 4x H100 80GB,320,INT4 / AWQ / GPTQ / Q4 (4-bit),32768,95,100,95.0,https://cloudgpu.app/rent-h100,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+4x_a100_h100_80gb,4x A100 / 4x H100 80GB,320,INT4 / AWQ / GPTQ / Q4 (4-bit),131072,95,100,95.0,https://cloudgpu.app/rent-h100,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+4x_a100_h100_80gb,4x A100 / 4x H100 80GB,320,FP8 / INT8 (8-bit),8192,91,100,91.0,https://cloudgpu.app/rent-h100,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+4x_a100_h100_80gb,4x A100 / 4x H100 80GB,320,FP8 / INT8 (8-bit),32768,91,100,91.0,https://cloudgpu.app/rent-h100,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+4x_a100_h100_80gb,4x A100 / 4x H100 80GB,320,FP8 / INT8 (8-bit),131072,91,100,91.0,https://cloudgpu.app/rent-h100,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+4x_a100_h100_80gb,4x A100 / 4x H100 80GB,320,FP16 / BF16 (16-bit),8192,90,100,90.0,https://cloudgpu.app/rent-h100,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+4x_a100_h100_80gb,4x A100 / 4x H100 80GB,320,FP16 / BF16 (16-bit),32768,90,100,90.0,https://cloudgpu.app/rent-h100,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+4x_a100_h100_80gb,4x A100 / 4x H100 80GB,320,FP16 / BF16 (16-bit),131072,89,100,89.0,https://cloudgpu.app/rent-h100,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+2x_b200_192gb,2x B200 192GB / 8x RTX 4090 48GB,384,INT4 / AWQ / GPTQ / Q4 (4-bit),8192,99,100,99.0,https://cloudgpu.app/rent-b200,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+2x_b200_192gb,2x B200 192GB / 8x RTX 4090 48GB,384,INT4 / AWQ / GPTQ / Q4 (4-bit),32768,99,100,99.0,https://cloudgpu.app/rent-b200,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+2x_b200_192gb,2x B200 192GB / 8x RTX 4090 48GB,384,INT4 / AWQ / GPTQ / Q4 (4-bit),131072,99,100,99.0,https://cloudgpu.app/rent-b200,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+2x_b200_192gb,2x B200 192GB / 8x RTX 4090 48GB,384,FP8 / INT8 (8-bit),8192,92,100,92.0,https://cloudgpu.app/rent-b200,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+2x_b200_192gb,2x B200 192GB / 8x RTX 4090 48GB,384,FP8 / INT8 (8-bit),32768,91,100,91.0,https://cloudgpu.app/rent-b200,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+2x_b200_192gb,2x B200 192GB / 8x RTX 4090 48GB,384,FP8 / INT8 (8-bit),131072,91,100,91.0,https://cloudgpu.app/rent-b200,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+2x_b200_192gb,2x B200 192GB / 8x RTX 4090 48GB,384,FP16 / BF16 (16-bit),8192,90,100,90.0,https://cloudgpu.app/rent-b200,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+2x_b200_192gb,2x B200 192GB / 8x RTX 4090 48GB,384,FP16 / BF16 (16-bit),32768,90,100,90.0,https://cloudgpu.app/rent-b200,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+2x_b200_192gb,2x B200 192GB / 8x RTX 4090 48GB,384,FP16 / BF16 (16-bit),131072,90,100,90.0,https://cloudgpu.app/rent-b200,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+4x_h200_141gb,4x H200 141GB,564,INT4 / AWQ / GPTQ / Q4 (4-bit),8192,100,100,100.0,https://cloudgpu.app/rent-h200,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+4x_h200_141gb,4x H200 141GB,564,INT4 / AWQ / GPTQ / Q4 (4-bit),32768,100,100,100.0,https://cloudgpu.app/rent-h200,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+4x_h200_141gb,4x H200 141GB,564,INT4 / AWQ / GPTQ / Q4 (4-bit),131072,100,100,100.0,https://cloudgpu.app/rent-h200,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+4x_h200_141gb,4x H200 141GB,564,FP8 / INT8 (8-bit),8192,95,100,95.0,https://cloudgpu.app/rent-h200,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+4x_h200_141gb,4x H200 141GB,564,FP8 / INT8 (8-bit),32768,95,100,95.0,https://cloudgpu.app/rent-h200,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+4x_h200_141gb,4x H200 141GB,564,FP8 / INT8 (8-bit),131072,95,100,95.0,https://cloudgpu.app/rent-h200,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+4x_h200_141gb,4x H200 141GB,564,FP16 / BF16 (16-bit),8192,91,100,91.0,https://cloudgpu.app/rent-h200,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+4x_h200_141gb,4x H200 141GB,564,FP16 / BF16 (16-bit),32768,91,100,91.0,https://cloudgpu.app/rent-h200,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+4x_h200_141gb,4x H200 141GB,564,FP16 / BF16 (16-bit),131072,91,100,91.0,https://cloudgpu.app/rent-h200,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+8x_h100_80gb,8x H100 80GB,640,INT4 / AWQ / GPTQ / Q4 (4-bit),8192,100,100,100.0,https://cloudgpu.app/rent-h100,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+8x_h100_80gb,8x H100 80GB,640,INT4 / AWQ / GPTQ / Q4 (4-bit),32768,100,100,100.0,https://cloudgpu.app/rent-h100,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+8x_h100_80gb,8x H100 80GB,640,INT4 / AWQ / GPTQ / Q4 (4-bit),131072,100,100,100.0,https://cloudgpu.app/rent-h100,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+8x_h100_80gb,8x H100 80GB,640,FP8 / INT8 (8-bit),8192,95,100,95.0,https://cloudgpu.app/rent-h100,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+8x_h100_80gb,8x H100 80GB,640,FP8 / INT8 (8-bit),32768,95,100,95.0,https://cloudgpu.app/rent-h100,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+8x_h100_80gb,8x H100 80GB,640,FP8 / INT8 (8-bit),131072,95,100,95.0,https://cloudgpu.app/rent-h100,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+8x_h100_80gb,8x H100 80GB,640,FP16 / BF16 (16-bit),8192,91,100,91.0,https://cloudgpu.app/rent-h100,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+8x_h100_80gb,8x H100 80GB,640,FP16 / BF16 (16-bit),32768,91,100,91.0,https://cloudgpu.app/rent-h100,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+8x_h100_80gb,8x H100 80GB,640,FP16 / BF16 (16-bit),131072,91,100,91.0,https://cloudgpu.app/rent-h100,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+4x_b200_192gb,4x B200 192GB,768,INT4 / AWQ / GPTQ / Q4 (4-bit),8192,100,100,100.0,https://cloudgpu.app/rent-b200,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+4x_b200_192gb,4x B200 192GB,768,INT4 / AWQ / GPTQ / Q4 (4-bit),32768,100,100,100.0,https://cloudgpu.app/rent-b200,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+4x_b200_192gb,4x B200 192GB,768,INT4 / AWQ / GPTQ / Q4 (4-bit),131072,100,100,100.0,https://cloudgpu.app/rent-b200,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+4x_b200_192gb,4x B200 192GB,768,FP8 / INT8 (8-bit),8192,99,100,99.0,https://cloudgpu.app/rent-b200,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+4x_b200_192gb,4x B200 192GB,768,FP8 / INT8 (8-bit),32768,99,100,99.0,https://cloudgpu.app/rent-b200,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+4x_b200_192gb,4x B200 192GB,768,FP8 / INT8 (8-bit),131072,99,100,99.0,https://cloudgpu.app/rent-b200,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+4x_b200_192gb,4x B200 192GB,768,FP16 / BF16 (16-bit),8192,92,100,92.0,https://cloudgpu.app/rent-b200,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+4x_b200_192gb,4x B200 192GB,768,FP16 / BF16 (16-bit),32768,92,100,92.0,https://cloudgpu.app/rent-b200,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+4x_b200_192gb,4x B200 192GB,768,FP16 / BF16 (16-bit),131072,91,100,91.0,https://cloudgpu.app/rent-b200,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+8x_h200_141gb,8x H200 141GB,1128,INT4 / AWQ / GPTQ / Q4 (4-bit),8192,100,100,100.0,https://cloudgpu.app/rent-h200,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+8x_h200_141gb,8x H200 141GB,1128,INT4 / AWQ / GPTQ / Q4 (4-bit),32768,100,100,100.0,https://cloudgpu.app/rent-h200,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+8x_h200_141gb,8x H200 141GB,1128,INT4 / AWQ / GPTQ / Q4 (4-bit),131072,100,100,100.0,https://cloudgpu.app/rent-h200,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+8x_h200_141gb,8x H200 141GB,1128,FP8 / INT8 (8-bit),8192,100,100,100.0,https://cloudgpu.app/rent-h200,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+8x_h200_141gb,8x H200 141GB,1128,FP8 / INT8 (8-bit),32768,100,100,100.0,https://cloudgpu.app/rent-h200,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+8x_h200_141gb,8x H200 141GB,1128,FP8 / INT8 (8-bit),131072,100,100,100.0,https://cloudgpu.app/rent-h200,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+8x_h200_141gb,8x H200 141GB,1128,FP16 / BF16 (16-bit),8192,95,100,95.0,https://cloudgpu.app/rent-h200,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+8x_h200_141gb,8x H200 141GB,1128,FP16 / BF16 (16-bit),32768,95,100,95.0,https://cloudgpu.app/rent-h200,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+8x_h200_141gb,8x H200 141GB,1128,FP16 / BF16 (16-bit),131072,95,100,95.0,https://cloudgpu.app/rent-h200,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+8x_b200_192gb,8x B200 192GB,1536,INT4 / AWQ / GPTQ / Q4 (4-bit),8192,100,100,100.0,https://cloudgpu.app/rent-b200,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+8x_b200_192gb,8x B200 192GB,1536,INT4 / AWQ / GPTQ / Q4 (4-bit),32768,100,100,100.0,https://cloudgpu.app/rent-b200,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+8x_b200_192gb,8x B200 192GB,1536,INT4 / AWQ / GPTQ / Q4 (4-bit),131072,100,100,100.0,https://cloudgpu.app/rent-b200,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+8x_b200_192gb,8x B200 192GB,1536,FP8 / INT8 (8-bit),8192,100,100,100.0,https://cloudgpu.app/rent-b200,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+8x_b200_192gb,8x B200 192GB,1536,FP8 / INT8 (8-bit),32768,100,100,100.0,https://cloudgpu.app/rent-b200,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+8x_b200_192gb,8x B200 192GB,1536,FP8 / INT8 (8-bit),131072,100,100,100.0,https://cloudgpu.app/rent-b200,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+8x_b200_192gb,8x B200 192GB,1536,FP16 / BF16 (16-bit),8192,99,100,99.0,https://cloudgpu.app/rent-b200,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+8x_b200_192gb,8x B200 192GB,1536,FP16 / BF16 (16-bit),32768,99,100,99.0,https://cloudgpu.app/rent-b200,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
+8x_b200_192gb,8x B200 192GB,1536,FP16 / BF16 (16-bit),131072,99,100,99.0,https://cloudgpu.app/rent-b200,https://cloudgpu.app/gpu-vram-calculator,2026-12-17
