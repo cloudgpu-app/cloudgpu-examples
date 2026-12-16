@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.23.5] - 2026-12-16
+
+### Added
+- Added Hindi 8× H100 vs 8× H200 vs 8× B200 Cluster LLM Guide [`CLUSTER-8X-H100-H200-B200-LLM-GUIDE.hi.md`](./CLUSTER-8X-H100-H200-B200-LLM-GUIDE.hi.md) (completing 6-language parity for the 8× Cluster guide; 186 localized guides total), linked from `README.hi.md`.
+
 ## [2.23.4] - 2026-12-16
 
 ### Added
