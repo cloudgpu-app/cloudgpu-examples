@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.24.2] - 2026-12-16
+
+### Added
+- Added Japanese Multi-GPU RTX 4090 (24GB/48GB) vs RTX 5090 (32GB) LLM Guide [`MULTI-GPU-CONSUMER-4090-5090-LLM-GUIDE.ja.md`](./MULTI-GPU-CONSUMER-4090-5090-LLM-GUIDE.ja.md), linked from `README.ja.md`.
+
 ## [2.24.1] - 2026-12-16
 
 ### Added
