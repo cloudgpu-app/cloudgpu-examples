@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.27.5] - 2026-12-17
+
+### Added
+- Added Hindi Single 48GB GPU LLM Guide (`RTX 4090 48GB` vs `L40S 48GB`) [`SINGLE-GPU-48GB-4090-48GB-L40S-LLM-GUIDE.hi.md`](./SINGLE-GPU-48GB-4090-48GB-L40S-LLM-GUIDE.hi.md) (completing 6-language parity for the Single 48GB GPU guide; 210 localized guides total), linked from `README.hi.md`.
+
 ## [2.27.4] - 2026-12-17
 
 ### Added
