@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.31.2] - 2026-12-18
+
+### Added
+- Added Japanese Open-Weight LLM VRAM by Parameter Size Guide [`LLM-PARAM-TIER-VRAM-SUMMARY-GUIDE.ja.md`](./LLM-PARAM-TIER-VRAM-SUMMARY-GUIDE.ja.md), linked from `README.ja.md`.
+
 ## [2.31.1] - 2026-12-18
 
 ### Added
