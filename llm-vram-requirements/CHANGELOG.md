@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.30.1] - 2026-12-17
+
+### Added
+- Added Simplified Chinese DeepSeek-V3 & DeepSeek-V3.1 (671B MoE, MLA) + V2-Lite VRAM Guide [`DEEPSEEK-V3-VRAM-DEPLOYMENT-GUIDE.zh.md`](./DEEPSEEK-V3-VRAM-DEPLOYMENT-GUIDE.zh.md), linked from `README.zh.md`.
+
 ## [2.30.0] - 2026-12-17
 
 ### Added
