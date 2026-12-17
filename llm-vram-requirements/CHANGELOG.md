@@ -2,6 +2,15 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.31.0] - 2026-12-18
+
+### Added
+- Added 54-row parameter-tier VRAM summary table [`open_llm_vram_param_tier_summary.csv`](./open_llm_vram_param_tier_summary.csv) & `.jsonl` (6 parameter tiers from ≤4B to 300B–1T × 3 precisions × 3 contexts, derived directly from `open_llm_vram_dataset.csv`).
+- Added English Open-Weight LLM VRAM by Parameter Size Guide [`LLM-PARAM-TIER-VRAM-SUMMARY-GUIDE.md`](./LLM-PARAM-TIER-VRAM-SUMMARY-GUIDE.md), linked from root `README.md`.
+
+### Changed
+- Updated `CITATION.cff` to `2.31.0` (`2026-12-18`).
+
 ## [2.30.5] - 2026-12-17
 
 ### Added
