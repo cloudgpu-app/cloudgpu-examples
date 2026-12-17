@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.29.4] - 2026-12-17
+
+### Added
+- Added Arabic GLM-4.5 (355B MoE) & Kimi K2 (1T MoE, MLA) VRAM Guide [`GLM-4-5-AND-KIMI-K2-VRAM-GUIDE.ar.md`](./GLM-4-5-AND-KIMI-K2-VRAM-GUIDE.ar.md), linked from `README.ar.md`.
+
 ## [2.29.3] - 2026-12-17
 
 ### Added
