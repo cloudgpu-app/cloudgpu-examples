@@ -7,6 +7,9 @@ All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset*
 ### Added
 - Added Hindi DeepSeek-V3 & DeepSeek-V3.1 (671B MoE, MLA) + V2-Lite VRAM Guide [`DEEPSEEK-V3-VRAM-DEPLOYMENT-GUIDE.hi.md`](./DEEPSEEK-V3-VRAM-DEPLOYMENT-GUIDE.hi.md) (completing 6-language parity for the DeepSeek-V3 & V3.1 guide; 228 localized guides total), linked from `README.hi.md`.
 
+### Changed
+- Synced `CITATION.cff` to `2.30.5` (`2026-12-17`).
+
 ## [2.30.4] - 2026-12-17
 
 ### Added
