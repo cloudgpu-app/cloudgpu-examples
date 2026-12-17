@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.28.1] - 2026-12-17
+
+### Added
+- Added Simplified Chinese GPT-OSS-120B & GPT-OSS-20B VRAM Guide [`GPT-OSS-120B-AND-20B-VRAM-GUIDE.zh.md`](./GPT-OSS-120B-AND-20B-VRAM-GUIDE.zh.md), linked from `README.zh.md`.
+
 ## [2.28.0] - 2026-12-17
 
 ### Added
