@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.32.3] - 2026-12-20
+
+### Added
+- Added Indonesian KV Cache Scaling Summary Guide [`LLM-KV-CACHE-SCALING-SUMMARY-GUIDE.id.md`](./LLM-KV-CACHE-SCALING-SUMMARY-GUIDE.id.md), linked from `README.id.md`.
+
 ## [2.32.2] - 2026-12-20
 
 ### Added
