@@ -2,6 +2,13 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.33.0] - 2026-12-20
+
+### Added
+- Generated 18-row derived FP8 KV cache savings summary dataset (`open_llm_vram_fp8_kv_savings_summary.csv` and `open_llm_vram_fp8_kv_savings_summary.jsonl`) from `open_llm_vram_concurrency_fp8kv.csv` (concurrency=4, 32K & 128K context, GQA vs MLA vs all 100 models).
+- Added English direct-answer guide [`LLM-FP8-KV-SAVINGS-SUMMARY-GUIDE.md`](./LLM-FP8-KV-SAVINGS-SUMMARY-GUIDE.md), linked from `README.md`.
+- Updated `CITATION.cff` to `2.33.0` (`2026-12-20`).
+
 ## [2.32.6] - 2026-12-20
 
 ### Added

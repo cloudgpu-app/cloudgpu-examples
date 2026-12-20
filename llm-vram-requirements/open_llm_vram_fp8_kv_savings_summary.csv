@@ -1,0 +1,19 @@
+kv_type,precision,context_length,concurrency,model_count,median_vram_fp16_kv_gb,median_vram_fp8_kv_gb,median_vram_saved_gb,max_vram_saved_gb,median_vram_saved_pct,max_vram_saved_pct,models_with_gpu_downgrade,gpu_downgrade_pct,calculator_url,pricing_url,updated_at
+gqa,FP16 / BF16 (16-bit),32768,4,93,56.98,44.37,10.0,50.0,15.9,43.1,33,35.5,https://cloudgpu.app/gpu-vram-calculator,https://cloudgpu.app/pricing,2026-12-20
+gqa,FP16 / BF16 (16-bit),131072,4,93,130.32,83.45,40.0,200.0,32.6,48.1,57,61.3,https://cloudgpu.app/gpu-vram-calculator,https://cloudgpu.app/pricing,2026-12-20
+gqa,FP8 / INT8 (8-bit),32768,4,93,42.23,28.99,10.0,50.0,23.9,45.3,23,24.7,https://cloudgpu.app/gpu-vram-calculator,https://cloudgpu.app/pricing,2026-12-20
+gqa,FP8 / INT8 (8-bit),131072,4,93,106.2,65.66,40.0,200.0,39.3,48.7,64,68.8,https://cloudgpu.app/gpu-vram-calculator,https://cloudgpu.app/pricing,2026-12-20
+gqa,INT4 / AWQ / GPTQ / Q4 (4-bit),32768,4,93,33.33,21.61,10.0,50.0,31.9,47.1,39,41.9,https://cloudgpu.app/gpu-vram-calculator,https://cloudgpu.app/pricing,2026-12-20
+gqa,INT4 / AWQ / GPTQ / Q4 (4-bit),131072,4,93,93.6,53.6,40.0,200.0,43.8,49.2,72,77.4,https://cloudgpu.app/gpu-vram-calculator,https://cloudgpu.app/pricing,2026-12-20
+mla,FP16 / BF16 (16-bit),32768,4,7,1418.68,1414.39,4.29,4.29,0.3,5.0,0,0.0,https://cloudgpu.app/gpu-vram-calculator,https://cloudgpu.app/pricing,2026-12-20
+mla,FP16 / BF16 (16-bit),131072,4,7,1444.41,1427.26,17.15,17.15,1.2,15.5,2,28.6,https://cloudgpu.app/gpu-vram-calculator,https://cloudgpu.app/pricing,2026-12-20
+mla,FP8 / INT8 (8-bit),32768,4,7,714.13,709.84,4.29,4.29,0.6,8.9,0,0.0,https://cloudgpu.app/gpu-vram-calculator,https://cloudgpu.app/pricing,2026-12-20
+mla,FP8 / INT8 (8-bit),131072,4,7,739.86,722.71,17.15,17.15,2.3,23.2,0,0.0,https://cloudgpu.app/gpu-vram-calculator,https://cloudgpu.app/pricing,2026-12-20
+mla,INT4 / AWQ / GPTQ / Q4 (4-bit),32768,4,7,361.85,357.56,4.29,4.29,1.2,14.6,0,0.0,https://cloudgpu.app/gpu-vram-calculator,https://cloudgpu.app/pricing,2026-12-20
+mla,INT4 / AWQ / GPTQ / Q4 (4-bit),131072,4,7,387.59,370.43,17.16,17.16,4.4,31.1,6,85.7,https://cloudgpu.app/gpu-vram-calculator,https://cloudgpu.app/pricing,2026-12-20
+all,FP16 / BF16 (16-bit),32768,4,100,64.56,48.22,10.0,50.0,15.7,43.1,33,33.0,https://cloudgpu.app/gpu-vram-calculator,https://cloudgpu.app/pricing,2026-12-20
+all,FP16 / BF16 (16-bit),131072,4,100,131.4,89.05,40.0,200.0,32.3,48.1,59,59.0,https://cloudgpu.app/gpu-vram-calculator,https://cloudgpu.app/pricing,2026-12-20
+all,FP8 / INT8 (8-bit),32768,4,100,45.02,32.77,10.0,50.0,23.7,45.3,23,23.0,https://cloudgpu.app/gpu-vram-calculator,https://cloudgpu.app/pricing,2026-12-20
+all,FP8 / INT8 (8-bit),131072,4,100,110.72,66.2,40.0,200.0,39.2,48.7,64,64.0,https://cloudgpu.app/gpu-vram-calculator,https://cloudgpu.app/pricing,2026-12-20
+all,INT4 / AWQ / GPTQ / Q4 (4-bit),32768,4,100,33.6,23.01,10.0,50.0,31.7,47.1,39,39.0,https://cloudgpu.app/gpu-vram-calculator,https://cloudgpu.app/pricing,2026-12-20
+all,INT4 / AWQ / GPTQ / Q4 (4-bit),131072,4,100,95.75,55.86,40.0,200.0,43.7,49.2,78,78.0,https://cloudgpu.app/gpu-vram-calculator,https://cloudgpu.app/pricing,2026-12-20
