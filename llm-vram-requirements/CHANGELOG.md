@@ -2,6 +2,13 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.32.0] - 2026-12-20
+
+### Added
+- Generated 27-row derived KV cache scaling summary dataset (`open_llm_vram_kv_cache_scaling_summary.csv` and `open_llm_vram_kv_cache_scaling_summary.jsonl`) aggregating FP16 KV cache growth across GQA (93 models), MLA (7 models), and all 100 models at 8K/32K/128K context and FP16/FP8/INT4 precisions.
+- Added English direct-answer guide [`LLM-KV-CACHE-SCALING-SUMMARY-GUIDE.md`](./LLM-KV-CACHE-SCALING-SUMMARY-GUIDE.md), linked from `README.md`.
+- Updated `CITATION.cff` to `2.32.0` (`2026-12-20`).
+
 ## [2.31.4] - 2026-12-18
 
 ### Added

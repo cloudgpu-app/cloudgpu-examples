@@ -1,0 +1,28 @@
+kv_type,precision,context_length,model_count,min_kv_cache_gb,median_kv_cache_gb,max_kv_cache_gb,median_kv_share_of_total_pct,max_kv_share_of_total_pct,models_where_kv_exceeds_weights,median_total_vram_gb,most_common_gpu,calculator_url,pricing_url,updated_at
+gqa,FP16 / BF16 (16-bit),8192,93,0.09,1.25,6.25,2.8,28.0,0,33.52,RTX 3090,https://cloudgpu.app/gpu-vram-calculator,https://cloudgpu.app/pricing,2026-12-20
+gqa,FP16 / BF16 (16-bit),32768,93,0.38,5.0,25.0,10.4,60.8,5,38.08,RTX 3090,https://cloudgpu.app/gpu-vram-calculator,https://cloudgpu.app/pricing,2026-12-20
+gqa,FP16 / BF16 (16-bit),131072,93,1.5,20.0,100.0,31.8,86.1,25,56.98,4x RTX 3090,https://cloudgpu.app/gpu-vram-calculator,https://cloudgpu.app/pricing,2026-12-20
+gqa,FP8 / INT8 (8-bit),8192,93,0.09,1.25,6.25,5.4,37.5,1,18.01,RTX 3090,https://cloudgpu.app/gpu-vram-calculator,https://cloudgpu.app/pricing,2026-12-20
+gqa,FP8 / INT8 (8-bit),32768,93,0.38,5.0,25.0,18.7,70.6,11,22.68,RTX 3090,https://cloudgpu.app/gpu-vram-calculator,https://cloudgpu.app/pricing,2026-12-20
+gqa,FP8 / INT8 (8-bit),131072,93,1.5,20.0,100.0,47.9,90.6,45,42.23,2x RTX 3090,https://cloudgpu.app/gpu-vram-calculator,https://cloudgpu.app/pricing,2026-12-20
+gqa,INT4 / AWQ / GPTQ / Q4 (4-bit),8192,93,0.09,1.25,6.25,9.9,50.0,5,10.27,RTX 3090,https://cloudgpu.app/gpu-vram-calculator,https://cloudgpu.app/pricing,2026-12-20
+gqa,INT4 / AWQ / GPTQ / Q4 (4-bit),32768,93,0.38,5.0,25.0,30.5,80.0,25,15.0,RTX 3090,https://cloudgpu.app/gpu-vram-calculator,https://cloudgpu.app/pricing,2026-12-20
+gqa,INT4 / AWQ / GPTQ / Q4 (4-bit),131072,93,1.5,20.0,100.0,63.7,94.1,76,33.33,RTX 3090,https://cloudgpu.app/gpu-vram-calculator,https://cloudgpu.app/pricing,2026-12-20
+mla,FP16 / BF16 (16-bit),8192,7,0.24,0.54,0.54,0.0,0.7,0,1410.64,8x B200,https://cloudgpu.app/gpu-vram-calculator,https://cloudgpu.app/pricing,2026-12-20
+mla,FP16 / BF16 (16-bit),32768,7,0.95,2.14,2.14,0.2,2.7,0,1412.24,8x B200,https://cloudgpu.app/gpu-vram-calculator,https://cloudgpu.app/pricing,2026-12-20
+mla,FP16 / BF16 (16-bit),131072,7,3.8,8.58,8.58,0.6,10.1,0,1418.68,8x B200,https://cloudgpu.app/gpu-vram-calculator,https://cloudgpu.app/pricing,2026-12-20
+mla,FP8 / INT8 (8-bit),8192,7,0.24,0.54,0.54,0.1,1.4,0,706.09,8x H200,https://cloudgpu.app/gpu-vram-calculator,https://cloudgpu.app/pricing,2026-12-20
+mla,FP8 / INT8 (8-bit),32768,7,0.95,2.14,2.14,0.3,5.2,0,707.69,8x H200,https://cloudgpu.app/gpu-vram-calculator,https://cloudgpu.app/pricing,2026-12-20
+mla,FP8 / INT8 (8-bit),131072,7,3.8,8.58,8.58,1.2,17.9,0,714.13,8x H200,https://cloudgpu.app/gpu-vram-calculator,https://cloudgpu.app/pricing,2026-12-20
+mla,INT4 / AWQ / GPTQ / Q4 (4-bit),8192,7,0.24,0.54,0.54,0.2,2.5,0,353.81,8x RTX 4090 48GB,https://cloudgpu.app/gpu-vram-calculator,https://cloudgpu.app/pricing,2026-12-20
+mla,INT4 / AWQ / GPTQ / Q4 (4-bit),32768,7,0.95,2.14,2.14,0.6,9.3,0,355.42,8x RTX 4090 48GB,https://cloudgpu.app/gpu-vram-calculator,https://cloudgpu.app/pricing,2026-12-20
+mla,INT4 / AWQ / GPTQ / Q4 (4-bit),131072,7,3.8,8.58,8.58,2.4,29.1,0,361.85,8x RTX 4090 48GB,https://cloudgpu.app/gpu-vram-calculator,https://cloudgpu.app/pricing,2026-12-20
+all,FP16 / BF16 (16-bit),8192,100,0.09,1.25,6.25,2.8,28.0,0,34.66,RTX 3090,https://cloudgpu.app/gpu-vram-calculator,https://cloudgpu.app/pricing,2026-12-20
+all,FP16 / BF16 (16-bit),32768,100,0.38,5.0,25.0,10.3,60.8,5,38.37,RTX 3090,https://cloudgpu.app/gpu-vram-calculator,https://cloudgpu.app/pricing,2026-12-20
+all,FP16 / BF16 (16-bit),131072,100,1.5,20.0,100.0,31.4,86.1,25,64.56,2x RTX 3090,https://cloudgpu.app/gpu-vram-calculator,https://cloudgpu.app/pricing,2026-12-20
+all,FP8 / INT8 (8-bit),8192,100,0.09,1.25,6.25,5.3,37.5,1,18.2,RTX 3090,https://cloudgpu.app/gpu-vram-calculator,https://cloudgpu.app/pricing,2026-12-20
+all,FP8 / INT8 (8-bit),32768,100,0.38,5.0,25.0,18.4,70.6,11,24.61,RTX 3090,https://cloudgpu.app/gpu-vram-calculator,https://cloudgpu.app/pricing,2026-12-20
+all,FP8 / INT8 (8-bit),131072,100,1.5,20.0,100.0,47.4,90.6,45,45.02,2x RTX 3090,https://cloudgpu.app/gpu-vram-calculator,https://cloudgpu.app/pricing,2026-12-20
+all,INT4 / AWQ / GPTQ / Q4 (4-bit),8192,100,0.09,1.25,6.25,9.8,50.0,5,10.34,RTX 3090,https://cloudgpu.app/gpu-vram-calculator,https://cloudgpu.app/pricing,2026-12-20
+all,INT4 / AWQ / GPTQ / Q4 (4-bit),32768,100,0.38,5.0,25.0,30.3,80.0,25,16.89,RTX 3090,https://cloudgpu.app/gpu-vram-calculator,https://cloudgpu.app/pricing,2026-12-20
+all,INT4 / AWQ / GPTQ / Q4 (4-bit),131072,100,1.5,20.0,100.0,63.5,94.1,76,33.6,RTX 3090,https://cloudgpu.app/gpu-vram-calculator,https://cloudgpu.app/pricing,2026-12-20
