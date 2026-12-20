@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.33.3] - 2026-12-20
+
+### Added
+- Added Indonesian FP8 KV Cache Savings Summary Guide [`LLM-FP8-KV-SAVINGS-SUMMARY-GUIDE.id.md`](./LLM-FP8-KV-SAVINGS-SUMMARY-GUIDE.id.md), linked from `README.id.md`.
+
 ## [2.33.2] - 2026-12-20
 
 ### Added
