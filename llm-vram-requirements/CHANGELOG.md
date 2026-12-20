@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.32.5] - 2026-12-20
+
+### Added
+- Added Hindi KV Cache Scaling Summary Guide [`LLM-KV-CACHE-SCALING-SUMMARY-GUIDE.hi.md`](./LLM-KV-CACHE-SCALING-SUMMARY-GUIDE.hi.md), linked from `README.hi.md` (completing 6-language coverage).
+
 ## [2.32.4] - 2026-12-20
 
 ### Added
