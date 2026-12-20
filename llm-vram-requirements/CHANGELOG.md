@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.35.2] - 2026-12-21
+
+### Added
+- Added Japanese Quantization VRAM Savings Summary Guide [`LLM-QUANTIZATION-SAVINGS-SUMMARY-GUIDE.ja.md`](./LLM-QUANTIZATION-SAVINGS-SUMMARY-GUIDE.ja.md), linked from `README.ja.md`, and bumped `CITATION.cff` to `2.35.2` (`2026-12-21`).
+
 ## [2.35.1] - 2026-12-21
 
 ### Added
