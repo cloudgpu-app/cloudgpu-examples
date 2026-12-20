@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.31.4] - 2026-12-18
+
+### Added
+- Added Arabic Open-Weight LLM VRAM by Parameter Size Guide [`LLM-PARAM-TIER-VRAM-SUMMARY-GUIDE.ar.md`](./LLM-PARAM-TIER-VRAM-SUMMARY-GUIDE.ar.md), linked from `README.ar.md`.
+
 ## [2.31.3] - 2026-12-18
 
 ### Added
