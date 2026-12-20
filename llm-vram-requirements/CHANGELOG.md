@@ -2,6 +2,12 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.35.0] - 2026-12-21
+
+### Added
+- Generated 30-row derived quantization savings summary table [`open_llm_vram_quantization_savings_summary.csv`](./open_llm_vram_quantization_savings_summary.csv) & `.jsonl` measuring FP16→FP8 and FP16→INT4 total VRAM reductions and 24GB/48GB/80GB single-GPU fit gains across all 100 models and 4 parameter tiers at 8K/32K/128K context.
+- Added English direct-answer guide [`LLM-QUANTIZATION-SAVINGS-SUMMARY-GUIDE.md`](./LLM-QUANTIZATION-SAVINGS-SUMMARY-GUIDE.md), linked from `README.md`, and bumped `CITATION.cff` to `2.35.0` (`2026-12-21`).
+
 ## [2.34.1] - 2026-12-20
 
 ### Added
