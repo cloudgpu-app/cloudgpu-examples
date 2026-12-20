@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.35.8] - 2026-12-21
+
+### Added
+- Added Arabic Single-GPU Max Context Summary Guide [`LLM-MAX-CONTEXT-SUMMARY-GUIDE.ar.md`](./LLM-MAX-CONTEXT-SUMMARY-GUIDE.ar.md), linked from `README.ar.md`, and bumped `CITATION.cff` to `2.35.8` (`2026-12-21`).
+
 ## [2.35.7] - 2026-12-21
 
 ### Added
