@@ -2,6 +2,13 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.34.0] - 2026-12-20
+
+### Added
+- Generated 36-row derived single-GPU max context summary dataset (`open_llm_vram_max_context_summary.csv` and `open_llm_vram_max_context_summary.jsonl`) from `open_llm_vram_max_context_by_gpu.csv` (24GB/32GB/48GB/80GB/141GB/192GB × FP16/FP8/INT4 × FP16/FP8 KV cache).
+- Added English direct-answer guide [`LLM-MAX-CONTEXT-SUMMARY-GUIDE.md`](./LLM-MAX-CONTEXT-SUMMARY-GUIDE.md), linked from `README.md`.
+- Updated `CITATION.cff` to `2.34.0` (`2026-12-20`).
+
 ## [2.33.5] - 2026-12-20
 
 ### Added

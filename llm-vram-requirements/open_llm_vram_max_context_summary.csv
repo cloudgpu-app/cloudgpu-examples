@@ -1,0 +1,37 @@
+gpu_vram_gb,gpu_examples,precision,kv_precision,total_models,models_fit_any,models_fit_8k,models_fit_32k,models_fit_128k,models_fit_256k,median_max_tokens_fitting,calculator_url,pricing_url,updated_at
+24,RTX 3090 / RTX 4090,FP16 / BF16 (16-bit),FP16,100,38,38,35,17,6,109935,https://cloudgpu.app/gpu-vram-calculator,https://cloudgpu.app/pricing,2026-12-20
+24,RTX 3090 / RTX 4090,FP16 / BF16 (16-bit),FP8,100,38,38,35,25,17,219870,https://cloudgpu.app/gpu-vram-calculator,https://cloudgpu.app/pricing,2026-12-20
+24,RTX 3090 / RTX 4090,FP8 / INT8 (8-bit),FP16,100,54,54,49,27,16,131485,https://cloudgpu.app/gpu-vram-calculator,https://cloudgpu.app/pricing,2026-12-20
+24,RTX 3090 / RTX 4090,FP8 / INT8 (8-bit),FP8,100,54,54,52,39,27,262971,https://cloudgpu.app/gpu-vram-calculator,https://cloudgpu.app/pricing,2026-12-20
+24,RTX 3090 / RTX 4090,INT4 / AWQ / GPTQ / Q4 (4-bit),FP16,100,76,76,61,36,18,118013,https://cloudgpu.app/gpu-vram-calculator,https://cloudgpu.app/pricing,2026-12-20
+24,RTX 3090 / RTX 4090,INT4 / AWQ / GPTQ / Q4 (4-bit),FP8,100,76,76,75,56,36,236027,https://cloudgpu.app/gpu-vram-calculator,https://cloudgpu.app/pricing,2026-12-20
+32,RTX 5090,FP16 / BF16 (16-bit),FP16,100,46,42,38,26,15,157186,https://cloudgpu.app/gpu-vram-calculator,https://cloudgpu.app/pricing,2026-12-20
+32,RTX 5090,FP16 / BF16 (16-bit),FP8,100,46,42,40,34,26,314372,https://cloudgpu.app/gpu-vram-calculator,https://cloudgpu.app/pricing,2026-12-20
+32,RTX 5090,FP8 / INT8 (8-bit),FP16,100,61,59,58,39,21,186777,https://cloudgpu.app/gpu-vram-calculator,https://cloudgpu.app/pricing,2026-12-20
+32,RTX 5090,FP8 / INT8 (8-bit),FP8,100,61,61,59,50,39,373555,https://cloudgpu.app/gpu-vram-calculator,https://cloudgpu.app/pricing,2026-12-20
+32,RTX 5090,INT4 / AWQ / GPTQ / Q4 (4-bit),FP16,100,77,77,76,45,25,167706,https://cloudgpu.app/gpu-vram-calculator,https://cloudgpu.app/pricing,2026-12-20
+32,RTX 5090,INT4 / AWQ / GPTQ / Q4 (4-bit),FP8,100,77,77,77,62,45,335413,https://cloudgpu.app/gpu-vram-calculator,https://cloudgpu.app/pricing,2026-12-20
+48,RTX 4090 48GB / L40S,FP16 / BF16 (16-bit),FP16,100,55,54,52,40,27,260259,https://cloudgpu.app/gpu-vram-calculator,https://cloudgpu.app/pricing,2026-12-20
+48,RTX 4090 48GB / L40S,FP16 / BF16 (16-bit),FP8,100,55,54,54,49,40,520519,https://cloudgpu.app/gpu-vram-calculator,https://cloudgpu.app/pricing,2026-12-20
+48,RTX 4090 48GB / L40S,FP8 / INT8 (8-bit),FP16,100,76,76,75,56,36,242035,https://cloudgpu.app/gpu-vram-calculator,https://cloudgpu.app/pricing,2026-12-20
+48,RTX 4090 48GB / L40S,FP8 / INT8 (8-bit),FP8,100,76,76,76,61,56,484070,https://cloudgpu.app/gpu-vram-calculator,https://cloudgpu.app/pricing,2026-12-20
+48,RTX 4090 48GB / L40S,INT4 / AWQ / GPTQ / Q4 (4-bit),FP16,100,85,85,77,61,43,265355,https://cloudgpu.app/gpu-vram-calculator,https://cloudgpu.app/pricing,2026-12-20
+48,RTX 4090 48GB / L40S,INT4 / AWQ / GPTQ / Q4 (4-bit),FP8,100,85,85,85,76,61,530710,https://cloudgpu.app/gpu-vram-calculator,https://cloudgpu.app/pricing,2026-12-20
+80,A100 80GB / H100 80GB,FP16 / BF16 (16-bit),FP16,100,75,75,73,60,43,404881,https://cloudgpu.app/gpu-vram-calculator,https://cloudgpu.app/pricing,2026-12-20
+80,A100 80GB / H100 80GB,FP16 / BF16 (16-bit),FP8,100,75,75,75,62,60,809762,https://cloudgpu.app/gpu-vram-calculator,https://cloudgpu.app/pricing,2026-12-20
+80,A100 80GB / H100 80GB,FP8 / INT8 (8-bit),FP16,100,84,83,77,75,57,433094,https://cloudgpu.app/gpu-vram-calculator,https://cloudgpu.app/pricing,2026-12-20
+80,A100 80GB / H100 80GB,FP8 / INT8 (8-bit),FP8,100,84,84,77,77,75,866189,https://cloudgpu.app/gpu-vram-calculator,https://cloudgpu.app/pricing,2026-12-20
+80,A100 80GB / H100 80GB,INT4 / AWQ / GPTQ / Q4 (4-bit),FP16,100,90,90,89,85,62,456556,https://cloudgpu.app/gpu-vram-calculator,https://cloudgpu.app/pricing,2026-12-20
+80,A100 80GB / H100 80GB,INT4 / AWQ / GPTQ / Q4 (4-bit),FP8,100,90,90,90,88,85,913112,https://cloudgpu.app/gpu-vram-calculator,https://cloudgpu.app/pricing,2026-12-20
+141,H200 141GB,FP16 / BF16 (16-bit),FP16,100,77,77,77,77,73,829576,https://cloudgpu.app/gpu-vram-calculator,https://cloudgpu.app/pricing,2026-12-20
+141,H200 141GB,FP16 / BF16 (16-bit),FP8,100,77,77,77,77,77,1659153,https://cloudgpu.app/gpu-vram-calculator,https://cloudgpu.app/pricing,2026-12-20
+141,H200 141GB,FP8 / INT8 (8-bit),FP16,100,89,89,88,88,75,786432,https://cloudgpu.app/gpu-vram-calculator,https://cloudgpu.app/pricing,2026-12-20
+141,H200 141GB,FP8 / INT8 (8-bit),FP8,100,89,89,89,88,88,1572864,https://cloudgpu.app/gpu-vram-calculator,https://cloudgpu.app/pricing,2026-12-20
+141,H200 141GB,INT4 / AWQ / GPTQ / Q4 (4-bit),FP16,100,91,91,91,90,88,874840,https://cloudgpu.app/gpu-vram-calculator,https://cloudgpu.app/pricing,2026-12-20
+141,H200 141GB,INT4 / AWQ / GPTQ / Q4 (4-bit),FP8,100,91,91,91,91,90,1749680,https://cloudgpu.app/gpu-vram-calculator,https://cloudgpu.app/pricing,2026-12-20
+192,B200 192GB,FP16 / BF16 (16-bit),FP16,100,85,85,85,82,76,1081081,https://cloudgpu.app/gpu-vram-calculator,https://cloudgpu.app/pricing,2026-12-20
+192,B200 192GB,FP16 / BF16 (16-bit),FP8,100,85,85,85,85,82,2162163,https://cloudgpu.app/gpu-vram-calculator,https://cloudgpu.app/pricing,2026-12-20
+192,B200 192GB,FP8 / INT8 (8-bit),FP16,100,90,90,90,90,87,1156415,https://cloudgpu.app/gpu-vram-calculator,https://cloudgpu.app/pricing,2026-12-20
+192,B200 192GB,FP8 / INT8 (8-bit),FP8,100,90,90,90,90,90,2312830,https://cloudgpu.app/gpu-vram-calculator,https://cloudgpu.app/pricing,2026-12-20
+192,B200 192GB,INT4 / AWQ / GPTQ / Q4 (4-bit),FP16,100,92,92,91,91,90,1204944,https://cloudgpu.app/gpu-vram-calculator,https://cloudgpu.app/pricing,2026-12-20
+192,B200 192GB,INT4 / AWQ / GPTQ / Q4 (4-bit),FP8,100,92,92,91,91,91,2409889,https://cloudgpu.app/gpu-vram-calculator,https://cloudgpu.app/pricing,2026-12-20
