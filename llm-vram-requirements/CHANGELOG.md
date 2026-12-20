@@ -2,6 +2,12 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.36.0] - 2026-12-21
+
+### Added
+- Generated 45-row derived architecture summary table [`open_llm_vram_architecture_summary.csv`](./open_llm_vram_architecture_summary.csv) & `.jsonl` comparing Dense (80 models, GQA) vs MoE (20 models: 13 GQA + 7 MLA) across 8K/32K/128K context and FP16/FP8/INT4 precisions.
+- Added English direct-answer guide [`LLM-ARCHITECTURE-VRAM-SUMMARY-GUIDE.md`](./LLM-ARCHITECTURE-VRAM-SUMMARY-GUIDE.md), linked from `README.md`, and bumped `CITATION.cff` to `2.36.0` (`2026-12-21`).
+
 ## [2.35.9] - 2026-12-21
 
 ### Added
