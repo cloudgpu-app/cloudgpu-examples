@@ -2,6 +2,12 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.39.0] - 2026-12-21
+
+### Added
+- Generated 15-row derived 128K long-context VRAM summary table [`open_llm_vram_128k_long_context_summary.csv`](./open_llm_vram_128k_long_context_summary.csv) & `.jsonl` (All 100 Models + 4 parameter tiers × FP16/FP8/INT4 at 128K context: min/median/max VRAM, median KV cache GB & share %, and 24GB/48GB/80GB/141GB/192GB single-GPU fit counts).
+- Added English direct-answer guide [`LLM-128K-LONG-CONTEXT-SUMMARY-GUIDE.md`](./LLM-128K-LONG-CONTEXT-SUMMARY-GUIDE.md), linked from `README.md`, and bumped `CITATION.cff` to `2.39.0` (`2026-12-21`).
+
 ## [2.38.5] - 2026-12-21
 
 ### Added
