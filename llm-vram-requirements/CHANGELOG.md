@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.37.2] - 2026-12-21
+
+### Added
+- Added Japanese Multi-GPU Cluster VRAM Coverage Summary Guide [`LLM-MULTI-GPU-SUMMARY-GUIDE.ja.md`](./LLM-MULTI-GPU-SUMMARY-GUIDE.ja.md), linked from `README.ja.md`, and bumped `CITATION.cff` to `2.37.2` (`2026-12-21`).
+
 ## [2.37.1] - 2026-12-21
 
 ### Added
