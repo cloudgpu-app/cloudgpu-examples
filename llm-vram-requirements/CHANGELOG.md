@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.38.1] - 2026-12-21
+
+### Added
+- Added Simplified Chinese Model-Family VRAM Summary Guide [`LLM-MODEL-FAMILY-VRAM-SUMMARY-GUIDE.zh.md`](./LLM-MODEL-FAMILY-VRAM-SUMMARY-GUIDE.zh.md), linked from `README.zh.md`, and bumped `CITATION.cff` to `2.38.1` (`2026-12-21`).
+
 ## [2.38.0] - 2026-12-21
 
 ### Added
