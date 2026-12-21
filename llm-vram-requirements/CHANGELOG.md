@@ -2,6 +2,12 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.38.0] - 2026-12-21
+
+### Added
+- Generated 30-row derived model-family VRAM summary table [`open_llm_vram_model_family_summary.csv`](./open_llm_vram_model_family_summary.csv) & `.jsonl` (10 families × FP16/FP8/INT4 at 32K context: min/median/max VRAM and 24GB/48GB/80GB single-GPU fit counts).
+- Added English direct-answer guide [`LLM-MODEL-FAMILY-VRAM-SUMMARY-GUIDE.md`](./LLM-MODEL-FAMILY-VRAM-SUMMARY-GUIDE.md), linked from `README.md`, and bumped `CITATION.cff` to `2.38.0` (`2026-12-21`).
+
 ## [2.37.5] - 2026-12-21
 
 ### Added
