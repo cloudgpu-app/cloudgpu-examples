@@ -2,6 +2,12 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.37.0] - 2026-12-21
+
+### Added
+- Generated 54-row derived multi-GPU cluster summary table [`open_llm_vram_multi_gpu_summary.csv`](./open_llm_vram_multi_gpu_summary.csv) & `.jsonl` (6 GPU types × 2×/4×/8× × FP16/FP8/INT4 at 32K context: model coverage, newly unlocked models vs 1× GPU, and median headroom).
+- Added English direct-answer guide [`LLM-MULTI-GPU-SUMMARY-GUIDE.md`](./LLM-MULTI-GPU-SUMMARY-GUIDE.md), linked from `README.md`, and bumped `CITATION.cff` to `2.37.0` (`2026-12-21`).
+
 ## [2.36.5] - 2026-12-21
 
 ### Added
