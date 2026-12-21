@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.36.4] - 2026-12-21
+
+### Added
+- Added Arabic Dense vs MoE & GQA vs MLA Architecture VRAM Summary Guide [`LLM-ARCHITECTURE-VRAM-SUMMARY-GUIDE.ar.md`](./LLM-ARCHITECTURE-VRAM-SUMMARY-GUIDE.ar.md), linked from `README.ar.md`, and bumped `CITATION.cff` to `2.36.4` (`2026-12-21`).
+
 ## [2.36.3] - 2026-12-21
 
 ### Added
