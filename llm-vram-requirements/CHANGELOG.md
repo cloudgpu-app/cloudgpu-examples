@@ -2,6 +2,12 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.43.0] - 2026-12-24
+
+### Added
+- Generated 12-row derived concurrency=4 single-GPU VRAM tier coverage summary table [`open_llm_vram_c4_gpu_tier_coverage_summary.csv`](./open_llm_vram_c4_gpu_tier_coverage_summary.csv) & `.jsonl` comparing FP16 KV vs FP8 KV across 6 GPU tiers (24–192 GB) at 32K/128K context.
+- Added English direct-answer guide [`LLM-C4-GPU-TIER-COVERAGE-SUMMARY-GUIDE.md`](./LLM-C4-GPU-TIER-COVERAGE-SUMMARY-GUIDE.md), linked from `README.md`, and bumped `CITATION.cff` to `2.43.0` (`2026-12-24`).
+
 ## [2.42.11] - 2026-12-24
 
 ### Added
