@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.41.1] - 2026-12-23
+
+### Added
+- Added Simplified Chinese Concurrency Overhead Summary Guide [`LLM-CONCURRENCY-OVERHEAD-SUMMARY-GUIDE.zh.md`](./LLM-CONCURRENCY-OVERHEAD-SUMMARY-GUIDE.zh.md), linked from `README.zh.md`, and bumped `CITATION.cff` to `2.41.1` (`2026-12-23`).
+
 ## [2.41.0] - 2026-12-23
 
 ### Added
