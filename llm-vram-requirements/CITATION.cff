@@ -4,7 +4,7 @@ title: "CloudGPU Open-Weight LLM VRAM Requirements Dataset (100 Models)"
 authors:
   - name: "CloudGPU Team"
     website: "https://cloudgpu.app"
-version: "2.42.7"
+version: "2.42.8"
 date-released: "2026-12-24"
 license: "MIT"
 url: "https://cloudgpu.app/gpu-vram-calculator"
