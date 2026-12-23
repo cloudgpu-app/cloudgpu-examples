@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.42.5] - 2026-12-24
+
+### Added
+- Added Arabic Single-GPU VRAM Tier Coverage Summary Guide [`LLM-GPU-TIER-COVERAGE-SUMMARY-GUIDE.ar.md`](./LLM-GPU-TIER-COVERAGE-SUMMARY-GUIDE.ar.md), linked from `README.ar.md`, and bumped `CITATION.cff` to `2.42.5` (`2026-12-24`).
+
 ## [2.42.4] - 2026-12-24
 
 ### Added
