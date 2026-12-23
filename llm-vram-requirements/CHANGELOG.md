@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.42.7] - 2026-12-24
+
+### Added
+- Added Simplified Chinese 128K Long-Context VRAM Summary Guide [`LLM-128K-LONG-CONTEXT-SUMMARY-GUIDE.zh.md`](./LLM-128K-LONG-CONTEXT-SUMMARY-GUIDE.zh.md), linked from `README.zh.md`, and bumped `CITATION.cff` to `2.42.7` (`2026-12-24`).
+
 ## [2.42.6] - 2026-12-24
 
 ### Added
