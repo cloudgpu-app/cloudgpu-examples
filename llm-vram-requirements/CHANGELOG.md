@@ -2,6 +2,12 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.42.0] - 2026-12-24
+
+### Added
+- Generated 9-row derived single-GPU VRAM tier coverage summary table [`open_llm_vram_gpu_tier_coverage_summary.csv`](./open_llm_vram_gpu_tier_coverage_summary.csv) & `.jsonl` (6 VRAM tiers: 24 GB / 32 GB / 48 GB / 80 GB / 141 GB / 192 GB × 8K/32K/128K × FP16/FP8/INT4 model fit counts, percentages, and max parameter counts).
+- Added English direct-answer guide [`LLM-GPU-TIER-COVERAGE-SUMMARY-GUIDE.md`](./LLM-GPU-TIER-COVERAGE-SUMMARY-GUIDE.md), linked from `README.md`, and bumped `CITATION.cff` to `2.42.0` (`2026-12-24`).
+
 ## [2.41.9] - 2026-12-23
 
 ### Added
