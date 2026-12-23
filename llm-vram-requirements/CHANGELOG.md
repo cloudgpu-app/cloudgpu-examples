@@ -2,6 +2,12 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.41.0] - 2026-12-23
+
+### Added
+- Generated 20-row derived concurrency overhead summary table [`open_llm_vram_concurrency_overhead_summary.csv`](./open_llm_vram_concurrency_overhead_summary.csv) & `.jsonl` measuring 1→4 concurrency VRAM jumps across all 100 models and 4 parameter tiers at 32K/128K context (FP16 vs FP8 KV cache).
+- Added English direct-answer guide [`LLM-CONCURRENCY-OVERHEAD-SUMMARY-GUIDE.md`](./LLM-CONCURRENCY-OVERHEAD-SUMMARY-GUIDE.md), linked from `README.md`, and bumped `CITATION.cff` to `2.41.0` (`2026-12-23`).
+
 ## [2.40.0] - 2026-12-23
 
 ### Added
