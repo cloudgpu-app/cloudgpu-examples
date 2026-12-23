@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.43.2] - 2026-12-24
+
+### Added
+- Added Japanese Concurrency=4 Single-GPU VRAM Tier Coverage Summary Guide [`LLM-C4-GPU-TIER-COVERAGE-SUMMARY-GUIDE.ja.md`](./LLM-C4-GPU-TIER-COVERAGE-SUMMARY-GUIDE.ja.md), linked from `README.ja.md`, and bumped `CITATION.cff` to `2.43.2` (`2026-12-24`).
+
 ## [2.43.1] - 2026-12-24
 
 ### Added
