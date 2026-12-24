@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.44.3] - 2026-12-24
+
+### Added
+- Added Indonesian VRAM Component Breakdown Summary Guide [`LLM-VRAM-COMPONENT-BREAKDOWN-SUMMARY-GUIDE.id.md`](./LLM-VRAM-COMPONENT-BREAKDOWN-SUMMARY-GUIDE.id.md), linked from `README.id.md`, and bumped `CITATION.cff` to `2.44.3` (`2026-12-24`).
+
 ## [2.44.2] - 2026-12-24
 
 ### Added
