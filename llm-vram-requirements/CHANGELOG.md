@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.45.5] - 2026-12-24
+
+### Added
+- Added Hindi Quantization GPU Tier Downgrade Summary Guide [`LLM-QUANTIZATION-DOWNGRADE-SUMMARY-GUIDE.hi.md`](./LLM-QUANTIZATION-DOWNGRADE-SUMMARY-GUIDE.hi.md), linked from `README.hi.md` (completing 6-language coverage), and bumped `CITATION.cff` to `2.45.5` (`2026-12-24`).
+
 ## [2.45.4] - 2026-12-24
 
 ### Added
