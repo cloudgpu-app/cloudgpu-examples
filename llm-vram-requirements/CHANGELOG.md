@@ -2,6 +2,12 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.44.0] - 2026-12-24
+
+### Added
+- Generated 9-row derived VRAM component breakdown summary table [`open_llm_vram_component_breakdown_summary.csv`](./open_llm_vram_component_breakdown_summary.csv) & `.jsonl` quantifying median weights, KV cache, and runtime overhead GB and % shares across 8K/32K/128K × FP16/FP8/INT4.
+- Added English direct-answer guide [`LLM-VRAM-COMPONENT-BREAKDOWN-SUMMARY-GUIDE.md`](./LLM-VRAM-COMPONENT-BREAKDOWN-SUMMARY-GUIDE.md), linked from `README.md`, and bumped `CITATION.cff` to `2.44.0` (`2026-12-24`).
+
 ## [2.43.5] - 2026-12-24
 
 ### Added
