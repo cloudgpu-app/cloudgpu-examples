@@ -1,0 +1,9 @@
+{"context_length": 8192, "context_label": "8K", "transition": "FP16->FP8", "total_models": 100, "median_saved_gb": 16.49, "median_saved_pct": 46.8, "newly_fits_24gb": 16, "newly_fits_48gb": 22, "newly_fits_80gb": 8}
+{"context_length": 8192, "context_label": "8K", "transition": "FP8->INT4", "total_models": 100, "median_saved_gb": 8.24, "median_saved_pct": 44.1, "newly_fits_24gb": 22, "newly_fits_48gb": 9, "newly_fits_80gb": 7}
+{"context_length": 8192, "context_label": "8K", "transition": "FP16->INT4", "total_models": 100, "median_saved_gb": 24.73, "median_saved_pct": 70.3, "newly_fits_24gb": 38, "newly_fits_48gb": 31, "newly_fits_80gb": 15}
+{"context_length": 32768, "context_label": "32K", "transition": "FP16->FP8", "total_models": 100, "median_saved_gb": 16.49, "median_saved_pct": 43.4, "newly_fits_24gb": 14, "newly_fits_48gb": 23, "newly_fits_80gb": 4}
+{"context_length": 32768, "context_label": "32K", "transition": "FP8->INT4", "total_models": 100, "median_saved_gb": 8.24, "median_saved_pct": 38.2, "newly_fits_24gb": 12, "newly_fits_48gb": 2, "newly_fits_80gb": 12}
+{"context_length": 32768, "context_label": "32K", "transition": "FP16->INT4", "total_models": 100, "median_saved_gb": 24.73, "median_saved_pct": 65.0, "newly_fits_24gb": 26, "newly_fits_48gb": 25, "newly_fits_80gb": 16}
+{"context_length": 131072, "context_label": "128K", "transition": "FP16->FP8", "total_models": 100, "median_saved_gb": 16.49, "median_saved_pct": 33.7, "newly_fits_24gb": 10, "newly_fits_48gb": 16, "newly_fits_80gb": 15}
+{"context_length": 131072, "context_label": "128K", "transition": "FP8->INT4", "total_models": 100, "median_saved_gb": 8.24, "median_saved_pct": 25.4, "newly_fits_24gb": 9, "newly_fits_48gb": 5, "newly_fits_80gb": 10}
+{"context_length": 131072, "context_label": "128K", "transition": "FP16->INT4", "total_models": 100, "median_saved_gb": 24.73, "median_saved_pct": 50.6, "newly_fits_24gb": 19, "newly_fits_48gb": 21, "newly_fits_80gb": 25}
