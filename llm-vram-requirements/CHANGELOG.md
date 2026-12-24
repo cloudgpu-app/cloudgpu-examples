@@ -2,6 +2,12 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.46.0] - 2026-12-24
+
+### Added
+- Generated 6-row derived FP8 KV cache GPU tier downgrade summary table [`open_llm_vram_fp8kv_downgrade_summary.csv`](./open_llm_vram_fp8kv_downgrade_summary.csv) & `.jsonl` measuring median VRAM saved (GB/%) and newly unlocked 24 GB / 48 GB / 80 GB / 141 GB single-GPU model counts for FP16 KV → FP8 KV at concurrency=4 (32K & 128K).
+- Added English direct-answer guide [`LLM-FP8KV-DOWNGRADE-SUMMARY-GUIDE.md`](./LLM-FP8KV-DOWNGRADE-SUMMARY-GUIDE.md), linked from `README.md`, and bumped `CITATION.cff` to `2.46.0` (`2026-12-24`).
+
 ## [2.45.5] - 2026-12-24
 
 ### Added

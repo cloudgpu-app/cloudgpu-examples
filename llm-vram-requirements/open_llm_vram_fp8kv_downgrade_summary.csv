@@ -1,0 +1,7 @@
+context_length,context_label,concurrency,weight_precision,kv_transition,models_evaluated,median_vram_saved_gb,median_total_vram_cut_pct,newly_fits_24gb_models,newly_fits_48gb_models,newly_fits_80gb_models,newly_fits_141gb_models
+32768,32K,4,FP16,FP16_KV -> FP8_KV,100,10.0,15.7,8,9,2,0
+32768,32K,4,FP8,FP16_KV -> FP8_KV,100,10.0,23.7,12,5,2,0
+32768,32K,4,INT4,FP16_KV -> FP8_KV,100,10.0,31.7,20,15,3,1
+131072,128K,4,FP16,FP16_KV -> FP8_KV,100,40.0,32.3,1,11,15,17
+131072,128K,4,FP8,FP16_KV -> FP8_KV,100,40.0,39.2,10,17,21,15
+131072,128K,4,INT4,FP16_KV -> FP8_KV,100,40.0,43.7,11,24,23,25
