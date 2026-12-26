@@ -2,6 +2,12 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.47.0] - 2026-12-26
+
+### Added
+- Generated 18-row derived VRAM headroom margin summary table [`open_llm_vram_headroom_margin_summary.csv`](./open_llm_vram_headroom_margin_summary.csv) & `.jsonl` classifying fitting 24GB/48GB/80GB single-GPU deployments into tight (`<4 GB`), moderate (`4-12 GB`), and comfortable (`>12 GB`) headroom bands across 8K/32K/128K × INT4/FP8.
+- Added English direct-answer guide [`LLM-HEADROOM-MARGIN-SUMMARY-GUIDE.md`](./LLM-HEADROOM-MARGIN-SUMMARY-GUIDE.md), linked from `README.md`, and bumped `CITATION.cff` to `2.47.0` (`2026-12-26`).
+
 ## [2.46.0] - 2026-12-24
 
 ### Added
