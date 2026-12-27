@@ -78,6 +78,24 @@ python vram_calc.py --model qwen3-32b --max-concurrency-vram 80 --bits 4 --conte
 python vram_calc.py --model qwen3-32b --lora-train --bits 4 --context 2048 --lora-rank 16
 ```
 
+## Worked example: Qwen3-32B at 32K context
+
+Run these offline estimates from this directory. Each row holds weights at 4 bits and gives every concurrent sequence a full 32,768-token budget.
+
+```sh
+python vram_calc.py --model qwen3-32b --bits 4 --context 32768 --concurrency 1 --json
+python vram_calc.py --model qwen3-32b --bits 4 --context 32768 --concurrency 2 --json
+python vram_calc.py --model qwen3-32b --bits 4 --context 32768 --concurrency 2 --fp8-kv --json
+```
+
+| Concurrent sequences | KV precision | Estimated KV cache (GiB) | CLI total estimate |
+| --- | --- | ---: | ---: |
+| 1 | 16-bit | 8.00 | 26.22 |
+| 2 | 16-bit | 16.00 | 34.22 |
+| 2 | FP8 | 8.00 | 26.22 |
+
+The CLI's displayed total combines a decimal weight estimate with a binary KV-cache estimate under its `total_gb` field. Treat it as a planning approximation. FP8 changes KV storage while weights stay at 4 bits. Before using the FP8 row, check support in your serving backend and measure peak memory with concurrent requests of representative lengths. See the [Qwen3-32B model sizing page](https://cloudgpu.app/vram/qwen3-32b?utm_source=github&utm_medium=github&utm_campaign=v4), the [interactive calculator](https://cloudgpu.app/gpu-vram-calculator?utm_source=github&utm_medium=github&utm_campaign=v4) and the [Hugging Face Space](https://huggingface.co/spaces/cloudgpuapp/gpu-vram-calculator).
+
 ## License
 
 MIT
