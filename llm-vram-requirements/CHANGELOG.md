@@ -2,6 +2,10 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.55.0] - 2026-12-31
+
+- Verified 128,000 positions for Qwen2.5-VL-7B, 32B and 72B Instruct. Of 27 newly checked rows, 18 fit and nine exceed the configured window. Across 900 rows, 126 fit verified limits, 63 exceed them and 711 await review.
+
 ## [2.54.0] - 2026-12-31
 
 - Checked the default 32,768-token window for Qwen2.5-72B-Instruct and Qwen2.5-Coder Instruct 7B, 14B and 32B. Of 36 newly checked scenarios, 24 fit and 12 exceed the window. Across 900 scenarios, 108 fit verified windows, 54 exceed them and 738 await review.
