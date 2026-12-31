@@ -21,34 +21,36 @@ from vram_calc import estimate_vram, load_models, per_token_kv_bytes  # noqa: E4
 
 def context_metadata(slug, tokens):
     limits = {
-        "qwen2-5-0-5b": ("Qwen/Qwen2.5-0.5B-Instruct", 32768),
-        "qwen2-5-1-5b": ("Qwen/Qwen2.5-1.5B-Instruct", 32768),
-        "qwen2-5-3b": ("Qwen/Qwen2.5-3B-Instruct", 32768),
-        "qwen2-5-7b": ("Qwen/Qwen2.5-7B-Instruct", 32768),
-        "qwen2-5-32b": ("Qwen/Qwen2.5-32B-Instruct", 32768),
-        "qwen2-5-14b": ("Qwen/Qwen2.5-14B-Instruct", 32768),
-        "qwen2-5-72b": ("Qwen/Qwen2.5-72B-Instruct", 32768),
-        "qwen2-5-vl-7b": ("Qwen/Qwen2.5-VL-7B-Instruct", 128000),
-        "qwen2-5-vl-32b": ("Qwen/Qwen2.5-VL-32B-Instruct", 128000),
-        "qwen2-5-vl-72b": ("Qwen/Qwen2.5-VL-72B-Instruct", 128000),
-        "qwen2-5-coder-7b": ("Qwen/Qwen2.5-Coder-7B-Instruct", 32768),
-        "qwen2-5-coder-14b": ("Qwen/Qwen2.5-Coder-14B-Instruct", 32768),
-        "qwen2-5-coder-32b": ("Qwen/Qwen2.5-Coder-32B-Instruct", 32768),
-        "qwen3-0-6b": ("Qwen/Qwen3-0.6B", 40960),
-        "qwen3-1-7b": ("Qwen/Qwen3-1.7B", 40960),
-        "qwen3-8b": ("Qwen/Qwen3-8B", 40960),
-        "qwen3-14b": ("Qwen/Qwen3-14B", 40960),
-        "qwen3-32b": ("Qwen/Qwen3-32B", 40960),
-        "qwen3-30b-a3b": ("Qwen/Qwen3-30B-A3B", 40960),
-        "qwen3-235b-a22b": ("Qwen/Qwen3-235B-A22B", 40960),
-        "qwen3-4b": ("Qwen/Qwen3-4B", 40960),
+        "qwen3-coder-30b-a3b": ("Qwen/Qwen3-Coder-30B-A3B-Instruct", 262144, "2027-01-01"),
+        "qwen3-coder-480b-a35b": ("Qwen/Qwen3-Coder-480B-A35B-Instruct", 262144, "2027-01-01"),
+        "qwen2-5-0-5b": ("Qwen/Qwen2.5-0.5B-Instruct", 32768, "2026-12-31"),
+        "qwen2-5-1-5b": ("Qwen/Qwen2.5-1.5B-Instruct", 32768, "2026-12-31"),
+        "qwen2-5-3b": ("Qwen/Qwen2.5-3B-Instruct", 32768, "2026-12-31"),
+        "qwen2-5-7b": ("Qwen/Qwen2.5-7B-Instruct", 32768, "2026-12-31"),
+        "qwen2-5-32b": ("Qwen/Qwen2.5-32B-Instruct", 32768, "2026-12-31"),
+        "qwen2-5-14b": ("Qwen/Qwen2.5-14B-Instruct", 32768, "2026-12-31"),
+        "qwen2-5-72b": ("Qwen/Qwen2.5-72B-Instruct", 32768, "2026-12-31"),
+        "qwen2-5-vl-7b": ("Qwen/Qwen2.5-VL-7B-Instruct", 128000, "2026-12-31"),
+        "qwen2-5-vl-32b": ("Qwen/Qwen2.5-VL-32B-Instruct", 128000, "2026-12-31"),
+        "qwen2-5-vl-72b": ("Qwen/Qwen2.5-VL-72B-Instruct", 128000, "2026-12-31"),
+        "qwen2-5-coder-7b": ("Qwen/Qwen2.5-Coder-7B-Instruct", 32768, "2026-12-31"),
+        "qwen2-5-coder-14b": ("Qwen/Qwen2.5-Coder-14B-Instruct", 32768, "2026-12-31"),
+        "qwen2-5-coder-32b": ("Qwen/Qwen2.5-Coder-32B-Instruct", 32768, "2026-12-31"),
+        "qwen3-0-6b": ("Qwen/Qwen3-0.6B", 40960, "2026-12-31"),
+        "qwen3-1-7b": ("Qwen/Qwen3-1.7B", 40960, "2026-12-31"),
+        "qwen3-8b": ("Qwen/Qwen3-8B", 40960, "2026-12-31"),
+        "qwen3-14b": ("Qwen/Qwen3-14B", 40960, "2026-12-31"),
+        "qwen3-32b": ("Qwen/Qwen3-32B", 40960, "2026-12-31"),
+        "qwen3-30b-a3b": ("Qwen/Qwen3-30B-A3B", 40960, "2026-12-31"),
+        "qwen3-235b-a22b": ("Qwen/Qwen3-235B-A22B", 40960, "2026-12-31"),
+        "qwen3-4b": ("Qwen/Qwen3-4B", 40960, "2026-12-31"),
     }
     if slug not in limits:
         return {"context_status": "unchecked", "config_checked_at": "", "config_url": ""}
-    repo, limit = limits[slug]
+    repo, limit, checked_at = limits[slug]
     return {
         "context_status": "above_config_limit" if tokens > limit else "within_config_limit",
-        "config_checked_at": "2026-12-31",
+        "config_checked_at": checked_at,
         "config_url": f"https://huggingface.co/{repo}/raw/main/config.json",
     }
 

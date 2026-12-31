@@ -23,6 +23,12 @@ pretty_name: CloudGPU Open-Weight LLM VRAM Requirements Dataset (100 Models)
 
 # CloudGPU Open-Weight LLM VRAM Requirements Dataset (100 Models)
 
+### How much VRAM does Qwen3-Coder-30B-A3B-Instruct need at 128K?
+
+We are the CloudGPU team. For one 131,072-token sequence with 8-bit weights and a 16-bit KV cache, we estimate **45.02 GB**. The calculator uses 30.50 GB for resident weights, 12 GiB for the cache and 2.525 GB for overhead. It adds the displayed GB and GiB quantities numerically and rounds the total to two decimals. At 32,768 tokens the estimate is **36.02 GB**. Extending the sequence adds 9 GiB of cache. The estimate assumes all experts reside on the GPU. [Model estimates](https://cloudgpu.app/vram/qwen3-coder-30b-a3b) · [VRAM calculator](https://cloudgpu.app/gpu-vram-calculator)
+
+Both the 30B-A3B and 480B-A35B Instruct configurations specify 262,144 positions. A 131,072-token input leaves room for up to 131,072 additional tokens including formatting and generation. At the same 131,072-token length, the 480B-A35B model uses an estimated 31 GiB of 16-bit KV cache per sequence. [30B-A3B configuration](https://huggingface.co/Qwen/Qwen3-Coder-30B-A3B-Instruct/raw/main/config.json) · [480B-A35B configuration](https://huggingface.co/Qwen/Qwen3-Coder-480B-A35B-Instruct/raw/main/config.json)
+
 ### Does a 128K sequence fit the default Qwen2.5-VL context window?
 
 We are the CloudGPU team. The 7B, 32B and 72B Instruct configurations each specify **128,000 positions**. The dataset uses **131,072 tokens** for 128K, which exceeds that limit by **3,072 tokens**. With 4,096 tokens reserved for generation, the input budget is **123,904 tokens** including visual tokens, instructions and formatting. Use the processor's token count after image preprocessing. [7B configuration](https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct/raw/main/config.json) · [32B configuration](https://huggingface.co/Qwen/Qwen2.5-VL-32B-Instruct/raw/main/config.json) · [72B configuration](https://huggingface.co/Qwen/Qwen2.5-VL-72B-Instruct/raw/main/config.json)

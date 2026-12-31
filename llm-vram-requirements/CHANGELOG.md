@@ -2,6 +2,11 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.56.0] - 2027-01-01
+
+- Verified 262,144 positions for Qwen3-Coder-30B-A3B-Instruct and Qwen3-Coder-480B-A35B-Instruct. All 18 newly checked scenarios fit the configured window. Of 900 scenarios, 144 fit checked windows, 63 exceed them and 693 await verification.
+- Recorded the configuration read date per model and added a 128K memory calculation for one coding sequence.
+
 ## [2.55.0] - 2026-12-31
 
 - Verified 128,000 positions for Qwen2.5-VL-7B, 32B and 72B Instruct. Of 27 newly checked rows, 18 fit and nine exceed the configured window. Across 900 rows, 126 fit verified limits, 63 exceed them and 711 await review.
