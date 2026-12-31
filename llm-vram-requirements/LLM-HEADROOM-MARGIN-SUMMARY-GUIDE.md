@@ -1,4 +1,5 @@
 # GPU VRAM Headroom Margin Summary: Tight Fit vs Safe Headroom Across 100 Open-Weight LLMs (2026)
+[简体中文](./LLM-HEADROOM-MARGIN-SUMMARY-GUIDE.zh.md)
 
 [← Back to Dataset README](./README.md) | [Interactive GPU VRAM Calculator](https://cloudgpu.app/gpu-vram-calculator?utm_source=dataset&utm_medium=github&utm_campaign=v4) | [OOM Troubleshooting Guide](./VRAM-OOM-TROUBLESHOOTING-GUIDE.md) | [Single-GPU Tier Coverage](./LLM-GPU-TIER-COVERAGE-SUMMARY-GUIDE.md)
 
