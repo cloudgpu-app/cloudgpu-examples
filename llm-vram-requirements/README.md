@@ -45,6 +45,12 @@ python3 generate_dataset.py
 
 ---
 
+### How much VRAM do Qwen3-30B-A3B and Qwen3-32B need at 32K?
+
+We are the CloudGPU team. For one 32,768-token sequence with FP16 weights and FP16 KV cache, the estimates are **68.05 GB for Qwen3-30B-A3B** and **77.88 GB for Qwen3-32B**. The 30B-A3B estimate includes all 30.5 billion resident parameters. Its weights use 61 GB, its cache uses 3 GB and overhead adds 4.05 GB. The 32B estimate includes 65.6 GB of weights, 8 GB of cache and 4.28 GB of overhead. [30B-A3B](https://cloudgpu.app/vram/qwen3-30b-a3b) · [32B](https://cloudgpu.app/vram/qwen3-32b) · [VRAM calculator](https://cloudgpu.app/gpu-vram-calculator)
+
+All three configurations below specify 40,960 tokens. Filter out `above_config_limit` when planning for default settings. The 131,072-token rows exceed the configured window by 90,112 tokens. [30B-A3B config](https://huggingface.co/Qwen/Qwen3-30B-A3B/raw/main/config.json) · [32B config](https://huggingface.co/Qwen/Qwen3-32B/raw/main/config.json) · [235B-A22B config](https://huggingface.co/Qwen/Qwen3-235B-A22B/raw/main/config.json)
+
 ### How much extra cache does Qwen3-14B need versus Qwen3-8B at 32K?
 
 At 32,768 tokens, one sequence and FP16 KV, the extra four layers add **0.50 GiB** of cache (5.00 vs 4.50 GiB). Each layer stores keys and values for eight heads of 128 elements at two bytes per element. The [8B config](https://huggingface.co/Qwen/Qwen3-8B/raw/main/config.json) and [14B config](https://huggingface.co/Qwen/Qwen3-14B/raw/main/config.json) both specify 40,960 tokens. Treat 131,072 as a memory simulation beyond that setting. [Calculate VRAM](https://cloudgpu.app/gpu-vram-calculator).

@@ -25,6 +25,9 @@ def context_metadata(slug, tokens):
         "qwen3-1-7b": "Qwen/Qwen3-1.7B",
         "qwen3-8b": "Qwen/Qwen3-8B",
         "qwen3-14b": "Qwen/Qwen3-14B",
+        "qwen3-32b": "Qwen/Qwen3-32B",
+        "qwen3-30b-a3b": "Qwen/Qwen3-30B-A3B",
+        "qwen3-235b-a22b": "Qwen/Qwen3-235B-A22B",
         "qwen3-4b": "Qwen/Qwen3-4B",
     }
     if slug not in repos:

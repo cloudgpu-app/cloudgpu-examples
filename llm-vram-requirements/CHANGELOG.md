@@ -2,6 +2,10 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.51.0] - 2026-12-31
+
+- Checked 27 scenarios for Qwen3-32B, Qwen3-30B-A3B and Qwen3-235B-A22B against their 40,960-token configurations. Eighteen fit the configured window and nine exceed it. The full table now has 72 checked scenarios and 828 awaiting verification.
+
 ## [2.50.0] - 2026-12-31
 
 - Checked Qwen3-8B and Qwen3-14B against their 40,960-token configurations. Of 18 newly checked rows, 12 fit the context limit and six exceed it. Memory estimates are unchanged.
