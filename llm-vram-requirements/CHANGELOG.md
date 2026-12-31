@@ -2,6 +2,10 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.57.0] - 2027-01-01
+
+- Checked 18 R1 and V3.1 scenarios against 163,840 configured positions. The grid now has 162 within limits, 63 above and 675 unchecked. Memory values are unchanged.
+
 ## [2.56.0] - 2027-01-01
 
 - Verified 262,144 positions for Qwen3-Coder-30B-A3B-Instruct and Qwen3-Coder-480B-A35B-Instruct. All 18 newly checked scenarios fit the configured window. Of 900 scenarios, 144 fit checked windows, 63 exceed them and 693 await verification.

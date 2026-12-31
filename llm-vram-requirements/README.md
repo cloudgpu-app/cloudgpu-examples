@@ -23,6 +23,12 @@ pretty_name: CloudGPU Open-Weight LLM VRAM Requirements Dataset (100 Models)
 
 # CloudGPU Open-Weight LLM VRAM Requirements Dataset (100 Models)
 
+### Why does a 4-bit DeepSeek-R1 or V3.1 estimate still include 8.58 GiB of cache at 128K?
+
+The 4-bit setting applies to weights. With one 131,072-token sequence, the calculator stores a 512-element latent and 64 rotary elements per layer in 16-bit precision. Across 61 layers that gives 61 × (512 + 64) × 2 × 131,072 bytes, or 8.58 GiB rounded. An engine that expands keys and values can use more. The dataset estimates 361.85 GB total including 335.50 GB of weights and overhead, using the calculator’s mixed GB/GiB convention.
+
+Both [R1](https://huggingface.co/deepseek-ai/DeepSeek-R1/raw/main/config.json) and [V3.1](https://huggingface.co/deepseek-ai/DeepSeek-V3.1/raw/main/config.json) specify 163,840 positions. That leaves 32,768 positions after 131,072 tokens including the chat template, subject to runtime limits. [R1 sizing](https://cloudgpu.app/vram/deepseek-r1) · [V3.1 sizing](https://cloudgpu.app/vram/deepseek-v3-1)
+
 ### How much VRAM does Qwen3-Coder-30B-A3B-Instruct need at 128K?
 
 We are the CloudGPU team. For one 131,072-token sequence with 8-bit weights and a 16-bit KV cache, we estimate **45.02 GB**. The calculator uses 30.50 GB for resident weights, 12 GiB for the cache and 2.525 GB for overhead. It adds the displayed GB and GiB quantities numerically and rounds the total to two decimals. At 32,768 tokens the estimate is **36.02 GB**. Extending the sequence adds 9 GiB of cache. The estimate assumes all experts reside on the GPU. [Model estimates](https://cloudgpu.app/vram/qwen3-coder-30b-a3b) · [VRAM calculator](https://cloudgpu.app/gpu-vram-calculator)
