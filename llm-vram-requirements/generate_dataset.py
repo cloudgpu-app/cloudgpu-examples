@@ -21,6 +21,8 @@ from vram_calc import estimate_vram, load_models, per_token_kv_bytes  # noqa: E4
 
 def context_metadata(slug, tokens):
     limits = {
+        "deepseek-r1-distill-qwen-32b": ("deepseek-ai/DeepSeek-R1-Distill-Qwen-32B", 131072, "2027-01-01"),
+        "deepseek-r1-distill-llama-70b": ("deepseek-ai/DeepSeek-R1-Distill-Llama-70B", 131072, "2027-01-01"),
         "mistral-small-3-1-24b": ("mistralai/Mistral-Small-3.1-24B-Instruct-2503", 131072, "2027-01-01"),
         "deepseek-r1": ("deepseek-ai/DeepSeek-R1", 163840, "2027-01-01"),
         "deepseek-v3-1": ("deepseek-ai/DeepSeek-V3.1", 163840, "2027-01-01"),

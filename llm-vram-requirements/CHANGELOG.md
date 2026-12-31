@@ -2,6 +2,10 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.59.0] - 2027-01-01
+
+- Verified 18 R1 Distill scenarios at up to 131,072 positions. Of 900 scenarios, 189 fit configured limits, 63 exceed them and 648 await review.
+
 ## [2.58.0] - 2027-01-01
 
 - Checked all nine Mistral Small 3.1 24B scenarios against the 131,072-position text configuration. 171 rows fit, 63 exceed configured limits and 666 await review.

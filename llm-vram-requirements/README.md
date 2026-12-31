@@ -23,6 +23,10 @@ pretty_name: CloudGPU Open-Weight LLM VRAM Requirements Dataset (100 Models)
 
 # CloudGPU Open-Weight LLM VRAM Requirements Dataset (100 Models)
 
+### Why does R1 Distill Llama 70B use 2 GiB more KV cache than Qwen 32B at 32K?
+
+For one 32,768-token sequence, [Llama 70B](https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Llama-70B/raw/main/config.json) uses 10 GiB and [Qwen 32B](https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-32B/raw/main/config.json) uses 8 GiB with a 16-bit cache. The 16 extra layers account for the difference. Each layer stores 8 KV heads × 128 elements × 2 tensors × 2 bytes × 32,768 tokens, or 128 MiB. Both configurations allow 131,072 total positions. [Qwen 32B estimates](https://cloudgpu.app/vram/deepseek-r1-distill-qwen-32b) · [Llama 70B estimates](https://cloudgpu.app/vram/deepseek-r1-distill-llama-70b)
+
 ### How much VRAM does Mistral Small 3.1 24B need at 32K with 4-bit weights?
 
 The single-sequence estimate is **18.6 GB**. The calculator adds 12 GB for weights, 5 GiB for KV cache and 1.6 GB for overhead using its mixed units. The cache uses 40 layers × 8 KV heads × 128 elements × 2 tensors × 2 bytes × 32,768 tokens. At 131,072 tokens the cache reaches 20 GiB and the estimate rises to 33.6 GB. The [text configuration](https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/raw/main/config.json) allows 131,072 positions including output. Reserve space for generated tokens and any image tokens. [Model estimates](https://cloudgpu.app/vram/mistral-small-3-1-24b)
