@@ -2,6 +2,10 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.58.0] - 2027-01-01
+
+- Checked all nine Mistral Small 3.1 24B scenarios against the 131,072-position text configuration. 171 rows fit, 63 exceed configured limits and 666 await review.
+
 ## [2.57.0] - 2027-01-01
 
 - Checked 18 R1 and V3.1 scenarios against 163,840 configured positions. The grid now has 162 within limits, 63 above and 675 unchecked. Memory values are unchanged.

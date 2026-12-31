@@ -23,6 +23,10 @@ pretty_name: CloudGPU Open-Weight LLM VRAM Requirements Dataset (100 Models)
 
 # CloudGPU Open-Weight LLM VRAM Requirements Dataset (100 Models)
 
+### How much VRAM does Mistral Small 3.1 24B need at 32K with 4-bit weights?
+
+The single-sequence estimate is **18.6 GB**. The calculator adds 12 GB for weights, 5 GiB for KV cache and 1.6 GB for overhead using its mixed units. The cache uses 40 layers × 8 KV heads × 128 elements × 2 tensors × 2 bytes × 32,768 tokens. At 131,072 tokens the cache reaches 20 GiB and the estimate rises to 33.6 GB. The [text configuration](https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/raw/main/config.json) allows 131,072 positions including output. Reserve space for generated tokens and any image tokens. [Model estimates](https://cloudgpu.app/vram/mistral-small-3-1-24b)
+
 ### Why does a 4-bit DeepSeek-R1 or V3.1 estimate still include 8.58 GiB of cache at 128K?
 
 The 4-bit setting applies to weights. With one 131,072-token sequence, the calculator stores a 512-element latent and 64 rotary elements per layer in 16-bit precision. Across 61 layers that gives 61 × (512 + 64) × 2 × 131,072 bytes, or 8.58 GiB rounded. An engine that expands keys and values can use more. The dataset estimates 361.85 GB total including 335.50 GB of weights and overhead, using the calculator’s mixed GB/GiB convention.
