@@ -20,22 +20,26 @@ sys.path.insert(0, str(SPACE_DIR))
 from vram_calc import estimate_vram, load_models, per_token_kv_bytes  # noqa: E402
 
 def context_metadata(slug, tokens):
-    repos = {
-        "qwen3-0-6b": "Qwen/Qwen3-0.6B",
-        "qwen3-1-7b": "Qwen/Qwen3-1.7B",
-        "qwen3-8b": "Qwen/Qwen3-8B",
-        "qwen3-14b": "Qwen/Qwen3-14B",
-        "qwen3-32b": "Qwen/Qwen3-32B",
-        "qwen3-30b-a3b": "Qwen/Qwen3-30B-A3B",
-        "qwen3-235b-a22b": "Qwen/Qwen3-235B-A22B",
-        "qwen3-4b": "Qwen/Qwen3-4B",
+    limits = {
+        "qwen2-5-0-5b": ("Qwen/Qwen2.5-0.5B-Instruct", 32768),
+        "qwen2-5-1-5b": ("Qwen/Qwen2.5-1.5B-Instruct", 32768),
+        "qwen2-5-14b": ("Qwen/Qwen2.5-14B-Instruct", 32768),
+        "qwen3-0-6b": ("Qwen/Qwen3-0.6B", 40960),
+        "qwen3-1-7b": ("Qwen/Qwen3-1.7B", 40960),
+        "qwen3-8b": ("Qwen/Qwen3-8B", 40960),
+        "qwen3-14b": ("Qwen/Qwen3-14B", 40960),
+        "qwen3-32b": ("Qwen/Qwen3-32B", 40960),
+        "qwen3-30b-a3b": ("Qwen/Qwen3-30B-A3B", 40960),
+        "qwen3-235b-a22b": ("Qwen/Qwen3-235B-A22B", 40960),
+        "qwen3-4b": ("Qwen/Qwen3-4B", 40960),
     }
-    if slug not in repos:
+    if slug not in limits:
         return {"context_status": "unchecked", "config_checked_at": "", "config_url": ""}
+    repo, limit = limits[slug]
     return {
-        "context_status": "above_config_limit" if tokens > 40960 else "within_config_limit",
+        "context_status": "above_config_limit" if tokens > limit else "within_config_limit",
         "config_checked_at": "2026-12-31",
-        "config_url": f"https://huggingface.co/{repos[slug]}/raw/main/config.json",
+        "config_url": f"https://huggingface.co/{repo}/raw/main/config.json",
     }
 
 

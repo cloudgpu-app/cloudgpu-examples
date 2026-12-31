@@ -2,6 +2,10 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.52.0] - 2026-12-31
+
+- Verified 27 Qwen2.5 Instruct scenarios across 0.5B, 1.5B and 14B. Each configuration allows 32,768 tokens by default. Eighteen scenarios fit and nine exceed that window. Across all 900 rows, 66 fit their checked limits, 33 exceed them and 801 await review.
+
 ## [2.51.0] - 2026-12-31
 
 - Checked 27 scenarios for Qwen3-32B, Qwen3-30B-A3B and Qwen3-235B-A22B against their 40,960-token configurations. Eighteen fit the configured window and nine exceed it. The full table now has 72 checked scenarios and 828 awaiting verification.

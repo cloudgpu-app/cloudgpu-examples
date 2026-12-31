@@ -45,6 +45,12 @@ python3 generate_dataset.py
 
 ---
 
+### Can Qwen2.5-14B-Instruct handle 32K on a 24 GB GPU?
+
+We are the CloudGPU team. For one 32,768-token sequence, the 8-bit estimate is **22.51 GB**, leaving **1.49 GB** on a 24 GB GPU. The estimate includes 14.77 GB of weights, 6.00 GiB of FP16 KV cache (the calculator uses 2³⁰ bytes per cache unit) and 1.74 GB of overhead. The same sequence needs an estimated **38.02 GB** with 16-bit weights and **14.75 GB** with 4-bit weights. These estimates use the configured 32,768-token window. [14B model estimates](https://cloudgpu.app/vram/qwen2-5-14b) · [VRAM calculator](https://cloudgpu.app/gpu-vram-calculator)
+
+The 0.5B, 1.5B and 14B Instruct configurations specify 32,768 positions. At exactly 32,768 tokens, the prompt and generated output together consume the full window. Reserve space for the reply when sizing the prompt. The 131,072-token estimates exceed each configured limit by 98,304 tokens. Configurations checked on 2026-12-31 · [0.5B](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/raw/main/config.json) · [1.5B](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/raw/main/config.json) · [14B](https://huggingface.co/Qwen/Qwen2.5-14B-Instruct/raw/main/config.json)
+
 ### How much VRAM do Qwen3-30B-A3B and Qwen3-32B need at 32K?
 
 We are the CloudGPU team. For one 32,768-token sequence with FP16 weights and FP16 KV cache, the estimates are **68.05 GB for Qwen3-30B-A3B** and **77.88 GB for Qwen3-32B**. The 30B-A3B estimate includes all 30.5 billion resident parameters. Its weights use 61 GB, its cache uses 3 GB and overhead adds 4.05 GB. The 32B estimate includes 65.6 GB of weights, 8 GB of cache and 4.28 GB of overhead. [30B-A3B](https://cloudgpu.app/vram/qwen3-30b-a3b) · [32B](https://cloudgpu.app/vram/qwen3-32b) · [VRAM calculator](https://cloudgpu.app/gpu-vram-calculator)
