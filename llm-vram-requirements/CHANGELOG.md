@@ -2,6 +2,10 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.48.0] - 2026-12-31
+
+- Flagged all three Qwen3-0.6B 128K estimates as exceeding the configured context window. Added context_status, config_url and config_checked_at to the main CSV and JSONL. Existing memory estimates are preserved.
+
 ## [2.47.0] - 2026-12-26
 
 ### Added
