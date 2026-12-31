@@ -23,6 +23,9 @@ def context_metadata(slug, tokens):
     limits = {
         "qwen2-5-0-5b": ("Qwen/Qwen2.5-0.5B-Instruct", 32768),
         "qwen2-5-1-5b": ("Qwen/Qwen2.5-1.5B-Instruct", 32768),
+        "qwen2-5-3b": ("Qwen/Qwen2.5-3B-Instruct", 32768),
+        "qwen2-5-7b": ("Qwen/Qwen2.5-7B-Instruct", 32768),
+        "qwen2-5-32b": ("Qwen/Qwen2.5-32B-Instruct", 32768),
         "qwen2-5-14b": ("Qwen/Qwen2.5-14B-Instruct", 32768),
         "qwen3-0-6b": ("Qwen/Qwen3-0.6B", 40960),
         "qwen3-1-7b": ("Qwen/Qwen3-1.7B", 40960),

@@ -23,6 +23,12 @@ pretty_name: CloudGPU Open-Weight LLM VRAM Requirements Dataset (100 Models)
 
 # CloudGPU Open-Weight LLM VRAM Requirements Dataset (100 Models)
 
+### How much VRAM does Qwen2.5-7B-Instruct need for a 32K conversation?
+
+We are the CloudGPU team. With one sequence, 8-bit weights and an FP16 KV cache, the 32,768-token estimate is **10.73 GB**. The calculator adds 7.60 GB of weights, 1.75 GiB of KV cache and 1.38 GB of overhead. At 8,192 tokens the estimate is **9.42 GB**. With a 4,096-token reply budget, the configured window allows 28,672 input tokens including chat formatting. [Model estimates](https://cloudgpu.app/vram/qwen2-5-7b) · [VRAM calculator](https://cloudgpu.app/gpu-vram-calculator)
+
+The three Instruct configurations checked on 2026-12-31 each specify 32,768 positions. Their 131,072-token scenarios exceed that limit. Filter by `context_status` to identify the 18 scenarios within the configured window across these three models. [3B configuration](https://huggingface.co/Qwen/Qwen2.5-3B-Instruct/raw/main/config.json) · [7B configuration](https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/raw/main/config.json) · [32B configuration](https://huggingface.co/Qwen/Qwen2.5-32B-Instruct/raw/main/config.json)
+
 ### Can Qwen3-0.6B run 128K just because the memory estimate fits?
 
 No. We are the CloudGPU team. The [model configuration](https://huggingface.co/Qwen/Qwen3-0.6B/raw/main/config.json) checked on 2026-12-31 sets a 40,960-token limit. The 131,072-token scenario exceeds it by 90,112 tokens. Filter out `above_config_limit` for stock deployments. `within_config_limit` checks length only. `unchecked` means the limit still needs verification. [Model details](https://cloudgpu.app/vram/qwen3-0-6b) · [Calculator](https://cloudgpu.app/gpu-vram-calculator)
