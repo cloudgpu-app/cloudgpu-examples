@@ -23,6 +23,12 @@ pretty_name: CloudGPU Open-Weight LLM VRAM Requirements Dataset (100 Models)
 
 # CloudGPU Open-Weight LLM VRAM Requirements Dataset (100 Models)
 
+### Can Qwen2.5-Coder-7B-Instruct fit a 32K coding session on a 12 GB GPU?
+
+We are the CloudGPU team. For a single 32,768-token sequence with 8-bit weights and FP16 KV cache, the estimated requirement is **10.73 GB**. That leaves **1.27 GB** of estimated headroom on a 12 GB GPU. The calculator counts 7.60 GB of weights, 1.75 GiB of KV cache and 1.38 GB of overhead. At 4-bit weight precision, the estimate drops to **6.74 GB**. [Model page](https://cloudgpu.app/vram/qwen2-5-coder-7b) · [VRAM calculator](https://cloudgpu.app/gpu-vram-calculator)
+
+The default window allows 32,768 tokens including generated code. Reserving 8,192 tokens for the reply leaves 24,576 for instructions, source files and formatting. The 131,072-token estimates exceed the checked window for all four configurations reviewed on 2026-12-31. [Coder 7B](https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct/raw/main/config.json) · [Coder 14B](https://huggingface.co/Qwen/Qwen2.5-Coder-14B-Instruct/raw/main/config.json) · [Coder 32B](https://huggingface.co/Qwen/Qwen2.5-Coder-32B-Instruct/raw/main/config.json) · [72B Instruct](https://huggingface.co/Qwen/Qwen2.5-72B-Instruct/raw/main/config.json)
+
 ### How much VRAM does Qwen2.5-7B-Instruct need for a 32K conversation?
 
 We are the CloudGPU team. With one sequence, 8-bit weights and an FP16 KV cache, the 32,768-token estimate is **10.73 GB**. The calculator adds 7.60 GB of weights, 1.75 GiB of KV cache and 1.38 GB of overhead. At 8,192 tokens the estimate is **9.42 GB**. With a 4,096-token reply budget, the configured window allows 28,672 input tokens including chat formatting. [Model estimates](https://cloudgpu.app/vram/qwen2-5-7b) · [VRAM calculator](https://cloudgpu.app/gpu-vram-calculator)
