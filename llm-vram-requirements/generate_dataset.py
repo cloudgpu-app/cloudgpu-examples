@@ -20,12 +20,17 @@ sys.path.insert(0, str(SPACE_DIR))
 from vram_calc import estimate_vram, load_models, per_token_kv_bytes  # noqa: E402
 
 def context_metadata(slug, tokens):
-    if slug != "qwen3-0-6b":
+    repos = {
+        "qwen3-0-6b": "Qwen/Qwen3-0.6B",
+        "qwen3-1-7b": "Qwen/Qwen3-1.7B",
+        "qwen3-4b": "Qwen/Qwen3-4B",
+    }
+    if slug not in repos:
         return {"context_status": "unchecked", "config_checked_at": "", "config_url": ""}
     return {
         "context_status": "above_config_limit" if tokens > 40960 else "within_config_limit",
         "config_checked_at": "2026-12-31",
-        "config_url": "https://huggingface.co/Qwen/Qwen3-0.6B/raw/main/config.json",
+        "config_url": f"https://huggingface.co/{repos[slug]}/raw/main/config.json",
     }
 
 

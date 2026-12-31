@@ -45,6 +45,12 @@ python3 generate_dataset.py
 
 ---
 
+### Does a 128K VRAM estimate mean Qwen3-1.7B and Qwen3-4B support 128K by default?
+
+Both configurations specify 40,960 tokens. A 131,072-token request exceeds that setting by 90,112 tokens. For one 32,768-token sequence with FP16 weights and cache, we estimate **8.07 GB for [Qwen3-1.7B](https://cloudgpu.app/vram/qwen3-1-7b)** and **13.90 GB for [Qwen3-4B](https://cloudgpu.app/vram/qwen3-4b)**. Filter the [CSV](./open_llm_vram_dataset.csv) by `context_status=within_config_limit` to select checked lengths. The 873 unchecked rows await configuration review.
+
+Sources checked on 2026-12-31 · [1.7B configuration](https://huggingface.co/Qwen/Qwen3-1.7B/raw/main/config.json) · [4B configuration](https://huggingface.co/Qwen/Qwen3-4B/raw/main/config.json) · [VRAM calculator](https://cloudgpu.app/gpu-vram-calculator)
+
 ## Quick Reference: High-Demand Models (8K Context, Concurrency = 1)
 
 | Model | Precision | Weights (GB) | KV Cache (GB) | Overhead (GB) | Total VRAM (GB) | Entry GPU Fit | Dedicated VRAM Page |
