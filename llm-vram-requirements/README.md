@@ -23,6 +23,10 @@ pretty_name: CloudGPU Open-Weight LLM VRAM Requirements Dataset (100 Models)
 
 # CloudGPU Open-Weight LLM VRAM Requirements Dataset (100 Models)
 
+### How many output tokens can GLM-4.5 generate after a 120K prompt?
+
+With 122,880 input tokens including formatting, the [configured window](https://huggingface.co/zai-org/GLM-4.5/raw/main/config.json) leaves 131,072 − 122,880 = **8,192 positions** for output. At 16-bit cache precision, those extra positions add 46 GiB ÷ 16 = 2.875 GiB per sequence. Runtime limits can reduce the output budget.
+
 ### How much KV cache does GLM-4.5 need at 128K with 4-bit weights?
 
 One 131,072-token sequence uses **46 GiB** of 16-bit KV cache. The [official configuration](https://huggingface.co/zai-org/GLM-4.5/raw/main/config.json) specifies 92 layers, 8 KV heads and 128 elements per head. Multiplying 92 × 8 × 128 × 2 tensors × 2 bytes × 131,072 gives 49,392,123,904 bytes. At 32,768 tokens the cache uses 11.5 GiB. The extra 34.5 GiB raises the [calculator estimate](https://cloudgpu.app/vram/glm-4-5) from 198.88 to 233.38 in dataset units.
