@@ -23,6 +23,10 @@ pretty_name: CloudGPU Open-Weight LLM VRAM Requirements Dataset (100 Models)
 
 # CloudGPU Open-Weight LLM VRAM Requirements Dataset (100 Models)
 
+### How much KV cache does GLM-4.5 need at 128K with 4-bit weights?
+
+One 131,072-token sequence uses **46 GiB** of 16-bit KV cache. The [official configuration](https://huggingface.co/zai-org/GLM-4.5/raw/main/config.json) specifies 92 layers, 8 KV heads and 128 elements per head. Multiplying 92 × 8 × 128 × 2 tensors × 2 bytes × 131,072 gives 49,392,123,904 bytes. At 32,768 tokens the cache uses 11.5 GiB. The extra 34.5 GiB raises the [calculator estimate](https://cloudgpu.app/vram/glm-4-5) from 198.88 to 233.38 in dataset units.
+
 ### Can Phi-4 use a 32K sequence if I have 38.12 GB of VRAM?
 
 The [Phi-4 configuration](https://huggingface.co/microsoft/phi-4/raw/main/config.json) caps the sequence at 16,384 positions. A 32,768-token sequence doubles that limit. The 38.12 GB estimate adds 29.4 GB of 16-bit weights, 6.25 GiB of KV cache and 2.47 GB of overhead in calculator units. At 8,192 tokens the estimate is 33.43 GB, leaving 8,192 positions for generation if the input includes all formatting. [Phi-4 estimates](https://cloudgpu.app/vram/phi-4-14b)
