@@ -27,6 +27,10 @@ pretty_name: CloudGPU Open-Weight LLM VRAM Requirements Dataset (100 Models)
 
 With 122,880 input tokens including formatting, the [configured window](https://huggingface.co/zai-org/GLM-4.5/raw/main/config.json) leaves 131,072 − 122,880 = **8,192 positions** for output. At 16-bit cache precision, those extra positions add 46 GiB ÷ 16 = 2.875 GiB per sequence. Runtime limits can reduce the output budget.
 
+### Can DeepSeek-R1-Distill-Llama-8B run at 128K on a 16 GiB GPU?
+
+The 16-bit KV cache alone fills 16 GiB at 131,072 tokens for one sequence. The [configuration](https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Llama-8B/raw/main/config.json) gives 32 layers × 8 KV heads × 128 elements × 2 tensors × 2 bytes per token, or 128 KiB per token. With 4-bit weights, the [estimate](https://cloudgpu.app/vram/deepseek-r1-distill-llama-8b) rises from 9.2 at 32K to 21.2 at 128K in dataset units (4 for weights, 16 for cache and 1.2 for overhead).
+
 ### How much VRAM does R1 Distill Qwen 7B need at 32K with 4-bit weights?
 
 A single 32,768-token sequence needs an estimated **6.74 GB** in calculator units. The estimate combines 3.8 GB of weights, 1.75 GiB of 16-bit KV cache and 1.19 GB of overhead. The [model configuration](https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-7B/raw/main/config.json) gives 28 layers × 4 KV heads × 128 elements × 2 tensors × 2 bytes, or 56 KiB per token. At 131,072 tokens the cache reaches 7 GiB and the total rises to 11.99 GB. [Model estimates](https://cloudgpu.app/vram/deepseek-r1-distill-qwen-7b)

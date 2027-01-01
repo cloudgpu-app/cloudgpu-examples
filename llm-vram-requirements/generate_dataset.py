@@ -23,6 +23,7 @@ def context_metadata(slug, tokens):
     limits = {
         "deepseek-r1-distill-qwen-14b": ("deepseek-ai/DeepSeek-R1-Distill-Qwen-14B", 131072, "2027-01-01"),
         "deepseek-r1-distill-qwen-7b": ("deepseek-ai/DeepSeek-R1-Distill-Qwen-7B", 131072, "2027-01-01"),
+        "deepseek-r1-distill-llama-8b": ("deepseek-ai/DeepSeek-R1-Distill-Llama-8B", 131072, "2027-01-01"),
         "glm-4-5": ("zai-org/GLM-4.5", 131072, "2027-01-01"),
         "phi-4-14b": ("microsoft/phi-4", 16384, "2027-01-01"),
         "glm-4-5-air": ("zai-org/GLM-4.5-Air", 131072, "2027-01-01"),

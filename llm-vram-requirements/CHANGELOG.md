@@ -2,6 +2,10 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.64.0] - 2027-01-01
+
+- Checked nine R1 Distill Llama 8B scenarios against 131,072 positions. 237 fit, 69 exceed limits and 594 await review.
+
 ## [2.63.0] - 2027-01-01
 
 - Checked nine R1 Distill Qwen 7B scenarios against 131,072 positions. 228 fit, 69 exceed limits and 603 await verification.
