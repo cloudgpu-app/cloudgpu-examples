@@ -27,6 +27,10 @@ pretty_name: CloudGPU Open-Weight LLM VRAM Requirements Dataset (100 Models)
 
 With 122,880 input tokens including formatting, the [configured window](https://huggingface.co/zai-org/GLM-4.5/raw/main/config.json) leaves 131,072 − 122,880 = **8,192 positions** for output. At 16-bit cache precision, those extra positions add 46 GiB ÷ 16 = 2.875 GiB per sequence. Runtime limits can reduce the output budget.
 
+### Can GLM-4-32B-0414 take a 32K prompt and generate 4K more tokens?
+
+No. The [configuration](https://huggingface.co/zai-org/GLM-4-32B-0414/raw/main/config.json) allows 32,768 positions. Reserve 4,096 for generation and the formatted prompt can use **28,672 tokens**, including special tokens. At 32,768 total tokens, one sequence uses 61 layers × 2 KV heads × 128 elements × 2 tensors × 2 bytes × 32,768 = 1.90625 GiB of 16-bit KV cache. The [4-bit estimate](https://cloudgpu.app/vram/glm-4-32b) is **19.71** in calculator units (16 weights + 1.91 cache + 1.8 overhead). The 131,072-token rows are extrapolations beyond the configured window.
+
 ### How much KV cache does Mistral NeMo 12B need at 128K?
 
 One 131,072-token sequence needs **20 GiB** of 16-bit KV cache, up from **5 GiB** at 32,768 tokens. The [model configuration](https://huggingface.co/mistralai/Mistral-Nemo-Instruct-2407/raw/main/config.json) gives 40 layers × 8 KV heads × 128 elements × 2 tensors × 2 bytes = 160 KiB per token. With 4-bit weights, the [estimate](https://cloudgpu.app/vram/mistral-nemo-12b) rises from 12.4 to 27.41 in calculator units. A 24 GiB card falls short at 128K even though the sequence fits the configured window. The calculator uses unrounded weights internally.
