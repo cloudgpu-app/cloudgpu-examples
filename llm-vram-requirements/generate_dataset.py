@@ -21,6 +21,7 @@ from vram_calc import estimate_vram, load_models, per_token_kv_bytes  # noqa: E4
 
 def context_metadata(slug, tokens):
     limits = {
+        "gpt-oss-120b": ("openai/gpt-oss-120b", 131072, "2027-01-01"),
         "deepseek-r1-distill-qwen-14b": ("deepseek-ai/DeepSeek-R1-Distill-Qwen-14B", 131072, "2027-01-01"),
         "deepseek-r1-distill-qwen-7b": ("deepseek-ai/DeepSeek-R1-Distill-Qwen-7B", 131072, "2027-01-01"),
         "deepseek-r1-distill-llama-8b": ("deepseek-ai/DeepSeek-R1-Distill-Llama-8B", 131072, "2027-01-01"),

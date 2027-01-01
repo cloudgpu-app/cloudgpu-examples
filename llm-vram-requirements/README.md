@@ -27,6 +27,10 @@ pretty_name: CloudGPU Open-Weight LLM VRAM Requirements Dataset (100 Models)
 
 With 122,880 input tokens including formatting, the [configured window](https://huggingface.co/zai-org/GLM-4.5/raw/main/config.json) leaves 131,072 − 122,880 = **8,192 positions** for output. At 16-bit cache precision, those extra positions add 46 GiB ÷ 16 = 2.875 GiB per sequence. Runtime limits can reduce the output budget.
 
+### Why does GPT-OSS-120B show 9 GiB of KV cache at 128K?
+
+The [calculator](https://cloudgpu.app/vram/gpt-oss-120b) budgets all 36 layers at full length for one sequence with 16-bit cache. That gives 36 × 8 KV heads × 64 elements × 2 tensors × 2 bytes × 131,072 tokens = **9 GiB**. The [configuration](https://huggingface.co/openai/gpt-oss-120b/raw/main/config.json) allows 131,072 positions but alternates 18 full layers with 18 sliding layers. If the runtime retains only 128 tokens per sliding layer, the payload becomes 4.5 GiB + 4.5 MiB before allocator overhead. Check cache retention before using the 71.32 GB four-bit estimate as a deployment budget.
+
 ### Can DeepSeek-R1-Distill-Llama-8B run at 128K on a 16 GiB GPU?
 
 The 16-bit KV cache alone fills 16 GiB at 131,072 tokens for one sequence. The [configuration](https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Llama-8B/raw/main/config.json) gives 32 layers × 8 KV heads × 128 elements × 2 tensors × 2 bytes per token, or 128 KiB per token. With 4-bit weights, the [estimate](https://cloudgpu.app/vram/deepseek-r1-distill-llama-8b) rises from 9.2 at 32K to 21.2 at 128K in dataset units (4 for weights, 16 for cache and 1.2 for overhead).
