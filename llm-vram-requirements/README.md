@@ -27,6 +27,10 @@ pretty_name: CloudGPU Open-Weight LLM VRAM Requirements Dataset (100 Models)
 
 With 122,880 input tokens including formatting, the [configured window](https://huggingface.co/zai-org/GLM-4.5/raw/main/config.json) leaves 131,072 − 122,880 = **8,192 positions** for output. At 16-bit cache precision, those extra positions add 46 GiB ÷ 16 = 2.875 GiB per sequence. Runtime limits can reduce the output budget.
 
+### Can GPT-OSS-20B fit 128K tokens on a 16 GiB card with 4-bit weights?
+
+The [dataset estimate](https://cloudgpu.app/vram/gpt-oss-20b) exceeds 16 GB at 131,072 tokens. One sequence needs 10.5 for weights + 1.52 for overhead + 6 for KV cache = **18.02** in calculator units. At 32,768 tokens the estimate is **13.53**. The full cache uses 24 layers × 8 KV heads × 64 elements × 2 tensors × 2 bytes = 48 KiB per token. The [configuration](https://huggingface.co/openai/gpt-oss-20b/raw/main/config.json) assigns 12 layers to a 128-token sliding window. Retaining just that window on those layers reduces the 128K cache to 3 GiB + 3 MiB, leaving less than one calculator unit of margin. Check the runtime’s actual allocation before relying on that margin.
+
 ### Why does GPT-OSS-120B show 9 GiB of KV cache at 128K?
 
 The [calculator](https://cloudgpu.app/vram/gpt-oss-120b) budgets all 36 layers at full length for one sequence with 16-bit cache. That gives 36 × 8 KV heads × 64 elements × 2 tensors × 2 bytes × 131,072 tokens = **9 GiB**. The [configuration](https://huggingface.co/openai/gpt-oss-120b/raw/main/config.json) allows 131,072 positions but alternates 18 full layers with 18 sliding layers. If the runtime retains only 128 tokens per sliding layer, the payload becomes 4.5 GiB + 4.5 MiB before allocator overhead. Check cache retention before using the 71.32 GB four-bit estimate as a deployment budget.
