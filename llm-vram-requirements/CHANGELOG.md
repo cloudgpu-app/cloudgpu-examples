@@ -2,6 +2,10 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.62.0] - 2027-01-01
+
+- Checked nine R1 Distill Qwen 14B scenarios against 131,072 positions. 219 fit, 69 exceed limits and 612 await review.
+
 ## [2.61.0] - 2027-01-01
 
 - Verified GLM-4.5 at 131,072 positions across nine scenarios. 210 rows fit configured limits, 69 exceed them and 621 await review.
