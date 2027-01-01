@@ -27,6 +27,10 @@ pretty_name: CloudGPU Open-Weight LLM VRAM Requirements Dataset (100 Models)
 
 With 122,880 input tokens including formatting, the [configured window](https://huggingface.co/zai-org/GLM-4.5/raw/main/config.json) leaves 131,072 − 122,880 = **8,192 positions** for output. At 16-bit cache precision, those extra positions add 46 GiB ÷ 16 = 2.875 GiB per sequence. Runtime limits can reduce the output budget.
 
+### Does Hermes 3 Llama 3.1 8B fit a 16 GiB card at 128K with 4-bit weights?
+
+No. For one sequence, the 16-bit KV cache alone uses **16 GiB** at 131,072 tokens. The [configuration](https://huggingface.co/NousResearch/Hermes-3-Llama-3.1-8B/raw/main/config.json) gives 32 layers × 8 KV heads × 128 elements × 2 tensors × 2 bytes = 128 KiB per token. At 32,768 tokens the cache uses 4 GiB. The [calculator estimate](https://cloudgpu.app/vram/hermes-3-llama-3-1-8b) rises from **9.2 to 21.2** in calculator units as the cache grows by 12 GiB. Both estimates include 4 for weights and 1.2 for overhead.
+
 ### Can a 24 GiB GPU handle Devstral Small 2505 at 128K with 4-bit weights?
 
 The [single-sequence estimate](https://cloudgpu.app/vram/devstral-small-24b) is **33.6** in calculator units at 131,072 tokens, exceeding a 24-unit budget by 9.6. At 32,768 tokens it is **18.6**, leaving 5.4. The [configuration](https://huggingface.co/mistralai/Devstral-Small-2505/raw/main/config.json) has 40 layers, 8 KV heads and 128 elements per head. With two 16-bit tensors per layer, that costs 160 KiB per token. Moving from 32K to 128K adds 15 GiB of cache while weights (12) and overhead (1.6) stay fixed. Both lengths fit the configured window.

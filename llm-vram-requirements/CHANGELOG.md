@@ -2,6 +2,10 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.70.0] - 2027-01-02
+
+- Verified Hermes 3 Llama 3.1 8B at three lengths and three precisions against 131,072 positions. 288 rows fit, 72 exceed configured limits and 540 remain unchecked.
+
 ## [2.69.0] - 2027-01-02
 
 - Checked nine Devstral Small 2505 rows against 131,072 positions. 279 rows fit, 72 exceed configured limits and 549 await review.
