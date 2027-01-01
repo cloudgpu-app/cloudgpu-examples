@@ -2,6 +2,10 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.67.0] - 2027-01-01
+
+- Verified all nine Mistral NeMo 12B rows against 131,072 positions. 264 rows fit configured limits, 69 exceed them and 567 await review.
+
 ## [2.66.0] - 2027-01-01
 
 - Checked nine GPT-OSS-20B scenarios against 131,072 positions. 255 rows fit configured windows, 69 exceed them and 576 await review. Added a cache retention example for 16 GiB cards.

@@ -27,6 +27,10 @@ pretty_name: CloudGPU Open-Weight LLM VRAM Requirements Dataset (100 Models)
 
 With 122,880 input tokens including formatting, the [configured window](https://huggingface.co/zai-org/GLM-4.5/raw/main/config.json) leaves 131,072 − 122,880 = **8,192 positions** for output. At 16-bit cache precision, those extra positions add 46 GiB ÷ 16 = 2.875 GiB per sequence. Runtime limits can reduce the output budget.
 
+### How much KV cache does Mistral NeMo 12B need at 128K?
+
+One 131,072-token sequence needs **20 GiB** of 16-bit KV cache, up from **5 GiB** at 32,768 tokens. The [model configuration](https://huggingface.co/mistralai/Mistral-Nemo-Instruct-2407/raw/main/config.json) gives 40 layers × 8 KV heads × 128 elements × 2 tensors × 2 bytes = 160 KiB per token. With 4-bit weights, the [estimate](https://cloudgpu.app/vram/mistral-nemo-12b) rises from 12.4 to 27.41 in calculator units. A 24 GiB card falls short at 128K even though the sequence fits the configured window. The calculator uses unrounded weights internally.
+
 ### Can GPT-OSS-20B fit 128K tokens on a 16 GiB card with 4-bit weights?
 
 The [dataset estimate](https://cloudgpu.app/vram/gpt-oss-20b) exceeds 16 GB at 131,072 tokens. One sequence needs 10.5 for weights + 1.52 for overhead + 6 for KV cache = **18.02** in calculator units. At 32,768 tokens the estimate is **13.53**. The full cache uses 24 layers × 8 KV heads × 64 elements × 2 tensors × 2 bytes = 48 KiB per token. The [configuration](https://huggingface.co/openai/gpt-oss-20b/raw/main/config.json) assigns 12 layers to a 128-token sliding window. Retaining just that window on those layers reduces the 128K cache to 3 GiB + 3 MiB, leaving less than one calculator unit of margin. Check the runtime’s actual allocation before relying on that margin.
