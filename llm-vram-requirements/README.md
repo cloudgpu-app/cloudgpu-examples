@@ -27,6 +27,10 @@ pretty_name: CloudGPU Open-Weight LLM VRAM Requirements Dataset (100 Models)
 
 With 122,880 input tokens including formatting, the [configured window](https://huggingface.co/zai-org/GLM-4.5/raw/main/config.json) leaves 131,072 − 122,880 = **8,192 positions** for output. At 16-bit cache precision, those extra positions add 46 GiB ÷ 16 = 2.875 GiB per sequence. Runtime limits can reduce the output budget.
 
+### Can a 24 GiB GPU handle Devstral Small 2505 at 128K with 4-bit weights?
+
+The [single-sequence estimate](https://cloudgpu.app/vram/devstral-small-24b) is **33.6** in calculator units at 131,072 tokens, exceeding a 24-unit budget by 9.6. At 32,768 tokens it is **18.6**, leaving 5.4. The [configuration](https://huggingface.co/mistralai/Devstral-Small-2505/raw/main/config.json) has 40 layers, 8 KV heads and 128 elements per head. With two 16-bit tensors per layer, that costs 160 KiB per token. Moving from 32K to 128K adds 15 GiB of cache while weights (12) and overhead (1.6) stay fixed. Both lengths fit the configured window.
+
 ### Can GLM-4-32B-0414 take a 32K prompt and generate 4K more tokens?
 
 No. The [configuration](https://huggingface.co/zai-org/GLM-4-32B-0414/raw/main/config.json) allows 32,768 positions. Reserve 4,096 for generation and the formatted prompt can use **28,672 tokens**, including special tokens. At 32,768 total tokens, one sequence uses 61 layers × 2 KV heads × 128 elements × 2 tensors × 2 bytes × 32,768 = 1.90625 GiB of 16-bit KV cache. The [4-bit estimate](https://cloudgpu.app/vram/glm-4-32b) is **19.71** in calculator units (16 weights + 1.91 cache + 1.8 overhead). The 131,072-token rows are extrapolations beyond the configured window.

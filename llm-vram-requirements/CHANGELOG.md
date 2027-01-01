@@ -2,6 +2,10 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.69.0] - 2027-01-02
+
+- Checked nine Devstral Small 2505 rows against 131,072 positions. 279 rows fit, 72 exceed configured limits and 549 await review.
+
 ## [2.68.0] - 2027-01-02
 
 - Checked GLM-4-32B-0414 against 32,768 positions. Six scenarios fit and three exceed the configured limit. Across 900 rows, 270 fit, 72 exceed limits and 558 await review.
