@@ -2,6 +2,10 @@
 
 All notable changes to the **CloudGPU Open-Weight LLM VRAM Requirements Dataset** are documented in this file.
 
+## [2.60.0] - 2027-01-01
+
+- Checked Phi-4 and GLM-4.5-Air against their 16,384 and 131,072 position limits. Across 900 scenarios, 201 fit configured windows, 69 exceed them and 630 await verification.
+
 ## [2.59.0] - 2027-01-01
 
 - Verified 18 R1 Distill scenarios at up to 131,072 positions. Of 900 scenarios, 189 fit configured limits, 63 exceed them and 648 await review.

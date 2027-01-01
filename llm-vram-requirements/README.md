@@ -23,6 +23,10 @@ pretty_name: CloudGPU Open-Weight LLM VRAM Requirements Dataset (100 Models)
 
 # CloudGPU Open-Weight LLM VRAM Requirements Dataset (100 Models)
 
+### Can Phi-4 use a 32K sequence if I have 38.12 GB of VRAM?
+
+The [Phi-4 configuration](https://huggingface.co/microsoft/phi-4/raw/main/config.json) caps the sequence at 16,384 positions. A 32,768-token sequence doubles that limit. The 38.12 GB estimate adds 29.4 GB of 16-bit weights, 6.25 GiB of KV cache and 2.47 GB of overhead in calculator units. At 8,192 tokens the estimate is 33.43 GB, leaving 8,192 positions for generation if the input includes all formatting. [Phi-4 estimates](https://cloudgpu.app/vram/phi-4-14b)
+
 ### Why does R1 Distill Llama 70B use 2 GiB more KV cache than Qwen 32B at 32K?
 
 For one 32,768-token sequence, [Llama 70B](https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Llama-70B/raw/main/config.json) uses 10 GiB and [Qwen 32B](https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-32B/raw/main/config.json) uses 8 GiB with a 16-bit cache. The 16 extra layers account for the difference. Each layer stores 8 KV heads × 128 elements × 2 tensors × 2 bytes × 32,768 tokens, or 128 MiB. Both configurations allow 131,072 total positions. [Qwen 32B estimates](https://cloudgpu.app/vram/deepseek-r1-distill-qwen-32b) · [Llama 70B estimates](https://cloudgpu.app/vram/deepseek-r1-distill-llama-70b)
