@@ -27,6 +27,10 @@ pretty_name: CloudGPU Open-Weight LLM VRAM Requirements Dataset (100 Models)
 
 With 122,880 input tokens including formatting, the [configured window](https://huggingface.co/zai-org/GLM-4.5/raw/main/config.json) leaves 131,072 − 122,880 = **8,192 positions** for output. At 16-bit cache precision, those extra positions add 46 GiB ÷ 16 = 2.875 GiB per sequence. Runtime limits can reduce the output budget.
 
+### Can Hermes 3 70B use a full 128K window on a 48 GiB GPU with 4-bit weights?
+
+No. For one sequence, the [estimate](https://cloudgpu.app/vram/hermes-3-llama-3-1-70b) reaches **78.06** at 131,072 tokens. Even 32,768 tokens need **48.06** in calculator units: 35.3 for weights, 2.76 for overhead and 10 for the 16-bit KV cache. At 8,192 tokens the estimate falls to **40.56**. The [configuration](https://huggingface.co/NousResearch/Hermes-3-Llama-3.1-70B/raw/main/config.json) has 80 layers, 8 KV heads and 128 elements per head. Keys and values together cost 80 × 8 × 128 × 2 × 2 bytes = 320 KiB per token. Budget for both prompt and output and leave runtime headroom.
+
 ### Does Hermes 3 Llama 3.1 8B fit a 16 GiB card at 128K with 4-bit weights?
 
 No. For one sequence, the 16-bit KV cache alone uses **16 GiB** at 131,072 tokens. The [configuration](https://huggingface.co/NousResearch/Hermes-3-Llama-3.1-8B/raw/main/config.json) gives 32 layers × 8 KV heads × 128 elements × 2 tensors × 2 bytes = 128 KiB per token. At 32,768 tokens the cache uses 4 GiB. The [calculator estimate](https://cloudgpu.app/vram/hermes-3-llama-3-1-8b) rises from **9.2 to 21.2** in calculator units as the cache grows by 12 GiB. Both estimates include 4 for weights and 1.2 for overhead.
